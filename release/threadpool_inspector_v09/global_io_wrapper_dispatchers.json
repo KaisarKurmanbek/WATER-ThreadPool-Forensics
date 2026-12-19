@@ -1,0 +1,31 @@
+{
+  "schema": "threadpool-io-wrapper-dispatchers/v1",
+  "profiles": [
+    {
+      "profile_id": "adaptive-global-kernel32-e8c3a48c",
+      "module_name": "kernel32.dll",
+      "identity": {
+        "machine": 34404,
+        "pe_timestamp": 117254350,
+        "size_of_image": 831488,
+        "pdb_guid": "E8C3A48CAC7EB60D8781D8C10020C44F",
+        "pdb_age": 1,
+        "pdb_name": "kernel32.pdb"
+      },
+      "basep_tp_io_callback_rva": 163264
+    },
+    {
+      "profile_id": "adaptive-global-kernelbase-79b50527",
+      "module_name": "kernelbase.dll",
+      "identity": {
+        "machine": 34404,
+        "pe_timestamp": 4220547579,
+        "size_of_image": 4198400,
+        "pdb_guid": "79B505276F140450EB83DF0440BF06C6",
+        "pdb_age": 1,
+        "pdb_name": "kernelbase.pdb"
+      },
+      "basep_tp_io_callback_rva": 915456
+    }
+  ]
+}

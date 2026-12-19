@@ -1,0 +1,803 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:threadpool-inspector:public-output:v1",
+  "title": "Windows ThreadPool Inspector public JSON output v1",
+  "description": "Exact field-name and JSON-type contract for Volatility JSON renderer output.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Objects"
+    },
+    {
+      "$ref": "#/$defs/Integrity"
+    },
+    {
+      "$ref": "#/$defs/Graph"
+    },
+    {
+      "$ref": "#/$defs/CallbackFlow"
+    },
+    {
+      "$ref": "#/$defs/ProfileInfo"
+    },
+    {
+      "$ref": "#/$defs/Summary"
+    }
+  ],
+  "$defs": {
+    "Objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ObjectsRow"
+      }
+    },
+    "ObjectsRow": {
+      "type": "object",
+      "required": [
+        "Build",
+        "Callback",
+        "CallbackBytes",
+        "CallbackDirty",
+        "CallbackFile",
+        "CallbackModule",
+        "CallbackPageSHA256",
+        "CallbackPrivate",
+        "CallbackProtection",
+        "CallbackSource",
+        "CompletionDirectRelation",
+        "CompletionKeyContext",
+        "CompletionPacketBody",
+        "CompletionPacketHandle",
+        "Confidence",
+        "Context",
+        "ContextProtection",
+        "FileCompletionContext",
+        "FileCompletionKey",
+        "FileCompletionPort",
+        "FileCompletionRelation",
+        "FileCompletionSourceHandle",
+        "FileCompletionSourcePID",
+        "FileCompletionSourceProcess",
+        "FileObject",
+        "Handle",
+        "IoFileHandle",
+        "IocpApcContext",
+        "IocpDirectRelation",
+        "IocpIoStatus",
+        "IocpIoStatusInformation",
+        "IocpKeyContext",
+        "IocpPacket",
+        "IocpPacketType",
+        "IocpPort",
+        "IocpPortHandle",
+        "Object",
+        "ObjectPool",
+        "ObjectType",
+        "PID",
+        "Pool",
+        "Process",
+        "Provenance",
+        "RawCallback",
+        "RawContext",
+        "RiskLevel",
+        "RiskReasons",
+        "RiskScore",
+        "TargetCompletionPortHandle",
+        "TypeSource",
+        "VFuncs",
+        "VFuncsRVA",
+        "WaitHandle",
+        "WaitPacket",
+        "WorkerFactory",
+        "__children"
+      ],
+      "properties": {
+        "Build": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Callback": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "CallbackBytes": {
+          "type": "string"
+        },
+        "CallbackDirty": {
+          "type": "string"
+        },
+        "CallbackFile": {
+          "type": "string"
+        },
+        "CallbackModule": {
+          "type": "string"
+        },
+        "CallbackPageSHA256": {
+          "type": "string"
+        },
+        "CallbackPrivate": {
+          "type": "string"
+        },
+        "CallbackProtection": {
+          "type": "string"
+        },
+        "CallbackSource": {
+          "type": "string"
+        },
+        "CompletionDirectRelation": {
+          "type": "string"
+        },
+        "CompletionKeyContext": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "CompletionPacketBody": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "CompletionPacketHandle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Confidence": {
+          "type": "string"
+        },
+        "Context": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ContextProtection": {
+          "type": "string"
+        },
+        "FileCompletionContext": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FileCompletionKey": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FileCompletionPort": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FileCompletionRelation": {
+          "type": "string"
+        },
+        "FileCompletionSourceHandle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FileCompletionSourcePID": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FileCompletionSourceProcess": {
+          "type": "string"
+        },
+        "FileObject": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Handle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IoFileHandle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IocpApcContext": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IocpDirectRelation": {
+          "type": "string"
+        },
+        "IocpIoStatus": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IocpIoStatusInformation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IocpKeyContext": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IocpPacket": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IocpPacketType": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IocpPort": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IocpPortHandle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Object": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ObjectPool": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ObjectType": {
+          "type": "string",
+          "enum": [
+            "Work",
+            "Timer",
+            "Wait",
+            "Io",
+            "Unknown"
+          ]
+        },
+        "PID": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Pool": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Process": {
+          "type": "string"
+        },
+        "Provenance": {
+          "type": "string"
+        },
+        "RawCallback": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "RawContext": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "RiskLevel": {
+          "type": "string",
+          "enum": [
+            "Info",
+            "Low",
+            "Medium",
+            "High",
+            "Critical",
+            "Unscored"
+          ]
+        },
+        "RiskReasons": {
+          "type": "string"
+        },
+        "RiskScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "TargetCompletionPortHandle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "TypeSource": {
+          "type": "string"
+        },
+        "VFuncs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "VFuncsRVA": {
+          "type": "integer"
+        },
+        "WaitHandle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "WaitPacket": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "WorkerFactory": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "__children": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Integrity": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/IntegrityRow"
+      }
+    },
+    "IntegrityRow": {
+      "type": "object",
+      "required": [
+        "EvidenceFields",
+        "FindingID",
+        "IntegritySeverity",
+        "IntegrityState",
+        "Object",
+        "ObjectType",
+        "PID",
+        "Process",
+        "Provenance",
+        "RiskLevel",
+        "RiskScore",
+        "Summary",
+        "__children"
+      ],
+      "properties": {
+        "EvidenceFields": {
+          "type": "string"
+        },
+        "FindingID": {
+          "type": "string"
+        },
+        "IntegritySeverity": {
+          "type": "string"
+        },
+        "IntegrityState": {
+          "type": "string"
+        },
+        "Object": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ObjectType": {
+          "type": "string",
+          "enum": [
+            "Work",
+            "Timer",
+            "Wait",
+            "Io",
+            "Unknown"
+          ]
+        },
+        "PID": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Process": {
+          "type": "string"
+        },
+        "Provenance": {
+          "type": "string"
+        },
+        "RiskLevel": {
+          "type": "string",
+          "enum": [
+            "Info",
+            "Low",
+            "Medium",
+            "High",
+            "Critical",
+            "Unscored"
+          ]
+        },
+        "RiskScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "Summary": {
+          "type": "string"
+        },
+        "__children": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Graph": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GraphRow"
+      }
+    },
+    "GraphRow": {
+      "type": "object",
+      "required": [
+        "AttributesJSON",
+        "Confidence",
+        "EvidenceFields",
+        "NodeID",
+        "NodeKind",
+        "NodeLabel",
+        "RecordType",
+        "Relation",
+        "Source",
+        "Target",
+        "__children"
+      ],
+      "properties": {
+        "AttributesJSON": {
+          "type": "string"
+        },
+        "Confidence": {
+          "type": "string"
+        },
+        "EvidenceFields": {
+          "type": "string"
+        },
+        "NodeID": {
+          "type": "string"
+        },
+        "NodeKind": {
+          "type": "string"
+        },
+        "NodeLabel": {
+          "type": "string"
+        },
+        "RecordType": {
+          "type": "string",
+          "enum": [
+            "Node",
+            "Edge"
+          ]
+        },
+        "Relation": {
+          "type": "string"
+        },
+        "Source": {
+          "type": "string"
+        },
+        "Target": {
+          "type": "string"
+        },
+        "__children": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ProfileInfo": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "$ref": "#/$defs/ProfileInfoRow"
+      }
+    },
+    "ProfileInfoRow": {
+      "type": "object",
+      "required": [
+        "Explanation",
+        "KernelBuild",
+        "NtdllMachine",
+        "NtdllPETimestamp",
+        "NtdllPdbAge",
+        "NtdllPdbGuid",
+        "NtdllPdbName",
+        "NtdllSizeOfImage",
+        "ProcessSource",
+        "ProductType",
+        "ProfileID",
+        "Reason",
+        "RecommendedAction",
+        "RegisteredProfiles",
+        "SafetyBoundary",
+        "Status",
+        "__children"
+      ],
+      "properties": {
+        "Status": {
+          "type": "string",
+          "enum": ["Supported", "Unsupported"]
+        },
+        "Reason": {"type": "string"},
+        "Explanation": {"type": "string", "minLength": 1},
+        "RecommendedAction": {"type": "string", "minLength": 1},
+        "KernelBuild": {"type": "integer", "minimum": 0},
+        "ProductType": {"type": "string"},
+        "ProfileID": {"type": "string"},
+        "ProcessSource": {
+          "type": "string",
+          "enum": ["active", "scanned"]
+        },
+        "NtdllMachine": {"type": "integer", "minimum": 0},
+        "NtdllPETimestamp": {"type": "integer", "minimum": 0},
+        "NtdllSizeOfImage": {"type": "integer", "minimum": 0},
+        "NtdllPdbGuid": {"type": "string"},
+        "NtdllPdbAge": {"type": "integer", "minimum": 0},
+        "NtdllPdbName": {"type": "string"},
+        "RegisteredProfiles": {"type": "integer", "minimum": 1},
+        "SafetyBoundary": {
+          "type": "string",
+          "enum": ["No Thread Pool object parsing performed"]
+        },
+        "__children": {"type": "array"}
+      },
+      "additionalProperties": false
+    },
+    "Summary": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "$ref": "#/$defs/SummaryRow"
+      }
+    },
+    "SummaryRow": {
+      "type": "object",
+      "required": [
+        "Critical",
+        "High",
+        "HighestRiskPIDs",
+        "Info",
+        "Io",
+        "Low",
+        "LowConfidenceIncluded",
+        "MaxRiskScore",
+        "Medium",
+        "Objects",
+        "ProcessesAnalyzed",
+        "ProcessesWithObjects",
+        "RecommendedAction",
+        "RiskFloor",
+        "SafetyBoundary",
+        "Status",
+        "Timer",
+        "TopRiskReasons",
+        "Unknown",
+        "Unscored",
+        "Wait",
+        "Work",
+        "__children"
+      ],
+      "properties": {
+        "Status": {
+          "type": "string",
+          "enum": ["PriorityCritical", "PriorityHigh", "ObjectsObserved", "NoRowsAtRiskFloor"]
+        },
+        "RiskFloor": {
+          "type": "string",
+          "enum": ["info", "low", "medium", "high", "critical"]
+        },
+        "LowConfidenceIncluded": {
+          "type": "string",
+          "enum": ["Yes", "No"]
+        },
+        "ProcessesAnalyzed": {"type": "integer", "minimum": 0},
+        "ProcessesWithObjects": {"type": "integer", "minimum": 0},
+        "Objects": {"type": "integer", "minimum": 0},
+        "Work": {"type": "integer", "minimum": 0},
+        "Timer": {"type": "integer", "minimum": 0},
+        "Wait": {"type": "integer", "minimum": 0},
+        "Io": {"type": "integer", "minimum": 0},
+        "Unknown": {"type": "integer", "minimum": 0},
+        "Critical": {"type": "integer", "minimum": 0},
+        "High": {"type": "integer", "minimum": 0},
+        "Medium": {"type": "integer", "minimum": 0},
+        "Low": {"type": "integer", "minimum": 0},
+        "Info": {"type": "integer", "minimum": 0},
+        "Unscored": {"type": "integer", "minimum": 0},
+        "MaxRiskScore": {"type": "integer", "minimum": 0, "maximum": 100},
+        "HighestRiskPIDs": {"type": "string"},
+        "TopRiskReasons": {"type": "string"},
+        "RecommendedAction": {"type": "string", "minLength": 1},
+        "SafetyBoundary": {
+          "type": "string",
+          "enum": ["Triage aggregation; not a malware verdict"]
+        },
+        "__children": {"type": "array"}
+      },
+      "additionalProperties": false
+    },
+    "CallbackFlow": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CallbackFlowRow"
+      }
+    },
+    "CallbackFlowRow": {
+      "type": "object",
+      "required": [
+        "AnalyzedBytes",
+        "Callback",
+        "CallbackBytesSHA256",
+        "CallbackDirty",
+        "CallbackModule",
+        "CallbackPrivate",
+        "CallbackProtection",
+        "CapturedBytes",
+        "Decoder",
+        "FirstTarget",
+        "FirstTargetFile",
+        "FirstTargetFlowStatus",
+        "FirstTargetInstructions",
+        "FirstTargetLeafPte",
+        "FirstTargetLeafPteExecutable",
+        "FirstTargetLeafPteNx",
+        "FirstTargetModule",
+        "FirstTargetPrivate",
+        "FirstTargetVadProtection",
+        "FirstTransfer",
+        "FlowSignals",
+        "FlowStatus",
+        "FollowedHops",
+        "InstructionSummary",
+        "Object",
+        "ObjectType",
+        "PID",
+        "Process",
+        "RiskLevel",
+        "RiskScore",
+        "SecondTarget",
+        "SecondTargetFile",
+        "SecondTargetLeafPte",
+        "SecondTargetLeafPteExecutable",
+        "SecondTargetLeafPteNx",
+        "SecondTargetModule",
+        "SecondTargetPrivate",
+        "SecondTargetVadProtection",
+        "SecondTransfer",
+        "TransferTargets",
+        "Truncated",
+        "__children"
+      ],
+      "properties": {
+        "AnalyzedBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Callback": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "CallbackBytesSHA256": {
+          "type": "string"
+        },
+        "CallbackDirty": {
+          "type": "string"
+        },
+        "CallbackModule": {
+          "type": "string"
+        },
+        "CallbackPrivate": {
+          "type": "string"
+        },
+        "CallbackProtection": {
+          "type": "string"
+        },
+        "CapturedBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Decoder": {
+          "type": "string"
+        },
+        "FirstTarget": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FirstTargetFile": {
+          "type": "string"
+        },
+        "FirstTargetFlowStatus": {
+          "type": "string"
+        },
+        "FirstTargetInstructions": {
+          "type": "string"
+        },
+        "FirstTargetLeafPte": {
+          "type": "string"
+        },
+        "FirstTargetLeafPteExecutable": {
+          "type": "string"
+        },
+        "FirstTargetLeafPteNx": {
+          "type": "string"
+        },
+        "FirstTargetModule": {
+          "type": "string"
+        },
+        "FirstTargetPrivate": {
+          "type": "string"
+        },
+        "FirstTargetVadProtection": {
+          "type": "string"
+        },
+        "FirstTransfer": {
+          "type": "string"
+        },
+        "FlowSignals": {
+          "type": "string"
+        },
+        "FlowStatus": {
+          "type": "string"
+        },
+        "FollowedHops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "InstructionSummary": {
+          "type": "string"
+        },
+        "Object": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ObjectType": {
+          "type": "string",
+          "enum": [
+            "Work",
+            "Timer",
+            "Wait",
+            "Io",
+            "Unknown"
+          ]
+        },
+        "PID": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Process": {
+          "type": "string"
+        },
+        "RiskLevel": {
+          "type": "string",
+          "enum": [
+            "Info",
+            "Low",
+            "Medium",
+            "High",
+            "Critical",
+            "Unscored"
+          ]
+        },
+        "RiskScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "SecondTarget": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "SecondTargetFile": {
+          "type": "string"
+        },
+        "SecondTargetLeafPte": {
+          "type": "string"
+        },
+        "SecondTargetLeafPteExecutable": {
+          "type": "string"
+        },
+        "SecondTargetLeafPteNx": {
+          "type": "string"
+        },
+        "SecondTargetModule": {
+          "type": "string"
+        },
+        "SecondTargetPrivate": {
+          "type": "string"
+        },
+        "SecondTargetVadProtection": {
+          "type": "string"
+        },
+        "SecondTransfer": {
+          "type": "string"
+        },
+        "TransferTargets": {
+          "type": "string"
+        },
+        "Truncated": {
+          "type": "boolean"
+        },
+        "__children": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,28 @@
+
+[
+  {
+    "Critical": 4,
+    "High": 0,
+    "HighestRiskPIDs": "4692",
+    "Info": 6,
+    "Io": 1,
+    "Low": 2,
+    "LowConfidenceIncluded": "No",
+    "MaxRiskScore": 100,
+    "Medium": 0,
+    "Objects": 12,
+    "ProcessesAnalyzed": 1,
+    "ProcessesWithObjects": 1,
+    "RecommendedAction": "Review Critical rows with threadpool.Objects, Integrity, Graph, and CallbackFlow.",
+    "RiskFloor": "info",
+    "SafetyBoundary": "Triage aggregation; not a malware verdict",
+    "Status": "PriorityCritical",
+    "Timer": 5,
+    "TopRiskReasons": "callback_dirty_executable_page=4;callback_executable_without_file=4;callback_outside_loaded_module=4;callback_private_executable=4;callback_writable_executable=4",
+    "Unknown": 0,
+    "Unscored": 0,
+    "Wait": 3,
+    "Work": 3,
+    "__children": []
+  }
+]

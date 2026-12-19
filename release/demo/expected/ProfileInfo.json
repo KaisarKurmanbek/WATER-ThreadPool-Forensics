@@ -1,0 +1,22 @@
+
+[
+  {
+    "Explanation": "The kernel scope and one authenticated native ntdll.dll identity match exactly one registered profile.",
+    "KernelBuild": 19045,
+    "NtdllMachine": 34404,
+    "NtdllPETimestamp": 2127151453,
+    "NtdllPdbAge": 1,
+    "NtdllPdbGuid": "180BF1B9-0AA7-5697-D0EF-EA5E5630AC7E",
+    "NtdllPdbName": "ntdll.pdb",
+    "NtdllSizeOfImage": 2064384,
+    "ProcessSource": "active",
+    "ProductType": "NtProductWinNt",
+    "ProfileID": "adaptive-exact-19045-180bf1b9-115dd453a072",
+    "Reason": "exact_system_identity",
+    "RecommendedAction": "Preserve this ProfileInfo row and continue with threadpool.Objects.",
+    "RegisteredProfiles": 9,
+    "SafetyBoundary": "No Thread Pool object parsing performed",
+    "Status": "Supported",
+    "__children": []
+  }
+]

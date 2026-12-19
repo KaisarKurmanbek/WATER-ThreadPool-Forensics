@@ -1,0 +1,20 @@
+{
+  "schema": "threadpool-global-runtime-layout/v1",
+  "profile_id": "adaptive-exact-19045-76c7bbfd-c37fa3467ec4",
+  "layout": {
+    "ph_children": 16
+  },
+  "authority": {
+    "source_kind": "cross_build_consensus_plus_three_capture_ram_ground_truth",
+    "hypothesis_sha256": "75f1eb225587a88f7b649979d1ef464cc2c762a7b8e4e179d62abbb62ac357e2",
+    "three_capture_parity_gate_sha256": "b0b3251d9c99237e6272a9576e747839a88b85884cfb7a4200c5c24571b4cef1",
+    "dispatcher_parity_gate_sha256": "c37fa3467ec4823d6caddaa93e5914d6b2f241d506b567fad914b89c2346ac93",
+    "offset": 16
+  },
+  "claim_boundary": [
+    "exact_registered_ntdll_identity_only",
+    "private_layout_is_empirically_attested_not_public_PDB_derived",
+    "not_a_windows_family_or_future_build_claim",
+    "stock_volatility_2_28_2_requires_dump_scoped_layer_config_for_one_benign_capture"
+  ]
+}

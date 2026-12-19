@@ -1,0 +1,74 @@
+{
+  "claim_boundary": {
+    "extends_frozen_v19_core": true,
+    "extension_files": 9,
+    "public_commands": 6,
+    "rewrites_frozen_v19_core": false
+  },
+  "core_authority": {
+    "sha256": "740db0cb070f6bb28579ff4026cf6f4422c72bdb23d57f5444ca786b1cddd852",
+    "status": "NINE_EXACT_IDENTITIES_REGISTERED_VOLATILITY_2_28_2_2_28_3"
+  },
+  "files": [
+    {
+      "path": "threadpool_inspector_v09/identity_diagnostics.py",
+      "role": "human-readable exact-selector diagnostics",
+      "sha256": "a2646c09a908e82df61efb61860cd056e194080447262725bd74fdf4924fa09a",
+      "size": 4480
+    },
+    {
+      "path": "threadpool_inspector_v09/profile_info_v1.py",
+      "role": "read-only ProfileInfo command",
+      "sha256": "a9efd9f6d1da80e80add8a732601bd8ac2e452010699812d6c28380d3554e8f8",
+      "size": 6157
+    },
+    {
+      "path": "threadpool_inspector_v09/schemas/public-output-v1.schema.json",
+      "role": "public output contract",
+      "sha256": "574a8024a361c2ff39001d05ac2d0aca627d9bc090fd82b5b1ac74d533a92b46",
+      "size": 18969
+    },
+    {
+      "path": "threadpool_inspector_v09/summary_model.py",
+      "role": "deterministic Summary aggregation model",
+      "sha256": "c6fc089eb3dbebf77216a909160b5f23bbfd794f5fe2b1d40fb355cca8cbd38f",
+      "size": 4093
+    },
+    {
+      "path": "threadpool_inspector_v09/summary_v1.py",
+      "role": "public Summary command",
+      "sha256": "0265e0791be6aead76066d7d88204f6fde9814bc99e775df9fa9f29c6a96539d",
+      "size": 3343
+    },
+    {
+      "path": "threadpool_inspector_v09/tools/export_threadpool_graph.py",
+      "role": "deterministic graph export CLI",
+      "sha256": "237d3f294ee66c2d904bf5d1959bed4edc6686d6db0e21f0791d71ff77c8d4cc",
+      "size": 1675
+    },
+    {
+      "path": "threadpool_inspector_v09/tools/validate_public_outputs.py",
+      "role": "public output and graph contract validator",
+      "sha256": "f19e73b5f52e835082ad9b3c303bbac5eba329f6df760d416edb65390c8f2fa1",
+      "size": 10191
+    },
+    {
+      "path": "threadpool_inspector_v09/tools/validate_release_extension_closure.py",
+      "role": "read-only extension closure verifier",
+      "sha256": "fd6b8a1172d9f071c051fb62569a74c351a01d95312b56c99db9f26ef51a960e",
+      "size": 19297
+    },
+    {
+      "path": "volatility3_plugins/threadpool.py",
+      "role": "six-command public Volatility facade",
+      "sha256": "d8809da38436874b43ecf72ba56069e13c9605591db0e3d401048ad7b7dfed49",
+      "size": 1712
+    }
+  ],
+  "runtime_closure": {
+    "files": 123,
+    "path": "evidence/runtime-closure-v1.json",
+    "sha256": "00d52613bfc6f175f80385f457bc41b777f6c05cf217e8d5a5c3a33db756d633"
+  },
+  "schema": "threadpool-release-extension-distribution/v1"
+}

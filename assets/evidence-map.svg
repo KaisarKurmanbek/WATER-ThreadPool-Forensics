@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="510" viewBox="0 0 1280 510" role="img" aria-labelledby="title desc">
+<title id="title">Four object types, one callback destination</title><desc id="desc">Simplified graph from the controlled demo: Work, Timer, Wait and I/O objects share a private writable executable callback. The callback is not executed. Relationships are observed in memory, not inferred history.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#9b332b"/></marker></defs>
+<rect width="1280" height="510" rx="12" fill="#f5f2ed"/>
+<g font-family="Arial,Helvetica,sans-serif"><text x="48" y="47" fill="#59616d" font-size="13" letter-spacing="2">CONTROLLED CASE / RELATIONSHIP RECONSTRUCTION</text>
+<text x="48" y="93" fill="#20242c" font-size="29" font-weight="600">Four scheduling objects. One callback destination.</text>
+<g fill="none" stroke="#9b332b" stroke-width="1.5" marker-end="url(#arrow)"><path d="M310 270H380V165H466"/><path d="M380 270V235H466"/><path d="M380 270V305H466"/><path d="M380 270V375H466"/>
+<path d="M670 165H738L852 270H908"/><path d="M670 235H773L852 270"/><path d="M670 305H773L852 270"/><path d="M670 375H738L852 270"/></g>
+<g stroke="#d5d0c8" fill="#fff"><rect x="48" y="211" width="262" height="118" rx="6"/><rect x="466" y="137" width="204" height="56" rx="6"/><rect x="466" y="207" width="204" height="56" rx="6"/><rect x="466" y="277" width="204" height="56" rx="6"/><rect x="466" y="347" width="204" height="56" rx="6"/><rect x="908" y="201" width="324" height="138" rx="6"/></g>
+<g fill="#20242c" text-anchor="middle"><text x="179" y="249" font-size="21" font-weight="600">Recovered pool</text><text x="179" y="279" font-size="15" fill="#59616d">Process 4692</text><text x="179" y="304" font-size="13" fill="#59616d">Windows 10 x64 · 19045.6456</text>
+<text x="568" y="172" font-size="20">Work</text><text x="568" y="242" font-size="20">Timer</text><text x="568" y="312" font-size="20">Wait</text><text x="568" y="382" font-size="20">I/O</text>
+<text x="1070" y="239" font-size="21" font-weight="600">Shared callback</text><text x="1070" y="270" font-size="16" fill="#9b332b">Private · writable · executable</text><text x="1070" y="299" font-size="14" fill="#59616d">One-byte RET · never invoked</text></g>
+<path d="M48 439H1232" stroke="#d5d0c8"/><text x="48" y="473" fill="#59616d" font-size="14">Simplified from the frozen demo outputs. Edges express recovered relationships, not execution order.</text></g></svg>

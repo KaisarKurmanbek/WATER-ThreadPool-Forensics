@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "profile_id": "adaptive-exact-26300-44294cbd-3ce880a6a46e",
+  "build": 26300,
+  "product_types": [
+    "NtProductWinNt"
+  ],
+  "identity": {
+    "machine": 34404,
+    "pe_timestamp": 2729984534,
+    "size_of_image": 2539520,
+    "pdb_guid": "44294CBD-55E8-CD67-B3D5-6B689F03152D",
+    "pdb_age": 1,
+    "pdb_name": "ntdll.pdb"
+  },
+  "layout": {
+    "pool_absolute_window_start_root": 128,
+    "pool_links": 384,
+    "pool_relative_window_start_root": 248,
+    "timer_callback": 80,
+    "timer_context": 88,
+    "timer_due_time": 328,
+    "timer_period": 348,
+    "timer_pool": 144,
+    "timer_state_bytes": 352,
+    "timer_window": 344,
+    "timer_window_start_links": 288,
+    "worker_factory_start_parameter": 32,
+    "worker_factory_start_routine": 24
+  },
+  "object_layout": {
+    "io_direct": 200,
+    "io_file_handle": 272,
+    "object_callback": 80,
+    "object_context": 88,
+    "object_pool": 144,
+    "object_pool_links": 152,
+    "object_vfuncs": 8,
+    "pool_completion_port_handle": 64,
+    "pool_object_list": 80,
+    "pool_task_queues": 16,
+    "wait_direct": 392,
+    "wait_handle": 360,
+    "wait_packet": 368,
+    "work_task_list": 216,
+    "io_wrapper_callback": 0,
+    "io_wrapper_context": 24,
+    "wait_completion_apc_context": 56,
+    "wait_completion_key_context": 48
+  },
+  "vfunc_rvas": {
+    "Io": 1543144,
+    "Timer": 1543392,
+    "Wait": 1543472,
+    "Work": 1543424
+  },
+  "vfunc_deltas": {
+    "Io": -248,
+    "Timer": 0,
+    "Wait": 80,
+    "Work": 32
+  },
+  "evidence": {
+    "status": "supplemental",
+    "scope": [
+      "exact_ntdll_identity_only",
+      "windows_11_pro_x64_build_26300_ubr_9974",
+      "objects_rwx_positive_capture",
+      "wait_orphan_rwx_positive_capture",
+      "exercised_benign_control",
+      "exact_32_field_native_authority",
+      "exact_kernel_and_dispatcher_authority",
+      "volatility_2_28_3_runtime",
+      "official_stock_volatility_2_28_2_dump_scoped_config_runtime"
+    ],
+    "notes": "Exact-identity registration derived from candidate-v2 SHA-256 3ce880a6a46e2589fe88c9756c90062eae2a7ae73398e8e5d67e2c4cf1d98478 and candidate-v3 SHA-256 e31922c0c0ce1999537a0c3e7b337570a85486be50ad836113ba8c1c8376f17a. Three finalized captures bind manifests acd414df19aec6173f562f4acd790cbae2437080e4ce3bd3c654887ef4ff0bd8, c79a46e4a82318f018bee2fdbfc06ec308aa955fe8e0c60353070ae238c25465, and 36a9d42302f7126344296f2f436f13d4171928e8cfbca05413683e7fc7d4a6f9. Selection remains fail-closed on build, product type, and the complete native ntdll PE/RSDS identity. This is not a Windows-family, all-build-26300, or future-update compatibility claim. Pairing-heap ph_children is pinned separately by the dedicated v0.10.2 runtime to exact public-PDB type-path evidence."
+  }
+}

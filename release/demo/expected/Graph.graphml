@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="kind" for="node" attr.name="kind" attr.type="string"/>
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="node_attributes" for="node" attr.name="attributes" attr.type="string"/>
+  <key id="relation" for="edge" attr.name="relation" attr.type="string"/>
+  <key id="confidence" for="edge" attr.name="confidence" attr.type="string"/>
+  <key id="evidence" for="edge" attr.name="evidence_fields" attr.type="string"/>
+  <graph id="ThreadPoolEvidence" edgedefault="directed">
+    <node id="callback:4692:0x1db019e0000">
+      <data key="kind">Callback</data>
+      <data key="label">Callback 0x1db019e0000</data>
+      <data key="node_attributes">{"address":"0x1db019e0000","bytes":"c3000000000000000000000000000000","dirty":"Yes","file":"&lt;anonymous&gt;","module":"&lt;unmapped&gt;","page_sha256":"57982a4d17302ff91f9eee4d9f768db091445a45f8af03b8d8e37f9cf4c4a3b5","pid":4692,"private":"Yes","protection":"PAGE_EXECUTE_READWRITE"}</data>
+    </node>
+    <node id="callback:4692:0x7ffb679c29d0">
+      <data key="kind">Callback</data>
+      <data key="label">Callback 0x7ffb679c29d0</data>
+      <data key="node_attributes">{"address":"0x7ffb679c29d0","bytes":"488bcae9e8160000cccccccccccccccc","dirty":"No","file":"\\Windows\\System32\\KernelBase.dll","module":"KERNELBASE.dll","page_sha256":"f474a20ce0e75b7cb105e76f57d6ae05f7fc8cd1afb56c9c72cbb4ca472f95aa","pid":4692,"private":"No","protection":"PAGE_EXECUTE_WRITECOPY"}</data>
+    </node>
+    <node id="callback:4692:0x7ffb679c67d0">
+      <data key="kind">Callback</data>
+      <data key="label">Callback 0x7ffb679c67d0</data>
+      <data key="node_attributes">{"address":"0x7ffb679c67d0","bytes":"488bcae9b0060000cccccccccccccccc","dirty":"No","file":"\\Windows\\System32\\KernelBase.dll","module":"KERNELBASE.dll","page_sha256":"cd78b2b11d7b269b07c3b525b9578cc48f10859f32b54979504f343a985a5893","pid":4692,"private":"No","protection":"PAGE_EXECUTE_WRITECOPY"}</data>
+    </node>
+    <node id="callback:4692:0x7ffb69e35170">
+      <data key="kind">Callback</data>
+      <data key="label">Callback 0x7ffb69e35170</data>
+      <data key="node_attributes">{"address":"0x7ffb69e35170","bytes":"48895c2408555657415641574881ec50","dirty":"No","file":"\\Windows\\System32\\ntdll.dll","module":"ntdll.dll","page_sha256":"d8d1f7933725f133dce65aeb36a6d5357f9220a817e635105b9fb6be49ba0341","pid":4692,"private":"No","protection":"PAGE_EXECUTE_WRITECOPY"}</data>
+    </node>
+    <node id="callback:4692:0x7ffb69e50060">
+      <data key="kind">Callback</data>
+      <data key="label">Callback 0x7ffb69e50060</data>
+      <data key="node_attributes">{"address":"0x7ffb69e50060","bytes":"48895c2408574883ec20803d8fc31000","dirty":"No","file":"\\Windows\\System32\\ntdll.dll","module":"ntdll.dll","page_sha256":"ef431dc4f97594ff86d2987e6f331102f53971b84c83b12dd85595d90d9e5ac1","pid":4692,"private":"No","protection":"PAGE_EXECUTE_WRITECOPY"}</data>
+    </node>
+    <node id="callback:4692:0x7ffb69e53d20">
+      <data key="kind">Callback</data>
+      <data key="label">Callback 0x7ffb69e53d20</data>
+      <data key="node_attributes">{"address":"0x7ffb69e53d20","bytes":"488bc448895808488968104889701857","dirty":"No","file":"\\Windows\\System32\\ntdll.dll","module":"ntdll.dll","page_sha256":"da6d8fbb0cdd930a7ed28368fa58eb910659cc8faf2ed50b46683e5fec913c3a","pid":4692,"private":"No","protection":"PAGE_EXECUTE_WRITECOPY"}</data>
+    </node>
+    <node id="callback:4692:0x7ffb69e65260">
+      <data key="kind">Callback</data>
+      <data key="label">Callback 0x7ffb69e65260</data>
+      <data key="node_attributes">{"address":"0x7ffb69e65260","bytes":"4883ec284533c0488d0dd216f9ff33d2","dirty":"No","file":"\\Windows\\System32\\ntdll.dll","module":"ntdll.dll","page_sha256":"fe1525f3eaa690bb8c695e8a3f206d93525fd5ce42dfe6b5681399040c990d35","pid":4692,"private":"No","protection":"PAGE_EXECUTE_WRITECOPY"}</data>
+    </node>
+    <node id="callback:4692:0x7ffb69e7b490">
+      <data key="kind">Callback</data>
+      <data key="label">Callback 0x7ffb69e7b490</data>
+      <data key="node_attributes">{"address":"0x7ffb69e7b490","bytes":"48895c240848896c2410488974241857","dirty":"No","file":"\\Windows\\System32\\ntdll.dll","module":"ntdll.dll","page_sha256":"de6bdb0ad2d6ca067ad3acd8e446ed26b12ca1d20b2aec77450f5373433b8898","pid":4692,"private":"No","protection":"PAGE_EXECUTE_WRITECOPY"}</data>
+    </node>
+    <node id="callback:4692:0x7ffb69ef1d70">
+      <data key="kind">Callback</data>
+      <data key="label">Callback 0x7ffb69ef1d70</data>
+      <data key="node_attributes">{"address":"0x7ffb69ef1d70","bytes":"48895c2408574883ec20488d4a20488b","dirty":"No","file":"\\Windows\\System32\\ntdll.dll","module":"ntdll.dll","page_sha256":"2b505db7be106d398949c3498bb0f90c953153ac0b3feaed7989b636d480c445","pid":4692,"private":"No","protection":"PAGE_EXECUTE_WRITECOPY"}</data>
+    </node>
+    <node id="file_object:0xd80ed0535480">
+      <data key="kind">FileObject</data>
+      <data key="label">FileObject 0xd80ed0535480</data>
+      <data key="node_attributes">{"address":"0xd80ed0535480","completion_context":"0xffffd80ecff0ac90","source_handle":"0xa8"}</data>
+    </node>
+    <node id="io_completion_port:0xffffd80ed025a080">
+      <data key="kind">IoCompletionPort</data>
+      <data key="label">IoCompletionPort 0xffffd80ed025a080</data>
+      <data key="node_attributes">{"address":"0xffffd80ed025a080"}</data>
+    </node>
+    <node id="pool:4692:0x1db01a00b50">
+      <data key="kind">ThreadPool</data>
+      <data key="label">ThreadPool 0x1db01a00b50</data>
+      <data key="node_attributes">{"address":"0x1db01a00b50","pid":4692}</data>
+    </node>
+    <node id="pool:4692:0x1db01a05460">
+      <data key="kind">ThreadPool</data>
+      <data key="label">ThreadPool 0x1db01a05460</data>
+      <data key="node_attributes">{"address":"0x1db01a05460","pid":4692}</data>
+    </node>
+    <node id="pool:4692:0x1db01a08180">
+      <data key="kind">ThreadPool</data>
+      <data key="label">ThreadPool 0x1db01a08180</data>
+      <data key="node_attributes">{"address":"0x1db01a08180","pid":4692}</data>
+    </node>
+    <node id="process:4692">
+      <data key="kind">Process</data>
+      <data key="label">threadpool_obj (4692)</data>
+      <data key="node_attributes">{"build":19045,"name":"threadpool_obj","pid":4692}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a00970">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Wait 0x1db01a00970</data>
+      <data key="node_attributes">{"address":"0x1db01a00970","object_type":"Wait","pid":4692,"provenance":"PoolObjectList,WaitCompletionPacket","risk_level":"Low","risk_reasons":"invalid_context_pointer","risk_score":15,"type_source":"VFuncsRva","vfuncs":"0x7ffb69f0d160"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a02cb0">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Timer 0x1db01a02cb0</data>
+      <data key="node_attributes">{"address":"0x1db01a02cb0","object_type":"Timer","pid":4692,"provenance":"PoolObjectList","risk_level":"Info","risk_reasons":"none","risk_score":0,"type_source":"TimerHeap","vfuncs":"0x7ffb69f0d1c0"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a02e20">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Work 0x1db01a02e20</data>
+      <data key="node_attributes">{"address":"0x1db01a02e20","object_type":"Work","pid":4692,"provenance":"PoolObjectList","risk_level":"Info","risk_reasons":"none","risk_score":0,"type_source":"VFuncsRva","vfuncs":"0x7ffb69f0d1a0"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a041a0">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Timer 0x1db01a041a0</data>
+      <data key="node_attributes">{"address":"0x1db01a041a0","object_type":"Timer","pid":4692,"provenance":"PoolObjectList","risk_level":"Info","risk_reasons":"none","risk_score":0,"type_source":"VFuncsRva","vfuncs":"0x7ffb69f0d1c0"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a04310">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Wait 0x1db01a04310</data>
+      <data key="node_attributes">{"address":"0x1db01a04310","object_type":"Wait","pid":4692,"provenance":"PoolObjectList,WaitCompletionPacket","risk_level":"Low","risk_reasons":"invalid_context_pointer","risk_score":15,"type_source":"VFuncsRva","vfuncs":"0x7ffb69f0d160"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a04680">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Work 0x1db01a04680</data>
+      <data key="node_attributes">{"address":"0x1db01a04680","object_type":"Work","pid":4692,"provenance":"PoolObjectList","risk_level":"Info","risk_reasons":"none","risk_score":0,"type_source":"VFuncsRva","vfuncs":"0x7ffb69f0d1a0"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a04ac0">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Timer 0x1db01a04ac0</data>
+      <data key="node_attributes">{"address":"0x1db01a04ac0","object_type":"Timer","pid":4692,"provenance":"PoolObjectList","risk_level":"Info","risk_reasons":"none","risk_score":0,"type_source":"TimerHeap","vfuncs":"0x7ffb69f0d1c0"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a05640">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Timer 0x1db01a05640</data>
+      <data key="node_attributes">{"address":"0x1db01a05640","object_type":"Timer","pid":4692,"provenance":"PoolObjectList","risk_level":"Info","risk_reasons":"none","risk_score":0,"type_source":"VFuncsRva","vfuncs":"0x7ffb69f0d1c0"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a083f0">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Work 0x1db01a083f0</data>
+      <data key="node_attributes">{"address":"0x1db01a083f0","object_type":"Work","pid":4692,"provenance":"PoolObjectList","risk_level":"Critical","risk_reasons":"callback_writable_executable;callback_private_executable;callback_executable_without_file;callback_dirty_executable_page;callback_outside_loaded_module","risk_score":100,"type_source":"VFuncsRva","vfuncs":"0x7ffb69f0d1a0"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a084f0">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Timer 0x1db01a084f0</data>
+      <data key="node_attributes">{"address":"0x1db01a084f0","object_type":"Timer","pid":4692,"provenance":"PoolObjectList","risk_level":"Critical","risk_reasons":"callback_writable_executable;callback_private_executable;callback_executable_without_file;callback_dirty_executable_page;callback_outside_loaded_module","risk_score":100,"type_source":"TimerHeap","vfuncs":"0x7ffb69f0d1c0"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a08690">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Io 0x1db01a08690</data>
+      <data key="node_attributes">{"address":"0x1db01a08690","object_type":"Io","pid":4692,"provenance":"FileCompletionContext,PoolObjectList","risk_level":"Critical","risk_reasons":"callback_writable_executable;callback_private_executable;callback_executable_without_file;callback_dirty_executable_page;callback_outside_loaded_module","risk_score":100,"type_source":"VFuncsRva","vfuncs":"0x7ffb69f0d180"}</data>
+    </node>
+    <node id="thread_pool_object:4692:0x1db01a0bdb0">
+      <data key="kind">ThreadPoolObject</data>
+      <data key="label">Wait 0x1db01a0bdb0</data>
+      <data key="node_attributes">{"address":"0x1db01a0bdb0","object_type":"Wait","pid":4692,"provenance":"PoolObjectList,WaitCompletionPacket","risk_level":"Critical","risk_reasons":"callback_writable_executable;callback_private_executable;callback_executable_without_file;callback_dirty_executable_page;callback_outside_loaded_module","risk_score":100,"type_source":"VFuncsRva","vfuncs":"0x7ffb69f0d160"}</data>
+    </node>
+    <node id="wait_completion_packet:0xd80ed0476e70">
+      <data key="kind">WaitCompletionPacket</data>
+      <data key="label">Wait packet 0xd80ed0476e70</data>
+      <data key="node_attributes">{"address":"0xd80ed0476e70","direct_relation":"Embedded","key_context":"0x1db01a00af8"}</data>
+    </node>
+    <node id="wait_completion_packet:0xd80ed0477c40">
+      <data key="kind">WaitCompletionPacket</data>
+      <data key="label">Wait packet 0xd80ed0477c40</data>
+      <data key="node_attributes">{"address":"0xd80ed0477c40","direct_relation":"Embedded","key_context":"0x1db01a04498"}</data>
+    </node>
+    <node id="wait_completion_packet:0xd80ed04797e0">
+      <data key="kind">WaitCompletionPacket</data>
+      <data key="label">Wait packet 0xd80ed04797e0</data>
+      <data key="node_attributes">{"address":"0xd80ed04797e0","direct_relation":"Embedded","key_context":"0x1db01a0bf38"}</data>
+    </node>
+    <node id="worker_factory:0xd80ecdb87a70">
+      <data key="kind">WorkerFactory</data>
+      <data key="label">WorkerFactory 0xd80ecdb87a70</data>
+      <data key="node_attributes">{"address":"0xd80ecdb87a70","handle":"0x88"}</data>
+    </node>
+    <node id="worker_factory:0xd80ecdb87d20">
+      <data key="kind">WorkerFactory</data>
+      <data key="label">WorkerFactory 0xd80ecdb87d20</data>
+      <data key="node_attributes">{"address":"0xd80ecdb87d20","handle":"0xb0"}</data>
+    </node>
+    <node id="worker_factory:0xd80ecf6efa70">
+      <data key="kind">WorkerFactory</data>
+      <data key="label">WorkerFactory 0xd80ecf6efa70</data>
+      <data key="node_attributes">{"address":"0xd80ecf6efa70","handle":"0x14"}</data>
+    </node>
+    <edge id="e0" source="file_object:0xd80ed0535480" target="io_completion_port:0xffffd80ed025a080">
+      <data key="relation">completion_context_references</data>
+      <data key="confidence">Structural</data>
+      <data key="evidence">["FileCompletionContext","FileCompletionPort","FileObject"]</data>
+    </edge>
+    <edge id="e1" source="io_completion_port:0xffffd80ed025a080" target="thread_pool_object:4692:0x1db01a08690">
+      <data key="relation">completion_key_references</data>
+      <data key="confidence">Validated</data>
+      <data key="evidence">["FileCompletionKey","FileCompletionPort","Object"]</data>
+    </edge>
+    <edge id="e2" source="pool:4692:0x1db01a00b50" target="thread_pool_object:4692:0x1db01a00970">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e3" source="pool:4692:0x1db01a00b50" target="thread_pool_object:4692:0x1db01a02cb0">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e4" source="pool:4692:0x1db01a00b50" target="thread_pool_object:4692:0x1db01a041a0">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e5" source="pool:4692:0x1db01a00b50" target="thread_pool_object:4692:0x1db01a04310">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e6" source="pool:4692:0x1db01a00b50" target="thread_pool_object:4692:0x1db01a04680">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e7" source="pool:4692:0x1db01a00b50" target="thread_pool_object:4692:0x1db01a04ac0">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e8" source="pool:4692:0x1db01a05460" target="thread_pool_object:4692:0x1db01a02e20">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e9" source="pool:4692:0x1db01a05460" target="thread_pool_object:4692:0x1db01a05640">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e10" source="pool:4692:0x1db01a08180" target="thread_pool_object:4692:0x1db01a083f0">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e11" source="pool:4692:0x1db01a08180" target="thread_pool_object:4692:0x1db01a084f0">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e12" source="pool:4692:0x1db01a08180" target="thread_pool_object:4692:0x1db01a08690">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e13" source="pool:4692:0x1db01a08180" target="thread_pool_object:4692:0x1db01a0bdb0">
+      <data key="relation">references_object</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Object","ObjectPool","Pool","Provenance"]</data>
+    </edge>
+    <edge id="e14" source="process:4692" target="file_object:0xd80ed0535480">
+      <data key="relation">owns_handle_to</data>
+      <data key="confidence">Structural</data>
+      <data key="evidence">["FileCompletionSourceHandle","FileCompletionSourcePID","FileObject"]</data>
+    </edge>
+    <edge id="e15" source="process:4692" target="worker_factory:0xd80ecdb87a70">
+      <data key="relation">owns_handle_to</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Handle","PID","WorkerFactory"]</data>
+    </edge>
+    <edge id="e16" source="process:4692" target="worker_factory:0xd80ecdb87d20">
+      <data key="relation">owns_handle_to</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Handle","PID","WorkerFactory"]</data>
+    </edge>
+    <edge id="e17" source="process:4692" target="worker_factory:0xd80ecf6efa70">
+      <data key="relation">owns_handle_to</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Handle","PID","WorkerFactory"]</data>
+    </edge>
+    <edge id="e18" source="thread_pool_object:4692:0x1db01a00970" target="callback:4692:0x7ffb69e35170">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e19" source="thread_pool_object:4692:0x1db01a02cb0" target="callback:4692:0x7ffb679c29d0">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e20" source="thread_pool_object:4692:0x1db01a02e20" target="callback:4692:0x7ffb69e50060">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e21" source="thread_pool_object:4692:0x1db01a041a0" target="callback:4692:0x7ffb69e7b490">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e22" source="thread_pool_object:4692:0x1db01a04310" target="callback:4692:0x7ffb69e53d20">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e23" source="thread_pool_object:4692:0x1db01a04680" target="callback:4692:0x7ffb69ef1d70">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e24" source="thread_pool_object:4692:0x1db01a04ac0" target="callback:4692:0x7ffb679c67d0">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e25" source="thread_pool_object:4692:0x1db01a05640" target="callback:4692:0x7ffb69e65260">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e26" source="thread_pool_object:4692:0x1db01a083f0" target="callback:4692:0x1db019e0000">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e27" source="thread_pool_object:4692:0x1db01a084f0" target="callback:4692:0x1db019e0000">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e28" source="thread_pool_object:4692:0x1db01a08690" target="callback:4692:0x1db019e0000">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e29" source="thread_pool_object:4692:0x1db01a0bdb0" target="callback:4692:0x1db019e0000">
+      <data key="relation">references_callback</data>
+      <data key="confidence">High</data>
+      <data key="evidence">["Callback","CallbackSource","Object"]</data>
+    </edge>
+    <edge id="e30" source="wait_completion_packet:0xd80ed0476e70" target="thread_pool_object:4692:0x1db01a00970">
+      <data key="relation">key_context_references</data>
+      <data key="confidence">Validated</data>
+      <data key="evidence">["CompletionKeyContext","CompletionPacketBody","Object"]</data>
+    </edge>
+    <edge id="e31" source="wait_completion_packet:0xd80ed0477c40" target="thread_pool_object:4692:0x1db01a04310">
+      <data key="relation">key_context_references</data>
+      <data key="confidence">Validated</data>
+      <data key="evidence">["CompletionKeyContext","CompletionPacketBody","Object"]</data>
+    </edge>
+    <edge id="e32" source="wait_completion_packet:0xd80ed04797e0" target="thread_pool_object:4692:0x1db01a0bdb0">
+      <data key="relation">key_context_references</data>
+      <data key="confidence">Validated</data>
+      <data key="evidence">["CompletionKeyContext","CompletionPacketBody","Object"]</data>
+    </edge>
+    <edge id="e33" source="worker_factory:0xd80ecdb87a70" target="pool:4692:0x1db01a05460">
+      <data key="relation">start_parameter_references</data>
+      <data key="confidence">Structural</data>
+      <data key="evidence">["Pool","WorkerFactory"]</data>
+    </edge>
+    <edge id="e34" source="worker_factory:0xd80ecdb87d20" target="pool:4692:0x1db01a08180">
+      <data key="relation">start_parameter_references</data>
+      <data key="confidence">Structural</data>
+      <data key="evidence">["Pool","WorkerFactory"]</data>
+    </edge>
+    <edge id="e35" source="worker_factory:0xd80ecf6efa70" target="pool:4692:0x1db01a00b50">
+      <data key="relation">start_parameter_references</data>
+      <data key="confidence">Structural</data>
+      <data key="evidence">["Pool","WorkerFactory"]</data>
+    </edge>
+  </graph>
+</graphml>

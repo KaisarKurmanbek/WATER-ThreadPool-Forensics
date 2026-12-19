@@ -1,0 +1,621 @@
+{
+  "core_registration_sha256": "740db0cb070f6bb28579ff4026cf6f4422c72bdb23d57f5444ca786b1cddd852",
+  "files": {
+    "threadpool_inspector/__init__.py": {
+      "path": "threadpool_inspector/__init__.py",
+      "sha256": "ee6e2e95a5b765a37b2829b416982adbf997a0f108753cb3356993f08d93e2f5",
+      "size": 53
+    },
+    "threadpool_inspector/volatility3_plugins/__init__.py": {
+      "path": "threadpool_inspector/volatility3_plugins/__init__.py",
+      "sha256": "cfe1fe50b15c71ad7afd3b6f032a0f6ce00de24c87b5800595155058d74514c3",
+      "size": 70
+    },
+    "threadpool_inspector/volatility3_plugins/threadpool.py": {
+      "path": "threadpool_inspector/volatility3_plugins/threadpool.py",
+      "sha256": "ca0d9b063d2f20aca4c3e15998a4bb5493ac6364729b6fd1574ad7ada75d1f3f",
+      "size": 107880
+    },
+    "threadpool_inspector_v09/__init__.py": {
+      "path": "threadpool_inspector_v09/__init__.py",
+      "sha256": "4cad833ba7cad25927a3829ceaada377b8a5df41478fe9f11d799328f74e42b0",
+      "size": 316
+    },
+    "threadpool_inspector_v09/adaptive_candidate_v3.py": {
+      "path": "threadpool_inspector_v09/adaptive_candidate_v3.py",
+      "sha256": "c339eae8debebf8eb7bd84c6ed8bdea103e5442cc3f1ff96433c90eb987efe14",
+      "size": 16105
+    },
+    "threadpool_inspector_v09/adaptive_dispatchers.py": {
+      "path": "threadpool_inspector_v09/adaptive_dispatchers.py",
+      "sha256": "6a93a384460613dd4c52aedbf5eedb10ae4e9dca06cfb6d04201dbf5e78070a8",
+      "size": 9787
+    },
+    "threadpool_inspector_v09/adaptive_promotion.py": {
+      "path": "threadpool_inspector_v09/adaptive_promotion.py",
+      "sha256": "e8d665bb1088cdc65f6074037f3a1d72d5da959525fdcab59f4dc7b3f5b481bc",
+      "size": 20686
+    },
+    "threadpool_inspector_v09/adaptive_report.py": {
+      "path": "threadpool_inspector_v09/adaptive_report.py",
+      "sha256": "3352423fd75284156b08424935da648ad242927f5cbcfbb2a2c04edcf0850a25",
+      "size": 7014
+    },
+    "threadpool_inspector_v09/adaptive_runtime.py": {
+      "path": "threadpool_inspector_v09/adaptive_runtime.py",
+      "sha256": "0e3e87853f1be9818b59ef27a90360244bc433a6b55ce48cef81af2cec8c0ecd",
+      "size": 2634
+    },
+    "threadpool_inspector_v09/callback_flow.py": {
+      "path": "threadpool_inspector_v09/callback_flow.py",
+      "sha256": "2181a8e6f6e8851c5bb0a21d2d2dfeb8f433d43d408ab9accd3e28e6c9382704",
+      "size": 8271
+    },
+    "threadpool_inspector_v09/cross_build_benign_inventory.py": {
+      "path": "threadpool_inspector_v09/cross_build_benign_inventory.py",
+      "sha256": "b2dd177d1d846d0c755c4f0b6e5c13c77ef11151082b1fcb9f4faf755104f680",
+      "size": 9480
+    },
+    "threadpool_inspector_v09/cross_build_dispatcher_evidence.py": {
+      "path": "threadpool_inspector_v09/cross_build_dispatcher_evidence.py",
+      "sha256": "6b095d25993b9801261a733089b36ee384968f747df89bbffb11f54758cf70ef",
+      "size": 6340
+    },
+    "threadpool_inspector_v09/cross_build_probe_contract.py": {
+      "path": "threadpool_inspector_v09/cross_build_probe_contract.py",
+      "sha256": "a4aba841ca08bf0e423cc10de5df481cf21d4f7d6e16e9e7be8e7628eb5eb371",
+      "size": 4155
+    },
+    "threadpool_inspector_v09/cross_build_ram_probe_evidence.py": {
+      "path": "threadpool_inspector_v09/cross_build_ram_probe_evidence.py",
+      "sha256": "830144483c548dcbfc8e641e12037163e19f92fc37675167b1dd2e0d8702c8ce",
+      "size": 13938
+    },
+    "threadpool_inspector_v09/cross_build_vad_protection.py": {
+      "path": "threadpool_inspector_v09/cross_build_vad_protection.py",
+      "sha256": "78a3429906dc398eea127409beef4e977279a078fd131a18a280c60068bd739a",
+      "size": 3459
+    },
+    "threadpool_inspector_v09/evidence_graph.py": {
+      "path": "threadpool_inspector_v09/evidence_graph.py",
+      "sha256": "9325443d6838b18e097ec8374ccb0c667cfd912a52f282d27e214db016a5d024",
+      "size": 19943
+    },
+    "threadpool_inspector_v09/global_io_wrapper_dispatchers.json": {
+      "path": "threadpool_inspector_v09/global_io_wrapper_dispatchers.json",
+      "sha256": "2822e46f92f83615a7a2b685a05729d8519dc577a2bc3c85b349526ebedb3cad",
+      "size": 851
+    },
+    "threadpool_inspector_v09/global_io_wrapper_dispatchers_v0100.json": {
+      "path": "threadpool_inspector_v09/global_io_wrapper_dispatchers_v0100.json",
+      "sha256": "6687c41fbad21bb2fa651b5ec69e06ecfce064cdc5bca07082948cc5d8b3fe9a",
+      "size": 469
+    },
+    "threadpool_inspector_v09/global_io_wrapper_dispatchers_v0101.json": {
+      "path": "threadpool_inspector_v09/global_io_wrapper_dispatchers_v0101.json",
+      "sha256": "fa1a89eb9caf1983b8cd39263f957d0ded7fa8760b75b24652e8ac23eb61d2f6",
+      "size": 863
+    },
+    "threadpool_inspector_v09/global_io_wrapper_dispatchers_v0102_26300.json": {
+      "path": "threadpool_inspector_v09/global_io_wrapper_dispatchers_v0102_26300.json",
+      "sha256": "eb254d73795a2320f97f81353fcf7a7cf95a02954012673549a323484271f4f9",
+      "size": 869
+    },
+    "threadpool_inspector_v09/global_io_wrapper_dispatchers_v0110.json": {
+      "path": "threadpool_inspector_v09/global_io_wrapper_dispatchers_v0110.json",
+      "sha256": "6060631d90ee309eaf4576a5c368c37ab74c24e07fb4057fb538c6250966e50e",
+      "size": 2131
+    },
+    "threadpool_inspector_v09/global_io_wrapper_dispatchers_v097.json": {
+      "path": "threadpool_inspector_v09/global_io_wrapper_dispatchers_v097.json",
+      "sha256": "dfc417f69d3e8198643346988963260f0a75c3c88319f8ef8c4c286d8265c4c0",
+      "size": 475
+    },
+    "threadpool_inspector_v09/global_io_wrapper_dispatchers_v099.json": {
+      "path": "threadpool_inspector_v09/global_io_wrapper_dispatchers_v099.json",
+      "sha256": "8e6238bdd8bd3fd490a6d86de0cc728b14a7b0d3a5572d612521ad0fd04148f7",
+      "size": 869
+    },
+    "threadpool_inspector_v09/global_runtime_layout_v0100.json": {
+      "path": "threadpool_inspector_v09/global_runtime_layout_v0100.json",
+      "sha256": "17a3e22762c3d277e22922d10ede18bdaa850c38d10ef86fe000b8cc5380acd4",
+      "size": 859
+    },
+    "threadpool_inspector_v09/global_runtime_layout_v0101.json": {
+      "path": "threadpool_inspector_v09/global_runtime_layout_v0101.json",
+      "sha256": "2fd160434a3393472101240938951efaf200f8f628db4a52191d01d95d15516b",
+      "size": 1956
+    },
+    "threadpool_inspector_v09/global_runtime_layout_v0102_26300.json": {
+      "path": "threadpool_inspector_v09/global_runtime_layout_v0102_26300.json",
+      "sha256": "d90d8da9d6ce3bdf891cbdd9c03e285a3e5ae0be11a3d6114a73af2055538514",
+      "size": 1003
+    },
+    "threadpool_inspector_v09/global_runtime_layout_v0110.json": {
+      "path": "threadpool_inspector_v09/global_runtime_layout_v0110.json",
+      "sha256": "25d0aa673ebc0d906f8405c9a9b090506ad52a2d09b9b1c2d2bb8d70e499fb9e",
+      "size": 2528
+    },
+    "threadpool_inspector_v09/global_runtime_layout_v099.json": {
+      "path": "threadpool_inspector_v09/global_runtime_layout_v099.json",
+      "sha256": "e614787f22f8baa551168b27a7a0ca71765d19614788d6ba7b253dc20ceafe84",
+      "size": 759
+    },
+    "threadpool_inspector_v09/integrity.py": {
+      "path": "threadpool_inspector_v09/integrity.py",
+      "sha256": "99014e2bf782bf11658c71ab609511c59983e823e1a02d827672ab2fc9a6c8f8",
+      "size": 7628
+    },
+    "threadpool_inspector_v09/io_callback_resolution.py": {
+      "path": "threadpool_inspector_v09/io_callback_resolution.py",
+      "sha256": "832c65aa0a3072d19e6f94105e69665d1c39ecafaa55286069afe6b5c8f3ad17",
+      "size": 8223
+    },
+    "threadpool_inspector_v09/io_wrapper_dispatchers.json": {
+      "path": "threadpool_inspector_v09/io_wrapper_dispatchers.json",
+      "sha256": "edadb408691b2d6192df9ab383a45cc1453d21502b0821b969a4326115bdb2de",
+      "size": 2410
+    },
+    "threadpool_inspector_v09/isf_profile_evidence.py": {
+      "path": "threadpool_inspector_v09/isf_profile_evidence.py",
+      "sha256": "628f2545012f6139cd99decfd850822bfe36935cc90faaf328dda8b55272b954",
+      "size": 13920
+    },
+    "threadpool_inspector_v09/live_dispatcher_evidence.py": {
+      "path": "threadpool_inspector_v09/live_dispatcher_evidence.py",
+      "sha256": "76f3e218e679d91379d7b951f768ea34076394473fca05511a98fdde8d330e4b",
+      "size": 6775
+    },
+    "threadpool_inspector_v09/no_pdb_profile_evidence.py": {
+      "path": "threadpool_inspector_v09/no_pdb_profile_evidence.py",
+      "sha256": "bc3860efdc96fd4e9dfd8b12cd29a4e71a28730e1d04303dedd8675f7205ad13",
+      "size": 17084
+    },
+    "threadpool_inspector_v09/ntdll_identity.py": {
+      "path": "threadpool_inspector_v09/ntdll_identity.py",
+      "sha256": "34a7e1b8fce4fe813a5e34b98146f64eb92f46db6f83084b1000305d682033f5",
+      "size": 9520
+    },
+    "threadpool_inspector_v09/profile_registry.py": {
+      "path": "threadpool_inspector_v09/profile_registry.py",
+      "sha256": "f01b2b5286c2a95d75371f9331181b87c6fcb2e796549cb8603392a83fa049aa",
+      "size": 11066
+    },
+    "threadpool_inspector_v09/profiles/adaptive-exact-19045-180bf1b9-115dd453a072.json": {
+      "path": "threadpool_inspector_v09/profiles/adaptive-exact-19045-180bf1b9-115dd453a072.json",
+      "sha256": "d97a69b66e5fb529bcae5baa86e3b47955bbe2a1018a253e8853200cc0653f58",
+      "size": 2664
+    },
+    "threadpool_inspector_v09/profiles/adaptive-exact-19045-76c7bbfd-c37fa3467ec4.json": {
+      "path": "threadpool_inspector_v09/profiles/adaptive-exact-19045-76c7bbfd-c37fa3467ec4.json",
+      "sha256": "cde24ed635ef204ff9b891973509208f45710bc5ccc2ee4be2a68ca358b8d552",
+      "size": 2592
+    },
+    "threadpool_inspector_v09/profiles/adaptive-exact-26200-44294cbd-168c19201f10.json": {
+      "path": "threadpool_inspector_v09/profiles/adaptive-exact-26200-44294cbd-168c19201f10.json",
+      "sha256": "440cec47437f1ac6e7030c1352cad7e4e0446c9f60735b90c5b8ab00ec74213f",
+      "size": 2535
+    },
+    "threadpool_inspector_v09/profiles/adaptive-exact-26300-44294cbd-3ce880a6a46e.json": {
+      "path": "threadpool_inspector_v09/profiles/adaptive-exact-26300-44294cbd-3ce880a6a46e.json",
+      "sha256": "fdbf65bf15c2553d05ece2bfd4f6cd8fe3606ff457e597ab5603c460c8228dbb",
+      "size": 2762
+    },
+    "threadpool_inspector_v09/profiles/adaptive-global-26100-c031d45b-d804386bb6c8.json": {
+      "path": "threadpool_inspector_v09/profiles/adaptive-global-26100-c031d45b-d804386bb6c8.json",
+      "sha256": "69bd9d08d14a2c68a6caad32360ce33ed40c1b21dbb539f83af4e8b094a4ca52",
+      "size": 2243
+    },
+    "threadpool_inspector_v09/profiles/adaptive-global-no-pdb-26100-bb58288f-9887d80a9d5b.json": {
+      "path": "threadpool_inspector_v09/profiles/adaptive-global-no-pdb-26100-bb58288f-9887d80a9d5b.json",
+      "sha256": "4e6c679d6f433a80dff8147b0477898e98d24445c1c68d53403a4842916dcaa9",
+      "size": 2150
+    },
+    "threadpool_inspector_v09/profiles/server2022-20348-x64-a2f0e94c.json": {
+      "path": "threadpool_inspector_v09/profiles/server2022-20348-x64-a2f0e94c.json",
+      "sha256": "3fa6931d2bd8e6c93065b4107cac920900450137cfd85c105d748ecbd7b79ffc",
+      "size": 1745
+    },
+    "threadpool_inspector_v09/profiles/server2025-26100-x64-9c2df547.json": {
+      "path": "threadpool_inspector_v09/profiles/server2025-26100-x64-9c2df547.json",
+      "sha256": "8927b016c0ffe67795924d90f89351073399a3cf54f672535e66141a5f25338a",
+      "size": 1765
+    },
+    "threadpool_inspector_v09/profiles/win11-ltsc-26100-x64-219d0663.json": {
+      "path": "threadpool_inspector_v09/profiles/win11-ltsc-26100-x64-219d0663.json",
+      "sha256": "e3363c755a4ecffa294c84f81a3dde71fc81c453f938b2991d829a39016f0b4c",
+      "size": 1893
+    },
+    "threadpool_inspector_v09/release_profile_bridge.py": {
+      "path": "threadpool_inspector_v09/release_profile_bridge.py",
+      "sha256": "0467113af74922fd61a5086b9358999963c77dbdb5469e6eba80e56290c0e9ee",
+      "size": 15818
+    },
+    "threadpool_inspector_v09/row_adapter.py": {
+      "path": "threadpool_inspector_v09/row_adapter.py",
+      "sha256": "b896aab890869bd6ffdf595c7444a362c765cd0d288585f023131251ea0cf6bf",
+      "size": 1686
+    },
+    "threadpool_inspector_v09/semantic_profile_evidence.py": {
+      "path": "threadpool_inspector_v09/semantic_profile_evidence.py",
+      "sha256": "cd2bee1a4e9f3901de86c535719403d6525903d0f3d993e50b0e2b0f35da3624",
+      "size": 31985
+    },
+    "threadpool_inspector_v09/temporary_attributes.py": {
+      "path": "threadpool_inspector_v09/temporary_attributes.py",
+      "sha256": "7a205466ca598bd82f116d85cf4e09d18e5acfeebb64bd7122982fe1c06677ab",
+      "size": 791
+    },
+    "threadpool_inspector_v09/tools/authenticate_ram_consensus.py": {
+      "path": "threadpool_inspector_v09/tools/authenticate_ram_consensus.py",
+      "sha256": "bc12179f44abb7e3f1b00cdfb35fd8b3298c6aeaac801fc22e728667dd4ea6f2",
+      "size": 9394
+    },
+    "threadpool_inspector_v09/tools/authenticate_ram_consensus_v3.py": {
+      "path": "threadpool_inspector_v09/tools/authenticate_ram_consensus_v3.py",
+      "sha256": "6d845b65353ab169e584debebc3b95d5f5ff7ac08cae0bb6c8693b2186fa48cb",
+      "size": 11185
+    },
+    "threadpool_inspector_v09/tools/build_finalized_benign_consensus.py": {
+      "path": "threadpool_inspector_v09/tools/build_finalized_benign_consensus.py",
+      "sha256": "b9e4e644dc832ac6417b3a20de1c2c7ce20eb39e6a9d0c22450585dc589673a6",
+      "size": 12951
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v092.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v092.py",
+      "sha256": "07d132b1c1c5c68a506e20a18a34e70ce6c8dcfcb2683097480f648727038b95",
+      "size": 571
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v093.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v093.py",
+      "sha256": "c4d45aeffbdf27c16828c84f06ead42770be9d42776147f68f204ef9a75518f5",
+      "size": 569
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v096.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v096.py",
+      "sha256": "fa6b1d3b5690fdedf622ad677d7c9e9a0c27c4d6373febc2e714db4835dc4bec",
+      "size": 569
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v098.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v098.py",
+      "sha256": "de04e8841ba6b3b602ff0a560e76208170a44b3c7707b7459bf1fcc8f26af541",
+      "size": 567
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v099.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/adaptive_v099.py",
+      "sha256": "c360aac4c9a5adcb65138fb8af21485a2cefb9dfaa3bc6ed6fb408b1d8acd747",
+      "size": 558
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/global_v0100.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/global_v0100.py",
+      "sha256": "4120b0dc528b4b0d06d8c54608c536353db61c95106d5c0beecd2864df732662",
+      "size": 555
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/global_v0101.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/global_v0101.py",
+      "sha256": "9af6bd9238246dba2f96a924095e457afed8dbaea2516ee2cd5317b9fab557a1",
+      "size": 555
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/global_v0102_26300.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/global_v0102_26300.py",
+      "sha256": "e8122f006de3748b196a78cae79a146a92009ea6c2e6ca9230e172001709ba52",
+      "size": 623
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/global_v0110.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/global_v0110.py",
+      "sha256": "00103cb0f9f8eef4c515b25242d7bd5b5bcdf890c39ae211ab63c36fe41b9af8",
+      "size": 555
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/global_v094.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/global_v094.py",
+      "sha256": "f609e64f26d5c369b322fac650d631f15b37486cbe045f6ebd86659189852ceb",
+      "size": 554
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/global_v095.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/global_v095.py",
+      "sha256": "71513bf9b641995d02786466192a9ee73180d83780cb6f7637f81811de2348eb",
+      "size": 545
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/global_v099.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/global_v099.py",
+      "sha256": "f2ff63a102ee68f1f6ae5a2ccb1b1fabdd95e7e145c82c6bcf2e5c9b17c8682a",
+      "size": 544
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/probe_v092.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/probe_v092.py",
+      "sha256": "49fab568691f1fdc9959f4b2478e4fd03efc77e05eebfbaedf76fa7c940d3c87",
+      "size": 238
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/probe_v093.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/probe_v093.py",
+      "sha256": "e52c08987c47bdf137c0dbda351f828a043c1e8d17244a7c8a2ce6cd493e38c9",
+      "size": 231
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/probe_v094.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/probe_v094.py",
+      "sha256": "1ae9d490b71104a29809cea3b8c4316924144d446cafdcfc09615aa783a44d73",
+      "size": 231
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/probe_v096.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/probe_v096.py",
+      "sha256": "b64176eb816ff777a0b9eba78572f7e40c5847550fe4633750f3dfd6ade63c6a",
+      "size": 231
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/probe_v098.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/probe_v098.py",
+      "sha256": "7c00c733704e53cf323cd2129278ada668d6fd9daba3647b6315693b6d449ca8",
+      "size": 229
+    },
+    "threadpool_inspector_v09/volatility3_plugin_loader/probe_v099.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugin_loader/probe_v099.py",
+      "sha256": "616a960ced0c57f27fe6cc8cb3b2018ab220c40021c0be8e9da3d50176f45bcf",
+      "size": 226
+    },
+    "threadpool_inspector_v09/volatility3_plugins/__init__.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/__init__.py",
+      "sha256": "d324ea9798f869d3d289467125918354ca185b4cec989724d73401d830f67bc8",
+      "size": 69
+    },
+    "threadpool_inspector_v09/volatility3_plugins/adaptive_dispatcher_runtime.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/adaptive_dispatcher_runtime.py",
+      "sha256": "a39127fe54566afb36969c940d3ece4d07cee0f061b37b705a32e07025615b9c",
+      "size": 7608
+    },
+    "threadpool_inspector_v09/volatility3_plugins/adaptive_dispatcher_runtime_v096.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/adaptive_dispatcher_runtime_v096.py",
+      "sha256": "b744cec59ebcb0d47fc670f845cc28b91ca7b59c6458e7e313c65a2aea8e81a8",
+      "size": 4153
+    },
+    "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_no_pdb_v097.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_no_pdb_v097.py",
+      "sha256": "3414e608aadc280cf5ff6e54b832b3692185f3b8fac9f549725726a393e52264",
+      "size": 13238
+    },
+    "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v092.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v092.py",
+      "sha256": "18fe49b4a58c6a2ef7902df9359fa8605ec477313f5bfe3f695c645fe1040005",
+      "size": 13682
+    },
+    "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v093.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v093.py",
+      "sha256": "d17bac2894d3c338f7168c64803af70719ab3ea9f033c59a415075d356497421",
+      "size": 524
+    },
+    "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v094.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v094.py",
+      "sha256": "143f9ce8b3eb0a1f3ce4fd7df67b3ef963cde77242a85d5d346a4d253169f069",
+      "size": 517
+    },
+    "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v096.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v096.py",
+      "sha256": "87339019243c21c2142f64b1b877911e69f7db6f6bdecf389711859e3190cdb2",
+      "size": 451
+    },
+    "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v098.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v098.py",
+      "sha256": "29b6e1bed7ac28b79dcb19365072748df6c2a4724a9a48a496ccfc11f01f7140",
+      "size": 2224
+    },
+    "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v099.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/adaptive_probe_v099.py",
+      "sha256": "8f45177c06bcc2f6a7bd1c90fef94f2d318c60e846dc0d82f39d6d20eb9a98c7",
+      "size": 2010
+    },
+    "threadpool_inspector_v09/volatility3_plugins/cross_build_benign_inventory_v098.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/cross_build_benign_inventory_v098.py",
+      "sha256": "c5a1668d43ee02583b8da479b80fbd91df78e7840240f311ac405c568956db2f",
+      "size": 5750
+    },
+    "threadpool_inspector_v09/volatility3_plugins/cross_build_details_v098.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/cross_build_details_v098.py",
+      "sha256": "d4419172b203a4ce78a57cb114b5006fb89c9e493d6589c5fea690d7317e7e93",
+      "size": 7842
+    },
+    "threadpool_inspector_v09/volatility3_plugins/cross_build_probe_v098.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/cross_build_probe_v098.py",
+      "sha256": "ae84eea3f8aaef1eaad2d039ee05076cfca64b99ce21781e4e6d41aa88c40633",
+      "size": 8159
+    },
+    "threadpool_inspector_v09/volatility3_plugins/exact_rva_classification_v093.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/exact_rva_classification_v093.py",
+      "sha256": "d9fac4971693b872a42d2603601590817d3934cd071956899fe42778a46a6842",
+      "size": 1390
+    },
+    "threadpool_inspector_v09/volatility3_plugins/kernel_bridge_handle_probe_v097.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/kernel_bridge_handle_probe_v097.py",
+      "sha256": "54492ae7a93f440049487a370b0407e060d1ddc8444e52f8fc04106a42fafe00",
+      "size": 4574
+    },
+    "threadpool_inspector_v09/volatility3_plugins/pool_root_attestation_v094.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/pool_root_attestation_v094.py",
+      "sha256": "c3fc39cf872791e270da8323de63d904a83b156033607a2f7fc9fb58b2e4b0ab",
+      "size": 1368
+    },
+    "threadpool_inspector_v09/volatility3_plugins/process_source_v099.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/process_source_v099.py",
+      "sha256": "a16b1932cb6fe9eacb05ef66b86151d10efa3c93818bdcaa84c4485e4eff3da4",
+      "size": 6053
+    },
+    "threadpool_inspector_v09/volatility3_plugins/risk_scoring_v097.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/risk_scoring_v097.py",
+      "sha256": "1b89c51c48c8b1992f28f4477517b9e7126d6ce047a649dfb442cc37030001ed",
+      "size": 4509
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v092.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v092.py",
+      "sha256": "a39b600a534e7faf728539252f8f57bfeb05cdd5ed257187b2912ee9ee776668",
+      "size": 6119
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v093.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v093.py",
+      "sha256": "70822b6505267484f1a6c34b17059b84b41b1d10f760b11d5bcda6cba266f845",
+      "size": 459
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v096.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v096.py",
+      "sha256": "4eb7eced143201905d2da127578410f2791aacbce31e700a0d5b39caa055b451",
+      "size": 466
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v097.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v097.py",
+      "sha256": "b5d8087c8e966e60d4efe1a59099b9e3cbd2b9f1b448305068681d986df46224",
+      "size": 429
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v098.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v098.py",
+      "sha256": "31414740bd3b8cf4d6e11eb933c6b66c1c93c961795bf079fe822b21f159356e",
+      "size": 3827
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v099.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_adaptive_v099.py",
+      "sha256": "0d698dc26efd8788de7a8bcb85235dde1ff72c9c562a5057bec7a1bc1f5fc853",
+      "size": 3713
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v092.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v092.py",
+      "sha256": "c8a78dd906fdbaab8e445c463f8fcd499df377d5308a83f8d3c8a6e4fba2eee4",
+      "size": 1963
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v093.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v093.py",
+      "sha256": "141fb18859bffbf790b2a896ab76ccd5d4216f10a66f8f4c8b06882cd929b0f3",
+      "size": 1428
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v096.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v096.py",
+      "sha256": "44ce98cef22ab0631f1a0aa9d977fced8b423ecb7066a92484a72d33584cb95a",
+      "size": 1313
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v097.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v097.py",
+      "sha256": "6df45c7d7a8204a261f1da2cd367d7ecdba243965ba0ae00d82dee44a57b371e",
+      "size": 669
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v098.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v098.py",
+      "sha256": "a6303e8d937f6e2771755ea868c3362a19c6662fc39bd620a4352e060d8ae55e",
+      "size": 1289
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v099.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_adaptive_v099.py",
+      "sha256": "0e7b9dabe3d29c899e877a860b5b59b73155458bb4318a36ae1b68b7e4b5eaa2",
+      "size": 2455
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_cross_build_v098.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_cross_build_v098.py",
+      "sha256": "cfc34cb468cdd496ce62369fd3b0e87c4087ba179181c0cb1ca1ef69475e911e",
+      "size": 8655
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v0100.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v0100.py",
+      "sha256": "6d4b2c448d6090bcdcb31e878b8560776dde00c63fca367d40338d18a71c4146",
+      "size": 2599
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v0101.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v0101.py",
+      "sha256": "d17ac747aada3021ecf556f5644c3837214c6306e691886e61844f0437774263",
+      "size": 2597
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v0102_26300.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v0102_26300.py",
+      "sha256": "8bd3a0c6b4845e3e56aa240bfb16ca37f4f5037bd9e5f166f2efa3b51333f374",
+      "size": 2689
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v0110.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v0110.py",
+      "sha256": "99c29a1220d0c2a3aede04b098cf0f51125d4dd86b3f8e51dfbe4fbf3b201c7d",
+      "size": 2599
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v094.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v094.py",
+      "sha256": "239827624e12da21d0184cfc81f857e42cd0c0fc0f1790cd118dd45db17a56c0",
+      "size": 1298
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v095.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v095.py",
+      "sha256": "366a197b9ae10cf3771d75f6a4df29e08bec85324d1f1018a87181d22617d4be",
+      "size": 1287
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v097.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v097.py",
+      "sha256": "724fa5cb41f127e4fc1a833a09d8bc61ca3eae2bcb076ca950bc7946a262cc84",
+      "size": 4337
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v099.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_global_v099.py",
+      "sha256": "365d48ef22d52695cbf293113081bc16b4d1b24610d0ac097544ced67e001ad3",
+      "size": 2594
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_v09.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_v09.py",
+      "sha256": "38d60c695a58b2c3837cc49e5d5cc1d5aa51be38cca534a5861fd7c02d4ed15f",
+      "size": 17627
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_v091.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_analysis_v091.py",
+      "sha256": "37bac17d9df1ade7bd551226bf7dab1e1b76f41fd85cf6af9745b8c5104189af",
+      "size": 1240
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v0100.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v0100.py",
+      "sha256": "1a52f086160d62c2d3866b3b043975325d8eab13a741fbf2fa1fad3ea02d662c",
+      "size": 5279
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v0101.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v0101.py",
+      "sha256": "d4d23893eada9fbdf9fbdf2f2a00bc0a500609fbcc4903797b7cb0ce2a957734",
+      "size": 13003
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v0102_26300.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v0102_26300.py",
+      "sha256": "02e58da30dd65986b85e0e9bc73f516fdee65187662e42681d490b0a570a6d6a",
+      "size": 6310
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v0110.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v0110.py",
+      "sha256": "0f5633bbcd4b4da2e55222f5060afd11480e0c84466906e5739b87798e88235c",
+      "size": 27284
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v094.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v094.py",
+      "sha256": "bcf296a84d57e2a78190dc6749e4849676444ab6d4d02df2ba77b3beec61c48b",
+      "size": 2508
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v095.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v095.py",
+      "sha256": "b294f6a917b3855f8739ce10046d4af266f29b1a1a45544c90bd5edf1a214049",
+      "size": 501
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v097.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v097.py",
+      "sha256": "beaff6c6a13a4aba609e64842b78eebc84e5a3b7a06eee29d37c595090943805",
+      "size": 3523
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v099.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_global_v099.py",
+      "sha256": "b7fe090807d5a93bf1d35ced0f0158c361f174131eff432c41ac93a43bb8bae2",
+      "size": 5380
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_v09.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_v09.py",
+      "sha256": "859492ba4b6bc7e2cacf3670fc744d457de1c37c91fc667e46da55a3fce93c13",
+      "size": 2663
+    },
+    "threadpool_inspector_v09/volatility3_plugins/threadpool_v091.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/threadpool_v091.py",
+      "sha256": "77772ce06721475b6691bb1b2633d785f2bc488ab6053f1d7d120d0318fe3703",
+      "size": 10836
+    },
+    "threadpool_inspector_v09/volatility3_plugins/timer_heap_orphan_v095.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/timer_heap_orphan_v095.py",
+      "sha256": "6b4d167f814af1c31d2919b8c95fce2b1b2b2dce919097afee047b62e80085d2",
+      "size": 3482
+    },
+    "threadpool_inspector_v09/volatility3_plugins/wait_packet_diagnostic_v0101.py": {
+      "path": "threadpool_inspector_v09/volatility3_plugins/wait_packet_diagnostic_v0101.py",
+      "sha256": "d006c08c48283ec906a4c97929cb37b7622c6e39a000b3ff14060ac66fb088ac",
+      "size": 10287
+    }
+  },
+  "schema": "threadpool-runtime-distribution-closure/v1"
+}

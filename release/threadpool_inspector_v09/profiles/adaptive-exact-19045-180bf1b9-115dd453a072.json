@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "profile_id": "adaptive-exact-19045-180bf1b9-115dd453a072",
+  "build": 19045,
+  "product_types": [
+    "NtProductWinNt"
+  ],
+  "identity": {
+    "machine": 34404,
+    "pe_timestamp": 2127151453,
+    "size_of_image": 2064384,
+    "pdb_guid": "180BF1B9-0AA7-5697-D0EF-EA5E5630AC7E",
+    "pdb_age": 1,
+    "pdb_name": "ntdll.pdb"
+  },
+  "layout": {
+    "pool_absolute_window_start_root": 128,
+    "pool_links": 384,
+    "pool_relative_window_start_root": 248,
+    "timer_callback": 80,
+    "timer_context": 88,
+    "timer_due_time": 328,
+    "timer_period": 348,
+    "timer_pool": 144,
+    "timer_state_bytes": 352,
+    "timer_window": 344,
+    "timer_window_start_links": 288,
+    "worker_factory_start_parameter": 32,
+    "worker_factory_start_routine": 24
+  },
+  "object_layout": {
+    "io_direct": 200,
+    "io_file_handle": 272,
+    "io_wrapper_callback": 0,
+    "io_wrapper_context": 24,
+    "object_callback": 80,
+    "object_context": 88,
+    "object_pool": 144,
+    "object_pool_links": 152,
+    "object_vfuncs": 8,
+    "pool_completion_port_handle": 64,
+    "pool_object_list": 80,
+    "pool_task_queues": 16,
+    "wait_completion_apc_context": 56,
+    "wait_completion_key_context": 48,
+    "wait_direct": 392,
+    "wait_handle": 360,
+    "wait_packet": 368,
+    "work_task_list": 216
+  },
+  "vfunc_rvas": {
+    "Io": 1167744,
+    "Timer": 1167808,
+    "Wait": 1167712,
+    "Work": 1167776
+  },
+  "vfunc_deltas": {
+    "Io": -64,
+    "Timer": 0,
+    "Wait": -96,
+    "Work": -32
+  },
+  "evidence": {
+    "status": "supplemental",
+    "scope": [
+      "exact_ntdll_identity_only",
+      "windows_10_pro_22h2_build_19045_ubr_6456",
+      "three_distinct_control_captures",
+      "exercised_benign_full_inventory",
+      "orphan_wait_ground_truth",
+      "exact_kernel_handle_gate",
+      "stable_develop_byte_parity",
+      "exact_live_dispatcher_evidence"
+    ],
+    "notes": "Exact-identity registration material derived from hypothesis SHA-256 6316e2c2dbdf58d6c49ef049b1521458b5efc0f12b777b5ae2bb7f79a728824b. Dispatcher-aware three-capture gate SHA-256 3ff662e05407ebbe6fdbfaaa1c62e432985b3bb3ba7ea2ea06cbc78becc84bd0; expert analysis gate SHA-256 1dc54649983f9e97cd8d22e524f355c31d5ca3383bb6d7156739992030c2b171; full benign inventory gate SHA-256 115dd453a0726154e4c402cfbcacdebbdcbd95738423ae6a0fedace1220617af. The public ntdll PDB does not authorize the private Thread Pool layout; missing fields are authorized by source consensus plus exact positive/orphan/benign RAM ground truth. Selection remains fail-closed on the complete native ntdll PE/RSDS identity and is not a Windows 10 family or future-update claim."
+  }
+}

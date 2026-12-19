@@ -1,0 +1,63 @@
+{
+  "schema": "threadpool-global-runtime-layout/v3",
+  "common_layout": {
+    "ph_children": 16
+  },
+  "profiles": [
+    {
+      "profile_id": "adaptive-exact-19045-76c7bbfd-c37fa3467ec4",
+      "profile_sha256": "cde24ed635ef204ff9b891973509208f45710bc5ccc2ee4be2a68ca358b8d552",
+      "process_source": "safe-v099"
+    },
+    {
+      "profile_id": "adaptive-exact-19045-180bf1b9-115dd453a072",
+      "profile_sha256": "d97a69b66e5fb529bcae5baa86e3b47955bbe2a1018a253e8853200cc0653f58",
+      "process_source": "safe-v099"
+    },
+    {
+      "profile_id": "adaptive-global-26100-c031d45b-d804386bb6c8",
+      "profile_sha256": "69bd9d08d14a2c68a6caad32360ce33ed40c1b21dbb539f83af4e8b094a4ca52",
+      "process_source": "safe-v099"
+    },
+    {
+      "profile_id": "adaptive-global-no-pdb-26100-bb58288f-9887d80a9d5b",
+      "profile_sha256": "4e6c679d6f433a80dff8147b0477898e98d24445c1c68d53403a4842916dcaa9",
+      "process_source": "authenticated-pool-scan-v097"
+    },
+    {
+      "profile_id": "adaptive-exact-26200-44294cbd-168c19201f10",
+      "profile_sha256": "440cec47437f1ac6e7030c1352cad7e4e0446c9f60735b90c5b8ab00ec74213f",
+      "process_source": "safe-v099"
+    },
+    {
+      "profile_id": "adaptive-exact-26300-44294cbd-3ce880a6a46e",
+      "profile_sha256": "fdbf65bf15c2553d05ece2bfd4f6cd8fe3606ff457e597ab5603c460c8228dbb",
+      "process_source": "safe-v099"
+    },
+    {
+      "profile_id": "server2022-20348-x64-a2f0e94c",
+      "profile_sha256": "3fa6931d2bd8e6c93065b4107cac920900450137cfd85c105d748ecbd7b79ffc",
+      "process_source": "safe-v099"
+    },
+    {
+      "profile_id": "server2025-26100-x64-9c2df547",
+      "profile_sha256": "8927b016c0ffe67795924d90f89351073399a3cf54f672535e66141a5f25338a",
+      "process_source": "safe-v099"
+    },
+    {
+      "profile_id": "win11-ltsc-26100-x64-219d0663",
+      "profile_sha256": "e3363c755a4ecffa294c84f81a3dde71fc81c453f938b2991d829a39016f0b4c",
+      "process_source": "safe-v099"
+    }
+  ],
+  "claim_boundary": [
+    "nine_exact_registered_native_ntdll_build_scopes_only",
+    "build_and_product_type_are_part_of_the_exact_selector",
+    "one_unambiguous_complete_authenticated_native_ntdll_identity_required",
+    "dispatcher_registry_is_narrowed_after_ntdll_selection",
+    "all_private_offsets_and_pairing_heap_children_are_byte_identical",
+    "server_26100_33822_retains_authenticated_pool_scan_process_discovery",
+    "26200_and_26300_share_one_identical_hash_pinned_dispatcher_pair",
+    "not_a_windows_family_or_future_build_claim"
+  ]
+}

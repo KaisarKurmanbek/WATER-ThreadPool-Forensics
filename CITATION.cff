@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use WATER in research, please cite this software and record the exact version and memory-image hash."
+title: "WATER: Windows Asynchronous Thread-Pool Evidence Reconstruction"
+type: software
+authors:
+  - family-names: "Kurmanbek"
+    given-names: "Kaisar Asyluly"
+version: 1.0.0
+date-released: 2026-12-19
+repository-code: "https://github.com/KaisarKurmanbek/WATER-Research"
+keywords:
+  - memory forensics
+  - Volatility 3
+  - Windows
+  - thread pools

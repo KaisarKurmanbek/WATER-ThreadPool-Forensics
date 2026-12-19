@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "profile_id": "adaptive-global-26100-c031d45b-d804386bb6c8",
+  "build": 26100,
+  "product_types": [
+    "NtProductWinNt"
+  ],
+  "identity": {
+    "machine": 34404,
+    "pe_timestamp": 1607703045,
+    "size_of_image": 2523136,
+    "pdb_guid": "C031D45B-0DA1-8A6E-74D0-6ED6AB2DD9E1",
+    "pdb_age": 1,
+    "pdb_name": "ntdll.pdb"
+  },
+  "layout": {
+    "pool_absolute_window_start_root": 128,
+    "pool_links": 384,
+    "pool_relative_window_start_root": 248,
+    "timer_callback": 80,
+    "timer_context": 88,
+    "timer_due_time": 328,
+    "timer_period": 348,
+    "timer_pool": 144,
+    "timer_state_bytes": 352,
+    "timer_window": 344,
+    "timer_window_start_links": 288,
+    "worker_factory_start_parameter": 32,
+    "worker_factory_start_routine": 24
+  },
+  "object_layout": {
+    "io_direct": 200,
+    "io_file_handle": 272,
+    "object_callback": 80,
+    "object_context": 88,
+    "object_pool": 144,
+    "object_pool_links": 152,
+    "object_vfuncs": 8,
+    "pool_completion_port_handle": 64,
+    "pool_object_list": 80,
+    "pool_task_queues": 16,
+    "wait_direct": 392,
+    "wait_handle": 360,
+    "wait_packet": 368,
+    "work_task_list": 216,
+    "io_wrapper_callback": 0,
+    "io_wrapper_context": 24,
+    "wait_completion_apc_context": 56,
+    "wait_completion_key_context": 48
+  },
+  "vfunc_rvas": {
+    "Io": 1526760,
+    "Timer": 1527008,
+    "Wait": 1527088,
+    "Work": 1527040
+  },
+  "vfunc_deltas": {
+    "Io": -248,
+    "Timer": 0,
+    "Wait": 80,
+    "Work": 32
+  },
+  "evidence": {
+    "status": "supplemental",
+    "scope": [
+      "exact_ntdll_identity",
+      "multi_capture_attested",
+      "two_independent_positive_captures",
+      "exercised_benign_control",
+      "stable_develop_byte_parity",
+      "positive_ram_consensus_revalidated"
+    ],
+    "notes": "Registered by the strict global gate from 3 independent RAM captures (2 positive, 1 benign). Candidate SHA-256 d804386bb6c85e1360574355f3ed58d2b89d875e331c18db0af2999479303c1c; evidence SHA-256 c3a7e5562d61488da043fb2bf4f4e594146a0aff82dcf9fc71e6579859985e22; stable commit 881e970121c16f0932fb9d16fbd5fb258cbcbf75; develop commit 77ff0b1932d77527f850c8ced01d85805ea7bf97. Exact identity selection remains mandatory."
+  }
+}

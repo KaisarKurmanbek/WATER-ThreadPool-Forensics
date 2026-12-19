@@ -1,0 +1,18 @@
+{
+  "schema": "threadpool-io-wrapper-dispatchers/v1",
+  "profiles": [
+    {
+      "profile_id": "adaptive-exact-19045-kernel32-19a7404a",
+      "module_name": "kernel32.dll",
+      "identity": {
+        "machine": 34404,
+        "pe_timestamp": 1906589258,
+        "size_of_image": 782336,
+        "pdb_guid": "19A7404A-0CDC-8CE4-7A32-0A55FB46DB39",
+        "pdb_age": 1,
+        "pdb_name": "kernel32.pdb"
+      },
+      "basep_tp_io_callback_rva": 115360
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "build": 26100,
+  "evidence": {
+    "notes": "Promoted by the strict v0.9.7 no-PDB gate from three distinct RAM captures. Material SHA-256 9887d80a9d5b1bcd43f7dcb949c83981c0b495f6842a3ca13423cf3b9a757ca2. Exact PE/RSDS selection and the packaged research kernel bridge remain mandatory; build-number fallback is prohibited.",
+    "scope": [
+      "exact_ntdll_identity",
+      "no_public_pdb_family_layout_consensus",
+      "two_independent_positive_captures",
+      "exercised_benign_control",
+      "live_vfunc_consensus",
+      "live_dispatcher_consensus",
+      "stable_develop_byte_parity"
+    ],
+    "status": "supplemental"
+  },
+  "identity": {
+    "machine": 34404,
+    "pdb_age": 1,
+    "pdb_guid": "BB58288F-140C-4127-8363-537A4A251538",
+    "pdb_name": "ntdll.pdb",
+    "pe_timestamp": 3258886077,
+    "size_of_image": 2506752
+  },
+  "layout": {
+    "pool_absolute_window_start_root": 128,
+    "pool_links": 384,
+    "pool_relative_window_start_root": 248,
+    "timer_callback": 80,
+    "timer_context": 88,
+    "timer_due_time": 328,
+    "timer_period": 348,
+    "timer_pool": 144,
+    "timer_state_bytes": 352,
+    "timer_window": 344,
+    "timer_window_start_links": 288,
+    "worker_factory_start_parameter": 32,
+    "worker_factory_start_routine": 24
+  },
+  "object_layout": {
+    "io_direct": 200,
+    "io_file_handle": 272,
+    "io_wrapper_callback": 0,
+    "io_wrapper_context": 24,
+    "object_callback": 80,
+    "object_context": 88,
+    "object_pool": 144,
+    "object_pool_links": 152,
+    "object_vfuncs": 8,
+    "pool_completion_port_handle": 64,
+    "pool_object_list": 80,
+    "pool_task_queues": 16,
+    "wait_completion_apc_context": 56,
+    "wait_completion_key_context": 48,
+    "wait_direct": 392,
+    "wait_handle": 360,
+    "wait_packet": 368,
+    "work_task_list": 216
+  },
+  "product_types": [
+    "NtProductServer"
+  ],
+  "profile_id": "adaptive-global-no-pdb-26100-bb58288f-9887d80a9d5b",
+  "schema_version": 1,
+  "vfunc_deltas": {
+    "Io": -64,
+    "Timer": 0,
+    "Wait": 32,
+    "Work": -1256
+  },
+  "vfunc_rvas": {
+    "Io": 1526848,
+    "Timer": 1526912,
+    "Wait": 1526944,
+    "Work": 1525656
+  }
+}

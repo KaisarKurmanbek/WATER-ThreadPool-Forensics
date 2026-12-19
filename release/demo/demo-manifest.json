@@ -1,0 +1,112 @@
+{
+  "schema": "water-controlled-demo/v3",
+  "demo_id": "win10-19045-6456-demo-isolated-f",
+  "status": "PUBLIC_DEMO_PRIVACY_REVIEWED",
+  "release": {
+    "artifact": "WATER-1.0.0",
+    "archive_authority": "Use the SHA-256 published beside the final technical gate; the manifest is itself packaged inside that archive.",
+    "volatility_versions": [
+      "2.28.2",
+      "2.28.3"
+    ]
+  },
+  "sample": {
+    "filename": "win10-19045-6456-demo-isolated-f-20261119T154412Z.raw",
+    "bytes": 6576668672,
+    "sha256": "92145a6efafa15081e2b82c5d86af0ec3e211942f2147089759f6d6b0189825f",
+    "purpose": "public purpose-built laboratory positive control",
+    "privacy_review": "approved after bounded scan, Defender-process context validation, and post-capture credential rotation"
+  },
+  "acquisition": {
+    "started_utc": "2026-11-19T15:44:14.8477724Z",
+    "finished_utc": "2026-11-19T15:44:19.4968514Z",
+    "tool": "go-winpmem_amd64_1.0-rc2_signed.exe",
+    "tool_sha256": "86691bb4af2c17dd9ec4834c04a99ad51e04f780a07d1b05bc382a5d1892e0c4",
+    "cold_boot": true,
+    "network_isolated_during_capture": true,
+    "hibernation_disabled": true,
+    "pagefile_cleared_at_shutdown": true,
+    "native_ntdll_virtual_locked": true,
+    "capture_was_not_repeated_during_transfer_resume": true
+  },
+  "operating_system": {
+    "product": "Windows 10 Pro",
+    "display_version": "22H2",
+    "build": 19045,
+    "ubr": 6456,
+    "installation_type": "Client",
+    "machine_role": "disposable forensic fixture VM"
+  },
+  "ground_truth": {
+    "pid": 4692,
+    "process": "threadpool_objects_fixture.exe",
+    "argument": "rwx",
+    "marker": "TP-OBJECTS-RWX-V1",
+    "source": "fixture/threadpool_objects_fixture.cpp",
+    "source_sha256": "8f78e8e7182b0f08461e21ea45debbb993ba86e208826ef51e877bf189fb6467",
+    "executable_sha256": "be357d12e77ce40c4893d383a5e2c49615356d37b3ca84e3a891eda78f790cc8",
+    "expected_critical_types": [
+      "Work",
+      "Timer",
+      "Wait",
+      "Io"
+    ],
+    "expected_critical_count": 4,
+    "expected_callback_behavior": "one-byte RET in a private writable executable page; never invoked during acquisition"
+  },
+  "memory_configuration": {
+    "page_map_offset": 8208384,
+    "kernel_virtual_offset": 272680395735040,
+    "kernel_symbol": "symbols/windows/ntkrnlmp.pdb/F57E740B088E5056E8AF0772F1CC5BEB-1/F57E740B088E5056E8AF0772F1CC5BEB-1.json.xz",
+    "kernel_symbol_bytes": 592408,
+    "kernel_symbol_sha256": "b33345d1c5f630d8ddf293d1a4e553ddd83ec14d781a1a695c8f4894f072a416",
+    "kernel_symbol_canonical_sha256": "aba21eb4c1d78db62f01219aa97abac3cc21963c994631e2b29015c8246f9a79",
+    "kernel_symbol_distribution": "Not bundled; obtain separately. Canonical SHA-256 excludes only metadata.producer."
+  },
+  "expected_outputs": {
+    "ProfileInfo.json": {
+      "bytes": 783,
+      "sha256": "6fb2b0dc4ed543e5c2b0eca4b70d2f1c385caa9c5fa40567dd92dc1d1c5e0470"
+    },
+    "Summary.json": {
+      "bytes": 802,
+      "sha256": "d76c480d348854870bcb8517c701cf3d3014f9fa0fd59080992a3b190e970ed6"
+    },
+    "Objects.json": {
+      "bytes": 22288,
+      "sha256": "c24f1a6a382df83e5782db27759bc1786bd4e59e5fb9252e7c5c0d301170a194"
+    },
+    "Integrity.json": {
+      "bytes": 5796,
+      "sha256": "073fc5473baefc36632ff25b1916cbd432dc97ea840425fbb1190e79bf1618b4"
+    },
+    "Graph.json": {
+      "bytes": 32587,
+      "sha256": "3b964d8ca10587cc3b693d874930d6584ba6817b4cea0d6efc9495172b0ef022"
+    },
+    "CallbackFlow.json": {
+      "bytes": 18701,
+      "sha256": "200583bd328346d71d469f7b890a20cfa51166748b4916f1e91c88a9341bd016"
+    },
+    "Graph.graphml": {
+      "bytes": 23923,
+      "sha256": "70b8db0f8439962e02c4de982202bd2d760479ef7683f32b9939d142e1b67aed"
+    },
+    "Graph.mmd": {
+      "bytes": 3500,
+      "sha256": "32eb5fa74e0eb5b0751180b8934781a5431370285c31f55f34a1cf97b6de495d"
+    }
+  },
+  "safety": {
+    "read_only": true,
+    "captured_code_executed": false,
+    "unsupported_identity_fails_closed": true,
+    "risk_score_is_malware_verdict": false,
+    "public_distribution_allowed": true,
+    "privacy_evidence": "evidence/privacy-decision-public-f-v1.json",
+    "bounded_scan_evidence": "evidence/privacy-scan-public-f-v2.json",
+    "context_validation_evidence": "evidence/privacy-context-public-f-v1.json",
+    "credential_invalidation_evidence": "evidence/public-sample-credential-invalidation-v1.json",
+    "clean_execution_evidence": "evidence/final-demo-run-v1.json"
+  }
+}

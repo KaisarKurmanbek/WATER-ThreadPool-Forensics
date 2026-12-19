@@ -1,0 +1,15 @@
+WATER — Windows Asynchronous Thread-Pool Evidence Reconstruction
+Copyright (c) 2026 Kurmanbek Kaisar Asyluly
+
+The WATER-authored source code, documentation and generated project data in
+this distribution are licensed under the Volatility Software License 1.0,
+whose complete upstream text is provided in LICENSE. The upstream text retains
+the Volatility Foundation attribution; it does not assign ownership of WATER
+to the Foundation. Existing third-party rights remain with their owners.
+
+The Microsoft PDB and converted kernel ISF used by the demo are not included.
+The analyst obtains symbols separately under Microsoft's terms. External
+dependencies keep their own licenses; see THIRD_PARTY_NOTICES.md.
+
+The Foundation ICLA is a separate contributor agreement. This distribution
+does not assert Foundation acceptance of an ICLA or a contest submission.

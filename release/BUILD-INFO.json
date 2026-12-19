@@ -1,0 +1,14 @@
+{
+  "artifact": "WATER-1.0.0",
+  "extension_files": 9,
+  "license": "Volatility Software License 1.0",
+  "license_file": "LICENSE",
+  "notice_file": "NOTICE",
+  "public_commands": 6,
+  "reproducible_timestamp_policy": "fixed ZIP timestamp 2026-01-01T00:00:00",
+  "runtime_files": 123,
+  "status": "RELEASE_CANDIDATE_SOURCE_LICENSE_INCLUDED",
+  "submission_pending": true,
+  "supported_framework_release": "Volatility 3 2.28.2",
+  "version": "1.0.0"
+}

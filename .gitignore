@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.env
+.env.*
+*.raw
+*.dmp
+*.vmem
+*.pdb
+*.raw.zst
+*.pem
+*.key

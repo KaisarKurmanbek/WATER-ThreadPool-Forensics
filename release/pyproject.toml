@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "water-volatility3"
+version = "1.0.0"
+description = "Provenance-aware Windows thread-pool evidence reconstruction for Volatility 3"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Kurmanbek Kaisar Asyluly" }]
+requires-python = ">=3.9"
+dependencies = [
+  "volatility3>=2.28.2,<2.29",
+]
+
+[project.optional-dependencies]
+callback = ["capstone>=5.0.9,<6"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+  "threadpool_inspector",
+  "threadpool_inspector.*",
+  "threadpool_inspector_v09",
+  "threadpool_inspector_v09.*",
+  "volatility3_plugins",
+]
+
+[tool.setuptools.package-data]
+threadpool_inspector_v09 = [
+  "*.json",
+  "profiles/*.json",
+  "schemas/*.json",
+]

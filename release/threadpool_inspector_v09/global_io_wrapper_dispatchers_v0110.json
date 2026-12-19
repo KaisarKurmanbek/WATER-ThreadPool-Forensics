@@ -1,0 +1,60 @@
+{
+  "schema": "threadpool-global-dispatcher-bindings/v1",
+  "sources": {
+    "release": {
+      "path": "io_wrapper_dispatchers.json",
+      "sha256": "edadb408691b2d6192df9ab383a45cc1453d21502b0821b969a4326115bdb2de"
+    },
+    "win11-26100-9711": {
+      "path": "global_io_wrapper_dispatchers.json",
+      "sha256": "2822e46f92f83615a7a2b685a05729d8519dc577a2bc3c85b349526ebedb3cad"
+    },
+    "server-26100-33822": {
+      "path": "global_io_wrapper_dispatchers_v097.json",
+      "sha256": "dfc417f69d3e8198643346988963260f0a75c3c88319f8ef8c4c286d8265c4c0"
+    },
+    "win11-26200-9974": {
+      "path": "global_io_wrapper_dispatchers_v099.json",
+      "sha256": "8e6238bdd8bd3fd490a6d86de0cc728b14a7b0d3a5572d612521ad0fd04148f7"
+    },
+    "win10-19045": {
+      "path": "global_io_wrapper_dispatchers_v0101.json",
+      "sha256": "fa1a89eb9caf1983b8cd39263f957d0ded7fa8760b75b24652e8ac23eb61d2f6"
+    }
+  },
+  "bindings": {
+    "adaptive-exact-19045-76c7bbfd-c37fa3467ec4": [
+      "adaptive-exact-19045-kernel32-19a7404a"
+    ],
+    "adaptive-exact-19045-180bf1b9-115dd453a072": [
+      "adaptive-exact-19045-kernel32-e02f64ed"
+    ],
+    "adaptive-global-26100-c031d45b-d804386bb6c8": [
+      "adaptive-global-kernel32-e8c3a48c",
+      "adaptive-global-kernelbase-79b50527"
+    ],
+    "adaptive-global-no-pdb-26100-bb58288f-9887d80a9d5b": [
+      "adaptive-global-no-pdb-kernel32-9887d80a9d5b"
+    ],
+    "adaptive-exact-26200-44294cbd-168c19201f10": [
+      "adaptive-exact-26200-kernel32-e7d59a84",
+      "adaptive-exact-26200-kernelbase-4957d45f"
+    ],
+    "adaptive-exact-26300-44294cbd-3ce880a6a46e": [
+      "adaptive-exact-26200-kernel32-e7d59a84",
+      "adaptive-exact-26200-kernelbase-4957d45f"
+    ],
+    "server2022-20348-x64-a2f0e94c": [
+      "server2022-20348-kernel32-4ed2bf4d",
+      "server2022-20348-kernelbase-137d8496"
+    ],
+    "server2025-26100-x64-9c2df547": [
+      "server2025-26100-kernel32-0f93debe",
+      "server2025-26100-kernelbase-fe5efe05"
+    ],
+    "win11-ltsc-26100-x64-219d0663": [
+      "win11-ltsc-26100-kernel32-1e167c90",
+      "win11-ltsc-26100-kernelbase-187cbf6b"
+    ]
+  }
+}

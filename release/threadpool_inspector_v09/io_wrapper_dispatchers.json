@@ -1,0 +1,83 @@
+{
+  "schema": "threadpool-io-wrapper-dispatchers/v1",
+  "profiles": [
+    {
+      "profile_id": "server2022-20348-kernel32-4ed2bf4d",
+      "module_name": "kernel32.dll",
+      "identity": {
+        "machine": 34404,
+        "pe_timestamp": 850882711,
+        "size_of_image": 770048,
+        "pdb_guid": "4ED2BF4D9F671CA233E4527B63CD04DB",
+        "pdb_age": 1,
+        "pdb_name": "kernel32.pdb"
+      },
+      "basep_tp_io_callback_rva": 95200
+    },
+    {
+      "profile_id": "server2025-26100-kernel32-0f93debe",
+      "module_name": "kernel32.dll",
+      "identity": {
+        "machine": 34404,
+        "pe_timestamp": 3975372036,
+        "size_of_image": 823296,
+        "pdb_guid": "0F93DEBECF527B76507420BE9362B35A",
+        "pdb_age": 1,
+        "pdb_name": "kernel32.pdb"
+      },
+      "basep_tp_io_callback_rva": 166128
+    },
+    {
+      "profile_id": "win11-ltsc-26100-kernel32-1e167c90",
+      "module_name": "kernel32.dll",
+      "identity": {
+        "machine": 34404,
+        "pe_timestamp": 3576110796,
+        "size_of_image": 815104,
+        "pdb_guid": "1E167C90C4C86ABE8B63109EC0446956",
+        "pdb_age": 1,
+        "pdb_name": "kernel32.pdb"
+      },
+      "basep_tp_io_callback_rva": 162816
+    },
+    {
+      "profile_id": "server2022-20348-kernelbase-137d8496",
+      "module_name": "kernelbase.dll",
+      "identity": {
+        "machine": 34404,
+        "pe_timestamp": 2189371834,
+        "size_of_image": 3534848,
+        "pdb_guid": "137D8496A82629DAAD88358A3CC85EB8",
+        "pdb_age": 1,
+        "pdb_name": "kernelbase.pdb"
+      },
+      "basep_tp_io_callback_rva": 450032
+    },
+    {
+      "profile_id": "server2025-26100-kernelbase-fe5efe05",
+      "module_name": "kernelbase.dll",
+      "identity": {
+        "machine": 34404,
+        "pe_timestamp": 2471695703,
+        "size_of_image": 4120576,
+        "pdb_guid": "FE5EFE058BBA1902C5FACAFA49A8922F",
+        "pdb_age": 1,
+        "pdb_name": "kernelbase.pdb"
+      },
+      "basep_tp_io_callback_rva": 927216
+    },
+    {
+      "profile_id": "win11-ltsc-26100-kernelbase-187cbf6b",
+      "module_name": "kernelbase.dll",
+      "identity": {
+        "machine": 34404,
+        "pe_timestamp": 1041202075,
+        "size_of_image": 3805184,
+        "pdb_guid": "187CBF6BFD9765E080B65247CF5930CA",
+        "pdb_age": 1,
+        "pdb_name": "kernelbase.pdb"
+      },
+      "basep_tp_io_callback_rva": 925200
+    }
+  ]
+}

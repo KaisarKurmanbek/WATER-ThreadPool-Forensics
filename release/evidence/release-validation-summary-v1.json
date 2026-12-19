@@ -1,0 +1,26 @@
+{
+  "core_registration_sha256": "740db0cb070f6bb28579ff4026cf6f4422c72bdb23d57f5444ca786b1cddd852",
+  "extension_files": 9,
+  "frameworks": [
+    "Volatility 3 2.28.2",
+    "Volatility 3 2.28.3 development"
+  ],
+  "local_regression": {
+    "errors": 0,
+    "expected_skips": 69,
+    "failures": 0,
+    "passed": 958,
+    "scope": "Historical unchanged-runtime regression; current archive checks are recorded in the external final gate",
+    "tests": 1027
+  },
+  "privacy": {
+    "absolute_lab_paths_included": false,
+    "internal_network_addresses_included": false,
+    "lab_replay_commands_included": false,
+    "raw_memory_included": false
+  },
+  "public_commands": 6,
+  "runtime_files": 123,
+  "schema": "threadpool-release-validation-summary/v1",
+  "status": "TECHNICAL_RELEASE_CANDIDATE_SOURCE_LICENSE_INCLUDED_SUBMISSION_PENDING"
+}

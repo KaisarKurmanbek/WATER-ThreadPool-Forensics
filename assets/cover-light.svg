@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="370" viewBox="0 0 1280 370" role="img" aria-labelledby="title desc">
+<title id="title">WATER — Windows memory forensics</title><desc id="desc">Windows Asynchronous Thread-Pool Evidence Reconstruction. Reconstruct the relationships that memory retains.</desc>
+<rect width="1280" height="370" rx="12" fill="#f5f2ed"/>
+<path d="M56 58H1224" stroke="#d5d0c8"/>
+<g font-family="Arial,Helvetica,sans-serif"><text x="56" y="43" font-size="13" letter-spacing="3" fill="#59616d">MEMORY FORENSICS / RESEARCH SOFTWARE</text><text x="1224" y="43" text-anchor="end" font-size="13" letter-spacing="2" fill="#59616d">VOLATILITY 3</text>
+<text x="50" y="197" font-size="124" font-weight="700" letter-spacing="-6" fill="#20242c">WATER<tspan fill="#9b332b">.</tspan></text>
+<text x="56" y="243" font-size="23" fill="#20242c">Reconstruct the relationships that memory retains.</text>
+<text x="56" y="314" font-size="15" fill="#59616d">Windows Asynchronous Thread-Pool Evidence Reconstruction</text></g>
+<g fill="none" stroke="#d5d0c8" stroke-width="1.5"><rect x="914" y="110" width="272" height="155" rx="9"/>
+<path d="M948 144H1005L1043 187H1149M948 187H1149M948 230H1005L1043 187"/></g>
+<g fill="#f5f2ed" stroke="#9b332b" stroke-width="2"><rect x="936" y="132" width="24" height="24" rx="4"/><rect x="936" y="175" width="24" height="24" rx="4"/><rect x="936" y="218" width="24" height="24" rx="4"/><circle cx="1149" cy="187" r="18"/></g>
+<circle cx="1043" cy="187" r="5" fill="#9b332b"/>
+<text x="1050" y="295" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="2" fill="#59616d">OBJECTS → RELATIONSHIPS</text></svg>

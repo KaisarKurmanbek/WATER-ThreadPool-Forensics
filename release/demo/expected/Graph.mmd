@@ -1,0 +1,70 @@
+flowchart LR
+  n_b3bb82bd11c5["Callback 0x1db019e0000"]
+  n_5002da4c4d96["Callback 0x7ffb679c29d0"]
+  n_401353faa9f6["Callback 0x7ffb679c67d0"]
+  n_39bd98d2de1d["Callback 0x7ffb69e35170"]
+  n_84049786ceb5["Callback 0x7ffb69e50060"]
+  n_30c876c7c269["Callback 0x7ffb69e53d20"]
+  n_844e2dbb9ba8["Callback 0x7ffb69e65260"]
+  n_74f8a0846b46["Callback 0x7ffb69e7b490"]
+  n_8a027bad5842["Callback 0x7ffb69ef1d70"]
+  n_7a1e2600690d["FileObject 0xd80ed0535480"]
+  n_36c8746e323e["IoCompletionPort 0xffffd80ed025a080"]
+  n_9df4462eee28["ThreadPool 0x1db01a00b50"]
+  n_201414a60850["ThreadPool 0x1db01a05460"]
+  n_9ac6da80f598["ThreadPool 0x1db01a08180"]
+  n_f453367db378["threadpool_obj (4692)"]
+  n_7b7ed2e15fbb["Wait 0x1db01a00970"]
+  n_1bc6a6f38bda["Timer 0x1db01a02cb0"]
+  n_dc70eff43c6b["Work 0x1db01a02e20"]
+  n_16bb341f0c3d["Timer 0x1db01a041a0"]
+  n_75c4ac067cef["Wait 0x1db01a04310"]
+  n_d81d17d87aff["Work 0x1db01a04680"]
+  n_a8e60bf71d18["Timer 0x1db01a04ac0"]
+  n_e0e5fdb28515["Timer 0x1db01a05640"]
+  n_e7db96ea4de2["Work 0x1db01a083f0"]
+  n_c291f344e480["Timer 0x1db01a084f0"]
+  n_559022647969["Io 0x1db01a08690"]
+  n_e7daa1f42e19["Wait 0x1db01a0bdb0"]
+  n_12f46e1fd42d["Wait packet 0xd80ed0476e70"]
+  n_595fcb15fa9a["Wait packet 0xd80ed0477c40"]
+  n_3d837c8590d5["Wait packet 0xd80ed04797e0"]
+  n_9cdfb21b00a7["WorkerFactory 0xd80ecdb87a70"]
+  n_a10ad97b5cd5["WorkerFactory 0xd80ecdb87d20"]
+  n_1e1fd6d1c401["WorkerFactory 0xd80ecf6efa70"]
+  n_7a1e2600690d -->|completion_context_references| n_36c8746e323e
+  n_36c8746e323e -->|completion_key_references| n_559022647969
+  n_9df4462eee28 -->|references_object| n_7b7ed2e15fbb
+  n_9df4462eee28 -->|references_object| n_1bc6a6f38bda
+  n_9df4462eee28 -->|references_object| n_16bb341f0c3d
+  n_9df4462eee28 -->|references_object| n_75c4ac067cef
+  n_9df4462eee28 -->|references_object| n_d81d17d87aff
+  n_9df4462eee28 -->|references_object| n_a8e60bf71d18
+  n_201414a60850 -->|references_object| n_dc70eff43c6b
+  n_201414a60850 -->|references_object| n_e0e5fdb28515
+  n_9ac6da80f598 -->|references_object| n_e7db96ea4de2
+  n_9ac6da80f598 -->|references_object| n_c291f344e480
+  n_9ac6da80f598 -->|references_object| n_559022647969
+  n_9ac6da80f598 -->|references_object| n_e7daa1f42e19
+  n_f453367db378 -->|owns_handle_to| n_7a1e2600690d
+  n_f453367db378 -->|owns_handle_to| n_9cdfb21b00a7
+  n_f453367db378 -->|owns_handle_to| n_a10ad97b5cd5
+  n_f453367db378 -->|owns_handle_to| n_1e1fd6d1c401
+  n_7b7ed2e15fbb -->|references_callback| n_39bd98d2de1d
+  n_1bc6a6f38bda -->|references_callback| n_5002da4c4d96
+  n_dc70eff43c6b -->|references_callback| n_84049786ceb5
+  n_16bb341f0c3d -->|references_callback| n_74f8a0846b46
+  n_75c4ac067cef -->|references_callback| n_30c876c7c269
+  n_d81d17d87aff -->|references_callback| n_8a027bad5842
+  n_a8e60bf71d18 -->|references_callback| n_401353faa9f6
+  n_e0e5fdb28515 -->|references_callback| n_844e2dbb9ba8
+  n_e7db96ea4de2 -->|references_callback| n_b3bb82bd11c5
+  n_c291f344e480 -->|references_callback| n_b3bb82bd11c5
+  n_559022647969 -->|references_callback| n_b3bb82bd11c5
+  n_e7daa1f42e19 -->|references_callback| n_b3bb82bd11c5
+  n_12f46e1fd42d -->|key_context_references| n_7b7ed2e15fbb
+  n_595fcb15fa9a -->|key_context_references| n_75c4ac067cef
+  n_3d837c8590d5 -->|key_context_references| n_e7daa1f42e19
+  n_9cdfb21b00a7 -->|start_parameter_references| n_201414a60850
+  n_a10ad97b5cd5 -->|start_parameter_references| n_9ac6da80f598
+  n_1e1fd6d1c401 -->|start_parameter_references| n_9df4462eee28

@@ -1,0 +1,42 @@
+{
+  "schema": "threadpool-global-runtime-layout/v2",
+  "profiles": [
+    {
+      "profile_id": "adaptive-exact-19045-76c7bbfd-c37fa3467ec4",
+      "profile_sha256": "cde24ed635ef204ff9b891973509208f45710bc5ccc2ee4be2a68ca358b8d552",
+      "layout": {
+        "ph_children": 16
+      },
+      "authority": {
+        "source_kind": "cross_build_consensus_plus_three_capture_ram_ground_truth",
+        "hypothesis_sha256": "75f1eb225587a88f7b649979d1ef464cc2c762a7b8e4e179d62abbb62ac357e2",
+        "three_capture_parity_gate_sha256": "b0b3251d9c99237e6272a9576e747839a88b85884cfb7a4200c5c24571b4cef1",
+        "dispatcher_parity_gate_sha256": "c37fa3467ec4823d6caddaa93e5914d6b2f241d506b567fad914b89c2346ac93",
+        "offset": 16
+      }
+    },
+    {
+      "profile_id": "adaptive-exact-19045-180bf1b9-115dd453a072",
+      "profile_sha256": "d97a69b66e5fb529bcae5baa86e3b47955bbe2a1018a253e8853200cc0653f58",
+      "layout": {
+        "ph_children": 16
+      },
+      "authority": {
+        "source_kind": "cross_build_consensus_plus_exact_dispatcher_multi_capture_ram_ground_truth",
+        "hypothesis_sha256": "6316e2c2dbdf58d6c49ef049b1521458b5efc0f12b777b5ae2bb7f79a728824b",
+        "three_capture_dispatcher_gate_sha256": "3ff662e05407ebbe6fdbfaaa1c62e432985b3bb3ba7ea2ea06cbc78becc84bd0",
+        "analysis_dispatcher_gate_sha256": "1dc54649983f9e97cd8d22e524f355c31d5ca3383bb6d7156739992030c2b171",
+        "full_benign_dispatcher_gate_sha256": "115dd453a0726154e4c402cfbcacdebbdcbd95738423ae6a0fedace1220617af",
+        "offset": 16
+      }
+    }
+  ],
+  "claim_boundary": [
+    "two_exact_registered_ntdll_identities_only",
+    "private_layout_is_empirically_attested_not_public_PDB_derived",
+    "runtime_requires_one_unambiguous_complete_native_ntdll_identity",
+    "exact_dispatcher_identity_is_independently_selected",
+    "not_a_windows_family_or_future_build_claim",
+    "stock_volatility_2_28_2_may_require_dump_scoped_layer_config"
+  ]
+}
