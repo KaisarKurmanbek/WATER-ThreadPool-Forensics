@@ -1,0 +1,538 @@
+{
+  "schema": "water-public-registration-summary/v1",
+  "prepared": "2026-12-20",
+  "derived_from": {
+    "sha256": "740db0cb070f6bb28579ff4026cf6f4422c72bdb23d57f5444ca786b1cddd852",
+    "availability": "RETAINED_INTERNAL_EVIDENCE",
+    "source_record": "registration-gate-v19-pathfix2.json"
+  },
+  "claim_boundary": {
+    "architecture": "x64",
+    "build_number_only_selection": false,
+    "exact_registered_identities": 9,
+    "future_update_support": false,
+    "raw_images_packaged": false,
+    "windows_family_support": false
+  },
+  "profiles": [
+    {
+      "profile_id": "adaptive-exact-19045-76c7bbfd-c37fa3467ec4",
+      "build": 19045,
+      "profile_sha256": "cde24ed635ef204ff9b891973509208f45710bc5ccc2ee4be2a68ca358b8d552",
+      "predecessor_gate_sha256": "ad4de83619937e098cf788210801eb9266b8614d81e5ae72f5c2d98754b06114",
+      "cases": {
+        "positive": {
+          "raw_sha256": "e3604d063aaa967e5a5ffdabf6b41324fb0b1787dd85ad80d770917e3406f161",
+          "views": {
+            "Objects": {
+              "sha256": "8ef88b93e8fb01f40fbe8c84eb5d2a188e69e7106d800fe077c5815590ea606c",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 3,
+                  "Low": 1
+                },
+                "row_count": 8
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "adaptive-exact-19045-180bf1b9-115dd453a072",
+      "build": 19045,
+      "profile_sha256": "d97a69b66e5fb529bcae5baa86e3b47955bbe2a1018a253e8853200cc0653f58",
+      "predecessor_gate_sha256": "ad4de83619937e098cf788210801eb9266b8614d81e5ae72f5c2d98754b06114",
+      "cases": {
+        "benign": {
+          "raw_sha256": "912e599b019c3ad3f39c68fc335a193f0b28681cfb81125e8f347e1fac18fc9b",
+          "views": {
+            "Objects": {
+              "sha256": "026f1ba9cbd143beefd838e94aa5b9a54ee567e5083859c0eddfafc629b89990",
+              "assertions": {
+                "critical_count": 0,
+                "risk_distribution": {
+                  "Info": 11,
+                  "Low": 2
+                },
+                "row_count": 13
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            }
+          }
+        },
+        "positive": {
+          "raw_sha256": "ddbf18b471652213c60b501f52e6342b5be9109bd7a3fb479ed2e89d5a142d19",
+          "views": {
+            "CallbackFlow": {
+              "sha256": "5f78df7caaba1eda557f31f5cff476f080054d59ce94bd928fac3f42138f9c89",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 6,
+                  "Low": 2
+                },
+                "row_count": 12
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            },
+            "Graph": {
+              "sha256": "243ba28c6a5b68708129a3a11b6f302ff9825cd2e873f2dc6419d0dbe7cb8ba8",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 6,
+                  "Low": 2
+                },
+                "row_count": 69
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            },
+            "Integrity": {
+              "sha256": "bac2ba307e1cf2d9d8e1c5aca117fbe77c4d02ab15a3557acf33c9f90a4c64cf",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 6,
+                  "Low": 2
+                },
+                "row_count": 12
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            },
+            "Objects": {
+              "sha256": "df8a0d8576bd5e2aa65aadf26b5a1df3d76c5170b5a11612313137c44ed8b4ae",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 6,
+                  "Low": 2
+                },
+                "row_count": 12
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "adaptive-global-26100-c031d45b-d804386bb6c8",
+      "build": 26100,
+      "profile_sha256": "69bd9d08d14a2c68a6caad32360ce33ed40c1b21dbb539f83af4e8b094a4ca52",
+      "predecessor_gate_sha256": "6ce6cb268d8f576c1585ebf8c39f531079ba94a44fa039e726d194941ad4f26b",
+      "cases": {
+        "positive": {
+          "raw_sha256": "7c283537aec69b14e3a2846e4ac11a7adf40c5a617c709cfe6aeec0ad5530979",
+          "views": {
+            "Objects": {
+              "sha256": "bc564085922701e666c8ac6b3b130a77b5d206cb8190cfd2a9c0b74803439a82",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 7,
+                  "Low": 2
+                },
+                "row_count": 13
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "adaptive-global-no-pdb-26100-bb58288f-9887d80a9d5b",
+      "build": 26100,
+      "profile_sha256": "4e6c679d6f433a80dff8147b0477898e98d24445c1c68d53403a4842916dcaa9",
+      "predecessor_gate_sha256": "3fc4ba9b8ca27c10e84ba0846c500bb9b0d81b3ec42bd96dbd9ad23248c52e89",
+      "cases": {
+        "benign": {
+          "raw_sha256": "e88b68bd3e7102533cc44e6173afbb26171861543aca9461f66fd3765e93bd96",
+          "views": {
+            "Objects": {
+              "sha256": "b147e877b08ed0c76a39d0a1045df3eb8783d497b098b30207fa64eb4746b351",
+              "assertions": {
+                "critical_count": 0,
+                "risk_distribution": {
+                  "Low": 4001,
+                  "Medium": 200,
+                  "Unscored": 293
+                },
+                "row_count": 4494
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            }
+          }
+        },
+        "positive": {
+          "raw_sha256": "d8eef6fe04aeb4fca4ae6ad7d7c7191b05685ff8b0510675e86cf333370f2a73",
+          "views": {
+            "CallbackFlow": {
+              "sha256": "5bd80432be8d5b02467d50faf47ec664ec6ddefafe9330773e619974d1b3f4fd",
+              "assertions": {
+                "critical_count": 1,
+                "risk_distribution": {
+                  "Critical": 1,
+                  "Low": 7,
+                  "Medium": 2
+                },
+                "row_count": 10
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            },
+            "Graph": {
+              "sha256": "49951f6b6625de1151b5bc3ac76d1cc965974ea09dc839ea5a0a94f654fb74f4",
+              "assertions": {
+                "critical_count": 1,
+                "risk_distribution": {
+                  "Critical": 1,
+                  "Low": 7,
+                  "Medium": 2
+                },
+                "row_count": 60
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            },
+            "Integrity": {
+              "sha256": "3c2a5456610f366e82a3a65192db9a9608ceaf0d4feacbce5b44cfbf09651f4c",
+              "assertions": {
+                "critical_count": 2,
+                "risk_distribution": {
+                  "Critical": 2,
+                  "Low": 7,
+                  "Medium": 2
+                },
+                "row_count": 11
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": true
+            },
+            "Objects": {
+              "sha256": "80df170e0c3986c2c6e72467c148471422b7fc935028de1bbc5a4e63bf5f7871",
+              "assertions": {
+                "critical_count": 1,
+                "risk_distribution": {
+                  "Critical": 1,
+                  "Low": 7,
+                  "Medium": 2
+                },
+                "row_count": 10
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "adaptive-exact-26200-44294cbd-168c19201f10",
+      "build": 26200,
+      "profile_sha256": "440cec47437f1ac6e7030c1352cad7e4e0446c9f60735b90c5b8ab00ec74213f",
+      "predecessor_gate_sha256": "e372f9ebe7df125b0a566bc86f2ac49c3b094d20141035f6e9fcd8dd62c79b40",
+      "cases": {
+        "positive": {
+          "raw_sha256": "97591ed5bd2a6d04019afebc4e3d66dac13085ce4ca27560fa2b649ea794be5d",
+          "views": {
+            "CallbackFlow": {
+              "sha256": "9f1492ae2c07435ad6b2a93281d39e8b161e87679de82d3587d65dc0d6b651fe",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 7,
+                  "Low": 2
+                },
+                "row_count": 13
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            },
+            "Graph": {
+              "sha256": "cbc5ddf24fbd898c714b027714eacad1f1a76348d824fd499cb5c0ffb3450e5a",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 7,
+                  "Low": 2
+                },
+                "row_count": 72
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            },
+            "Integrity": {
+              "sha256": "e6402ca65e64645618d6346b4d1ae7faaa84f6f7df5a4dec5996c62c9c01083a",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 7,
+                  "Low": 2
+                },
+                "row_count": 13
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            },
+            "Objects": {
+              "sha256": "6b20df7d0717934c7bf7ca63d6020f8ed7e74497af7a17c26fe7e016c8ec37f1",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 7,
+                  "Low": 2
+                },
+                "row_count": 13
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "adaptive-exact-26300-44294cbd-3ce880a6a46e",
+      "build": 26300,
+      "profile_sha256": "fdbf65bf15c2553d05ece2bfd4f6cd8fe3606ff457e597ab5603c460c8228dbb",
+      "predecessor_gate_sha256": "f6414d88242ed1ca34a6ef7b10d64b321937cecb08309d10a657f33fa744703e",
+      "cases": {
+        "benign": {
+          "raw_sha256": "400076ae722ad89b2504bbc3ad8bb7b692b7b333f88dc98c93838c1fbffc3276",
+          "views": {
+            "Objects": {
+              "sha256": "aa95972dc696299c07dd35a75174a35b02d003b6d9aa069c32962606519e268a",
+              "assertions": {
+                "critical_count": 0,
+                "risk_distribution": {
+                  "Info": 12,
+                  "Low": 2
+                },
+                "row_count": 14
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            }
+          }
+        },
+        "positive": {
+          "raw_sha256": "09e05c0c972b9d2fda54cc82f620ea950054d9893d5ca99298d92805a6536899",
+          "views": {
+            "CallbackFlow": {
+              "sha256": "c330c148e0f0807eb925a3e8e6c128d0a1f2edad103dd0ca04bd1ba74152f40b",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 7,
+                  "Low": 2
+                },
+                "row_count": 13
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            },
+            "Graph": {
+              "sha256": "9aec65fbd7e00f5e417b924a106706912603c910486a8e881649d8351ba3db3f",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 7,
+                  "Low": 2
+                },
+                "row_count": 72
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            },
+            "Integrity": {
+              "sha256": "0a16eff6c6eb3419a2617499fe9bc53c032883904ef7e507753f5f1900ee5dfb",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 7,
+                  "Low": 2
+                },
+                "row_count": 13
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            },
+            "Objects": {
+              "sha256": "7fcd35a34d939c90336ab0a8ea39c2b2958699ea9b0fbf0f56eb75c9a3b9e3ab",
+              "assertions": {
+                "critical_count": 4,
+                "risk_distribution": {
+                  "Critical": 4,
+                  "Info": 7,
+                  "Low": 2
+                },
+                "row_count": 13
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "server2022-20348-x64-a2f0e94c",
+      "build": 20348,
+      "profile_sha256": "3fa6931d2bd8e6c93065b4107cac920900450137cfd85c105d748ecbd7b79ffc",
+      "predecessor_gate_sha256": "8841206a4797fb9eea7a6ebc0e564d3493ddfe313121a45b230942b29ddaad0f",
+      "cases": {
+        "positive": {
+          "raw_sha256": "604e28a65c60e729d4d568a373341802332daa5efd922629736a6c3e4a58c346",
+          "views": {
+            "CallbackFlow": {
+              "sha256": "81b6c29f4bcfad247ae252ced5ac3e1a8b59816e58dcbcf493ccb745844eab5e",
+              "assertions": {
+                "critical_count": 1,
+                "risk_distribution": {
+                  "Critical": 1,
+                  "Info": 4,
+                  "Low": 1
+                },
+                "row_count": 6
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            },
+            "Graph": {
+              "sha256": "abefb406c4e24b4ea7f31539e33f41af8ad74a153ac70ef066150ddba8584602",
+              "assertions": {
+                "critical_count": 1,
+                "risk_distribution": {
+                  "Critical": 1,
+                  "Info": 4,
+                  "Low": 1
+                },
+                "row_count": 48
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            },
+            "Integrity": {
+              "sha256": "ffd710723a2c7cdbd5647f3ba4990f5f10650f5e124e2ce06b48869ea199988b",
+              "assertions": {
+                "critical_count": 1,
+                "risk_distribution": {
+                  "Critical": 1,
+                  "Info": 4,
+                  "Low": 1
+                },
+                "row_count": 6
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            },
+            "Objects": {
+              "sha256": "6589356fcc3a82d081860c19669c2aca5fca529bf1edb18f04e80fc61b6201dc",
+              "assertions": {
+                "critical_count": 1,
+                "risk_distribution": {
+                  "Critical": 1,
+                  "Info": 4,
+                  "Low": 1
+                },
+                "row_count": 6
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "server2025-26100-x64-9c2df547",
+      "build": 26100,
+      "profile_sha256": "8927b016c0ffe67795924d90f89351073399a3cf54f672535e66141a5f25338a",
+      "predecessor_gate_sha256": "cebfe1e633ffaea021850f70195e276333828d6343102661753a354395da6b3c",
+      "cases": {
+        "positive": {
+          "raw_sha256": "b6373a81cc62ffdd943af3ec58bfce07b05a7ff92117ba1be78e57c990fa1a3e",
+          "views": {
+            "Objects": {
+              "sha256": "5470833d575132ccc9e1e5ad7dfb9353a82c01d3ef872483692f46b82ec61d96",
+              "assertions": {
+                "critical_count": 1,
+                "risk_distribution": {
+                  "Critical": 1,
+                  "Info": 9,
+                  "Low": 2
+                },
+                "row_count": 12
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "profile_id": "win11-ltsc-26100-x64-219d0663",
+      "build": 26100,
+      "profile_sha256": "e3363c755a4ecffa294c84f81a3dde71fc81c453f938b2991d829a39016f0b4c",
+      "predecessor_gate_sha256": "c76aac5d375e01e6e86c64f1e98e3af59fbc08b2c98441b022c60aff577dc788",
+      "cases": {
+        "positive": {
+          "raw_sha256": "f58b8f84945180ea411c74737a0daf4b5cb9d1095fae1362bb0ab1e1ef170929",
+          "views": {
+            "Objects": {
+              "sha256": "2776057983a7796aa82b0ad6b34029fd4430284430b75fc1ba42a3c7fd6ea518",
+              "assertions": {
+                "critical_count": 1,
+                "risk_distribution": {
+                  "Critical": 1,
+                  "Info": 8,
+                  "Low": 2
+                },
+                "row_count": 11
+              },
+              "stable_develop_byte_parity": true,
+              "previous_runtime_byte_parity": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "historical_framework_suite": "59118839f2a038f7d82626994b970c5ec027fc2e868baae382c38cd816400e22",
+  "historical_suite_counts": {
+    "tests_passed": 122,
+    "tests_run": 126,
+    "tests_skipped": 4
+  },
+  "limits": [
+    "This is a derived inspectable summary, not the full raw evidence chain.",
+    "The table lists only direct aggregate entries. Predecessor evidence may add cases; missing entries do not establish an untested feature as supported.",
+    "Historical output parity is not independent semantic ground truth."
+  ]
+}

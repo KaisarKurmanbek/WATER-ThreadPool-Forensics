@@ -1,0 +1,9 @@
+claim_id,claim,reference,evidence_level,limit
+C01,Nine exact registered x64 identities,reports/registration-summary.json,INSPECTABLE_RESULT,Not Windows-family or future-update support
+C02,"Controlled public demo: 12 objects, 4 Critical, eight outputs",../release/demo/expected/,REPRODUCIBLE_PUBLIC_SAMPLE,Requires the separately supplied permitted memory kit
+C03,Object-to-callback relationships add context to standard commands,reports/baseline-comparison.json,INSPECTABLE_RESULT,One controlled comparative case; not a universal superiority claim
+C04,Historical installation run reproduced the demo,reports/installation-review.json,HISTORICAL_UNCHANGED_RUNTIME,Earlier archive; external third-party independence not established
+C05,Recorded runtime measurements,reports/performance-observations.json,INSPECTABLE_RESULT,Single runs with concurrent framework sequences
+C06,CallbackDirty reports observed page dirty state,../docs/errata/1.0.0.md,INSPECTABLE_SOURCE,No byte comparison to original disk file is established
+C07,Adaptive work is separate from ordinary exact routing,../release/docs/ADAPTIVE_WORKFLOW.md,INSPECTABLE_SOURCE,Unknown identities do not automatically enter a supported fallback
+C08,Eight direct predecessor authorities have been located by digest,reports/predecessor-availability.json,INSPECTABLE_RESULT,Not a completed transitive audit or publication of all primary inputs

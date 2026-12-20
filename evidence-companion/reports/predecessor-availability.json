@@ -1,0 +1,64 @@
+{
+  "schema": "water-predecessor-availability/v1",
+  "resolved_count": 8,
+  "expected_unique_authorities": 8,
+  "records": [
+    {
+      "source_sha256": "3fc4ba9b8ca27c10e84ba0846c500bb9b0d81b3ec42bd96dbd9ad23248c52e89",
+      "locally_resolved": true,
+      "source_record": "no-pdb-global-runtime-v097.json",
+      "status_in_source": "V097_NO_PDB_GLOBAL_RUNTIME_PASS",
+      "public_primary_artifact_available": false
+    },
+    {
+      "source_sha256": "6ce6cb268d8f576c1585ebf8c39f531079ba94a44fa039e726d194941ad4f26b",
+      "locally_resolved": true,
+      "source_record": "manifest.json",
+      "status_in_source": "global_runtime_validated",
+      "public_primary_artifact_available": false
+    },
+    {
+      "source_sha256": "8841206a4797fb9eea7a6ebc0e564d3493ddfe313121a45b230942b29ddaad0f",
+      "locally_resolved": true,
+      "source_record": "manifest.json",
+      "status_in_source": "global_gate_pass_existing_exact_profile_material_identical",
+      "public_primary_artifact_available": false
+    },
+    {
+      "source_sha256": "ad4de83619937e098cf788210801eb9266b8614d81e5ae72f5c2d98754b06114",
+      "locally_resolved": true,
+      "source_record": "exact-registration-gate.json",
+      "status_in_source": "TWO_EXACT_IDENTITIES_REGISTERED_VOLATILITY_2_28_2_2_28_3",
+      "public_primary_artifact_available": false
+    },
+    {
+      "source_sha256": "c76aac5d375e01e6e86c64f1e98e3af59fbc08b2c98441b022c60aff577dc788",
+      "locally_resolved": true,
+      "source_record": "v082-manifest-c76aac5d.json",
+      "status_in_source": null,
+      "public_primary_artifact_available": false
+    },
+    {
+      "source_sha256": "cebfe1e633ffaea021850f70195e276333828d6343102661753a354395da6b3c",
+      "locally_resolved": true,
+      "source_record": "manifest.json",
+      "status_in_source": null,
+      "public_primary_artifact_available": false
+    },
+    {
+      "source_sha256": "e372f9ebe7df125b0a566bc86f2ac49c3b094d20141035f6e9fcd8dd62c79b40",
+      "locally_resolved": true,
+      "source_record": "exact-registration-gate.json",
+      "status_in_source": "EXACT_IDENTITY_MULTI_CAPTURE_REGISTERED_VOLATILITY_2_28_3",
+      "public_primary_artifact_available": false
+    },
+    {
+      "source_sha256": "f6414d88242ed1ca34a6ef7b10d64b321937cecb08309d10a657f33fa744703e",
+      "locally_resolved": true,
+      "source_record": "exact-registration-gate-v0102.json",
+      "status_in_source": "EXACT_26300_9974_IDENTITY_THREE_CAPTURE_GLOBAL_RUNTIME_PASS",
+      "public_primary_artifact_available": false
+    }
+  ],
+  "boundary": "Direct authorities were located by content digest in retained local evidence and a recovered archived manifest. Their full transitive evidence chains have not been republished or independently rerun in this revision."
+}

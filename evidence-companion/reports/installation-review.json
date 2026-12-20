@@ -1,0 +1,56 @@
+{
+  "schema": "water-public-installation-review/v1",
+  "derived_from": {
+    "sha256": "8230092ba6f6ade17c05ea81ff8c922072c346f394f391fc3ab601f6043f2bfc",
+    "availability": "RETAINED_INTERNAL_EVIDENCE",
+    "source_record": "blind-review-v1.json"
+  },
+  "reviewed_at_utc": "2026-11-23T04:54:32Z",
+  "reviewed_artifact": {
+    "filename": "WATER-1.0.0.zip",
+    "bytes": 911978,
+    "sha256": "fb3b71b391d4d5a39e247752b23759cb804ee6b69ce4eabb47148c2382541eca"
+  },
+  "checks": {
+    "safe_regular_zip_entries": 173,
+    "checksums_verified": 172,
+    "fresh_environment": "PASS",
+    "python": "3.12.3",
+    "volatility3": "2.28.2",
+    "capstone": "5.0.9",
+    "pefile": "2024.8.26",
+    "public_commands_discovered": 6,
+    "sample_bytes": 6576668672,
+    "sample_sha256": "92145a6efafa15081e2b82c5d86af0ec3e211942f2147089759f6d6b0189825f",
+    "demo_seconds": 137,
+    "outputs_verified": 8,
+    "objects": 12,
+    "critical": 4,
+    "critical_types": [
+      "Io",
+      "Timer",
+      "Wait",
+      "Work"
+    ],
+    "independent_interpretation": "PASS",
+    "symlinked_parent_low_fd_preflight": "PASS",
+    "sample_preserved": "PASS"
+  },
+  "selected_profile": "adaptive-exact-19045-180bf1b9-115dd453a072",
+  "output_sha256": {
+    "ProfileInfo.json": "6fb2b0dc4ed543e5c2b0eca4b70d2f1c385caa9c5fa40567dd92dc1d1c5e0470",
+    "Summary.json": "d76c480d348854870bcb8517c701cf3d3014f9fa0fd59080992a3b190e970ed6",
+    "Objects.json": "c24f1a6a382df83e5782db27759bc1786bd4e59e5fb9252e7c5c0d301170a194",
+    "Integrity.json": "073fc5473baefc36632ff25b1916cbd432dc97ea840425fbb1190e79bf1618b4",
+    "Graph.json": "3b964d8ca10587cc3b693d874930d6584ba6817b4cea0d6efc9495172b0ef022",
+    "CallbackFlow.json": "200583bd328346d71d469f7b890a20cfa51166748b4916f1e91c88a9341bd016",
+    "Graph.graphml": "70b8db0f8439962e02c4de982202bd2d760479ef7683f32b9939d142e1b67aed",
+    "Graph.mmd": "32eb5fa74e0eb5b0751180b8934781a5431370285c31f55f34a1cf97b6de495d"
+  },
+  "limitations": [
+    "Package installation and strict demo preflight used separate verified extractions because local package installation creates unlisted build metadata; both extractions came from the exact same authenticated ZIP.",
+    "The controlled result demonstrates deterministic recovery of the purpose-built fixture and is neither malware attribution nor universal Windows support.",
+    "This record concerns the earlier archive identified above, not a fresh independent review of the December source ZIP.",
+    "Reviewer identity and external third-party independence are not established by this record."
+  ]
+}

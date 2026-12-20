@@ -1,0 +1,57 @@
+{
+  "schema": "water-evidence-companion-manifest/v1",
+  "source_zip_sha256": "d384f2b4f8a7523472c7a61cc564bb02e291c9e4f6bb47c40acd8618a95e0390",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 3399,
+      "sha256": "688c05ceb49004d16ad02e61dc432e8ac1dd8dafab73b652cd6e80c923e2d4df"
+    },
+    {
+      "path": "claims.csv",
+      "size": 1405,
+      "sha256": "0767f8f63bdc777e3d2d098169bdc80ef50c76a999107935527394e6d5aa282d"
+    },
+    {
+      "path": "compatibility-direct-evidence.csv",
+      "size": 5198,
+      "sha256": "b120593436d1828539d16a1a20aafc4a879a3077b007d88ad6c8d8d11dad6f33"
+    },
+    {
+      "path": "reports/baseline-comparison.json",
+      "size": 5555,
+      "sha256": "5304ff441427884f7ed3204a8769ba2c4bee2badb5397c0f241521e46a68830e"
+    },
+    {
+      "path": "reports/installation-review.json",
+      "size": 2576,
+      "sha256": "670f7b7ddeebaf18a71504d3f09bd5091d06c8f340783a84a79f8451b7e42e60"
+    },
+    {
+      "path": "reports/performance-observations.json",
+      "size": 4382,
+      "sha256": "91e2419ef5a3903fa0dcfe2b6df67610c9273cd314740d6ca9b3f08cb7c3e80f"
+    },
+    {
+      "path": "reports/predecessor-availability.json",
+      "size": 2776,
+      "sha256": "397b8f7c29dec79e61c12efe72cede906f89f8b9d3f52274818363727a5f3557"
+    },
+    {
+      "path": "reports/registration-summary.json",
+      "size": 19188,
+      "sha256": "e3cc2a1f850b221c0d0d97ea2316a5168bbd2efef7ca5e9bb01b1ead68d0220d"
+    },
+    {
+      "path": "reports/release-identity.json",
+      "size": 384,
+      "sha256": "f1b04828a8faed22d43ab99c124ba21f30be39c1641f133a2b37e3fb844f9ee4"
+    },
+    {
+      "path": "source-records.json",
+      "size": 1502,
+      "sha256": "7483b5ffbfea35c538aec060e7bc1ecedc6c42ba6e1f1578a7d6b066e936a111"
+    }
+  ],
+  "boundary": "Derived summaries. No new independent runtime replay is asserted."
+}

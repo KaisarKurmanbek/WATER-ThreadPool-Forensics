@@ -1,0 +1,32 @@
+{
+  "schema": "water-evidence-sources/v1",
+  "records": {
+    "registration": {
+      "sha256": "740db0cb070f6bb28579ff4026cf6f4422c72bdb23d57f5444ca786b1cddd852",
+      "availability": "RETAINED_INTERNAL_EVIDENCE",
+      "source_record": "registration-gate-v19-pathfix2.json"
+    },
+    "registration_manifest": {
+      "sha256": "a8e6a5f51219516c07c6888e8706974eb700244cd1560d510a0c59005536e456",
+      "availability": "RETAINED_INTERNAL_EVIDENCE",
+      "source_record": "evidence-manifest-v19-pathfix2.json"
+    },
+    "baseline": {
+      "sha256": "bfdf1d36bde5e70f918a00f1ad3c7928b2952498be6d1bd0bc0d304c80f95e48",
+      "availability": "RETAINED_INTERNAL_EVIDENCE",
+      "source_record": "baseline-comparison-positive-v1.json"
+    },
+    "performance": {
+      "sha256": "5793e1987092dcb5da71a533e15006b89b3d595caafc7ae53b2b57e2640d74e7",
+      "availability": "RETAINED_INTERNAL_EVIDENCE",
+      "source_record": "public-benchmark-positive-v1.json"
+    },
+    "blind_review": {
+      "sha256": "8230092ba6f6ade17c05ea81ff8c922072c346f394f391fc3ab601f6043f2bfc",
+      "availability": "RETAINED_INTERNAL_EVIDENCE",
+      "source_record": "blind-review-v1.json"
+    }
+  },
+  "derivation": "Field allowlist; original reports retained unchanged. Internal paths are omitted from these summaries. Outcome counts and limits are retained.",
+  "boundary": "A source digest binds a reference to bytes; it does not certify a finding or make an unavailable primary artifact independently reproducible."
+}

@@ -4,6 +4,7 @@
 | :--- | :--- |
 | [Getting started](GETTING_STARTED.md) | Download, install and reproduce the demo. |
 | [Why WATER](WHY_WATER.md) | Research contribution and practical analyst benefits. |
+| [1.0.0 semantic clarifications](errata/1.0.0.md) | Correct interpretation of dirty-page evidence, Summary memory use and historical reports. |
 | [Judge quickstart](../papers/WATER-Judge-Start-Here-2026.pdf) | One-page reviewer entry point. |
 
 | Analyst reference | Purpose |
@@ -23,6 +24,8 @@
 | [White paper](../papers/WATER-White-Paper-2026.pdf) | Extended technical account. |
 | [Recorded novelty review](../release/docs/NOVELTY_REVIEW.md) | Prior work and bounded claims. |
 | [Validation summary](../verification/README.md) | Release results and historical review boundaries. |
+| [Evidence companion](../evidence-companion/README.md) | Inspectable results, direct compatibility matrix and explicit evidence gaps. |
+| [Runtime implementation map](RUNTIME_ARCHITECTURE.md) | Active parser, router and mixin responsibilities. |
 | [Frozen demo outputs](../release/demo/expected/) | Inspectable expected results. |
 
 The `release/` directory remains byte-identical to the verified source ZIP.

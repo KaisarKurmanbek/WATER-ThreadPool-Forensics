@@ -1,0 +1,138 @@
+{
+  "schema": "water-public-baseline-comparison/v1",
+  "derived_from": {
+    "sha256": "bfdf1d36bde5e70f918a00f1ad3c7928b2952498be6d1bd0bc0d304c80f95e48",
+    "availability": "RETAINED_INTERNAL_EVIDENCE",
+    "source_record": "baseline-comparison-positive-v1.json"
+  },
+  "recorded_date": "2026-11-19",
+  "scope": {
+    "identity": "adaptive-exact-19045-180bf1b9-115dd453a072",
+    "case": "controlled positive",
+    "pid": 5012,
+    "process": "threadpool_obj",
+    "framework": "Volatility 3 2.28.2",
+    "python": "3.12.3"
+  },
+  "baseline": {
+    "pslist": {
+      "plugin": "windows.pslist.PsList",
+      "rows": 1,
+      "elapsed_seconds": 3.81,
+      "max_rss_kib": 141980,
+      "output_sha256": "e3e400a90ea0097e957ff8986a5a9bbc023caebe5596069d17e2a61f02a31026",
+      "observed": "The target process is active and reports two threads."
+    },
+    "psscan": {
+      "plugin": "windows.psscan.PsScan",
+      "rows": 1,
+      "elapsed_seconds": 65.59,
+      "max_rss_kib": 147244,
+      "output_sha256": "e3e400a90ea0097e957ff8986a5a9bbc023caebe5596069d17e2a61f02a31026",
+      "observed": "The target process is present in the process scan."
+    },
+    "threads": {
+      "plugin": "windows.threads.Threads",
+      "rows_all_processes": 1081,
+      "rows_target_pid": 2,
+      "elapsed_seconds": 13.1,
+      "max_rss_kib": 199668,
+      "output_sha256": "e542794614756d42d4e03430ff1cdfe7c7e4d23697fec22fa90f332fc1955f44",
+      "observed": "Two target threads start through ntdll or the fixture image; no output field identifies TP_WORK, TP_TIMER, TP_WAIT, TP_IO, or their callbacks."
+    },
+    "malfind": {
+      "plugin": "windows.malfind.Malfind",
+      "rows": 1,
+      "elapsed_seconds": 3.84,
+      "max_rss_kib": 142256,
+      "output_sha256": "106c7376563e66820c27934080fad43204308a2a18717b7b80accde382356597",
+      "observed": {
+        "private_rwx_regions": 1,
+        "start": 2358479749120,
+        "end": 2358479753215,
+        "protection": "PAGE_EXECUTE_READWRITE",
+        "first_instruction": "ret"
+      }
+    },
+    "vadinfo": {
+      "plugin": "windows.vadinfo.VadInfo",
+      "rows": 26,
+      "executable_rows": 5,
+      "private_rwx_rows": 1,
+      "elapsed_seconds": 3.9,
+      "max_rss_kib": 142240,
+      "output_sha256": "e898d2415601d054ee8a99151ba56414794112864a05ba30075f6e8eb75630f8",
+      "observed": "The private RWX VAD is visible, but VAD rows do not identify which Thread Pool objects reference it."
+    },
+    "dlllist": {
+      "plugin": "windows.dlllist.DllList",
+      "rows": 4,
+      "elapsed_seconds": 3.7,
+      "max_rss_kib": 147180,
+      "output_sha256": "74db6aea8aac75f49744e1d8f092f2fb92eafb3f17312474623714a69a432b0c",
+      "observed": "The fixture image, ntdll.dll, KERNEL32.DLL, and KERNELBASE.dll are listed; no Thread Pool object or callback relationship is emitted."
+    },
+    "handles": {
+      "plugin": "windows.handles.Handles",
+      "rows": 56,
+      "elapsed_seconds": 4.13,
+      "max_rss_kib": 142700,
+      "output_sha256": "79a5e128620ab055bcc53e63ef7b8ed27439e5518dbd34bee72b8cc2220c8778",
+      "selected_type_counts": {
+        "WaitCompletionPacket": 9,
+        "IoCompletion": 3,
+        "TpWorkerFactory": 3,
+        "IRTimer": 6,
+        "File": 11
+      },
+      "observed": "Kernel resources are individually visible, but handle rows contain no user-mode Thread Pool object address, callback, risk, or recovered relationship fields."
+    }
+  },
+  "water": {
+    "Objects": {
+      "rows": 12,
+      "output_sha256": "df8a0d8576bd5e2aa65aadf26b5a1df3d76c5170b5a11612313137c44ed8b4ae",
+      "critical_rows": 4,
+      "critical_object_types": [
+        "Io",
+        "Timer",
+        "Wait",
+        "Work"
+      ],
+      "shared_callback": 2358479749120,
+      "callback_protection": "PAGE_EXECUTE_READWRITE",
+      "critical_provenance": {
+        "Work": "PoolObjectList",
+        "Timer": "PoolObjectList",
+        "Wait": "PoolObjectList,WaitCompletionPacket",
+        "Io": "FileCompletionContext,PoolObjectList"
+      }
+    },
+    "Integrity": {
+      "rows": 12,
+      "output_sha256": "bac2ba307e1cf2d9d8e1c5aca117fbe77c4d02ab15a3557acf33c9f90a4c64cf"
+    },
+    "Graph": {
+      "rows": 69,
+      "output_sha256": "243ba28c6a5b68708129a3a11b6f302ff9825cd2e873f2dc6419d0dbe7cb8ba8"
+    },
+    "CallbackFlow": {
+      "rows": 12,
+      "output_sha256": "5f78df7caaba1eda557f31f5cff476f080054d59ce94bd928fac3f42138f9c89"
+    },
+    "Summary": {
+      "rows": 1,
+      "output_sha256": "2ce9407e707068c371a5ba44819a6023bc654b2c49ee1d2d6ddfee20e3868cf2"
+    }
+  },
+  "finding": {
+    "baseline_value": "Standard plugins independently establish process presence, threads, executable VADs, suspicious private memory, loaded modules, and kernel resource handles.",
+    "added_value": "ThreadPool Inspector correlates those fragments into exact user-mode Work, Timer, Wait, and IO objects, callback addresses, pool ownership, recovery provenance, completion relationships, deterministic risk reasons, evidence graph edges, and bounded callback flow.",
+    "not_claimed": "ThreadPool Inspector does not replace pslist, psscan, threads, malfind, vadinfo, dlllist, or handles. They are complementary evidence sources."
+  },
+  "boundary": [
+    "This is one controlled positive on one exact identity.",
+    "Row counts and timings are not universal detection-rate or performance claims.",
+    "A baseline field absence proves only that the cited command output does not directly express that relationship; it does not prove that no other tool can reconstruct it."
+  ]
+}

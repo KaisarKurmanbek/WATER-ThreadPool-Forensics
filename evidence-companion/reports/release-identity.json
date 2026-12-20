@@ -1,0 +1,9 @@
+{
+  "schema": "water-companion-release-identity/v1",
+  "release": "WATER 1.0.0",
+  "archive_sha256": "d384f2b4f8a7523472c7a61cc564bb02e291c9e4f6bb47c40acd8618a95e0390",
+  "runtime_changed": false,
+  "source_zip_changed": false,
+  "companion_date": "2026-12-20",
+  "companion_scope": "Derived evidence summaries and semantic errata; no new RAM replay or external review is claimed."
+}
