@@ -30,8 +30,8 @@ process, its threads, a private RWX region, loaded modules and completion
 handles. WATER additionally recovered Work, Timer, Wait and I/O objects
 referencing the same callback, with the provenance of their recovery.
 
-The difference is visible in the output fields. It is not inferred from a
-higher score or a larger number of alerts.
+The additional object addresses, shared callback and recovery paths are visible
+in the output fields and available for further correlation.
 [Inspect the comparative record](../evidence-companion/reports/baseline-comparison.json).
 That case uses PID 5012; the separately supplied public demo uses PID 4692.
 
@@ -41,7 +41,7 @@ That case uses PID 5012; the separately supplied public demo uses PID 4692.
 | :--- | :--- | :--- |
 | Does the distributed demonstration reproduce? | [Installation guide](GETTING_STARTED.md) and [frozen outputs](../release/demo/expected/) | Public controlled sample: 12 objects, four Critical rows, eight expected outputs. |
 | What does WATER add to ordinary commands? | [Recorded comparison](../evidence-companion/reports/baseline-comparison.json) | One controlled case, with command results and output hashes. |
-| What Windows support is actually registered? | [Compatibility](../release/docs/COMPATIBILITY.md) and [registration summary](../evidence-companion/reports/registration-summary.json) | Nine exact identities; coverage varies by case and view. |
+| What Windows support is actually registered? | [Compatibility](analyst/COMPATIBILITY.md) and [registration summary](../evidence-companion/reports/registration-summary.json) | Nine exact identities; coverage varies by case and view. |
 | Is the package reproducible? | [Release verification](../verification/README.md) | Recorded identical builds, 134 scoped checks and fresh installation of the identified ZIP. |
 | What is distinctive relative to prior work? | [Recorded novelty review](../release/docs/NOVELTY_REVIEW.md) | Named source snapshots and contest entries, with an explicit review boundary. |
 

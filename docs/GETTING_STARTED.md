@@ -43,8 +43,9 @@ hashes, prepares the capture-specific layer configuration and compares eight
 outputs. First-run symbol preparation requires Internet access; an exact matching
 offline ISF may be supplied as documented.
 
-Expected result: **12 objects · 4 Critical controls · 8/8 matching outputs**.
+Expected result: **12 objects · 4 Critical object rows · 8/8 matching outputs**.
+The four Critical rows reference one shared callback; they are not four attacks.
 
 For a different image, start with `threadpool.ProfileInfo`. Continue only after
 exact support is established. An unsupported identity is not evidence of a clean
-host. Read the [analyst guide](../release/docs/USER_GUIDE.md) before drawing conclusions.
+host. Read the [analyst guide](analyst/USER_GUIDE.md) before drawing conclusions.

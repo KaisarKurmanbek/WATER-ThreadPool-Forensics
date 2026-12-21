@@ -1,0 +1,1052 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,margin=0.72in,columnsep=0.26in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{balance}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\definecolor{waterblue}{HTML}{7A1F1F}
+\definecolor{watercyan}{HTML}{C2410C}
+\definecolor{waterlight}{HTML}{FFF1E6}
+\definecolor{waterorange}{HTML}{D97706}
+\definecolor{waterred}{HTML}{B42318}
+\definecolor{watergray}{HTML}{5C514A}
+\definecolor{watergreen}{HTML}{A84300}
+
+\hypersetup{
+  pdftitle={WATER: Provenance-Aware Reconstruction of Windows User-Mode Thread-Pool Topologies from Volatile Memory},
+  pdfauthor={WATER Project},
+  pdfsubject={Research companion for the Volatility Plugin Contest 2026},
+  pdfkeywords={memory forensics, Volatility 3, Windows thread pool, PoolParty, provenance graph}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries WATER}
+\fancyhead[R]{\small\sffamily Research Edition 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{waterblue}}{\thesection}{0.55em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{waterblue}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries}{\thesubsubsection}{0.45em}{}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.15em}
+\setlength{\emergencystretch}{1.5em}
+\Urlmuskip=0mu plus 1mu\relax
+\newcommand{\water}{\textsc{Water}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\field}[1]{\textsf{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newtheorem{definition}{Definition}
+\newtheorem{property}{Safety Property}
+
+\lstdefinestyle{watercode}{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{waterlight},
+  frame=single,
+  rulecolor=\color{waterblue!30},
+  breaklines=true,
+  columns=fullflexible,
+  xleftmargin=0.3em,
+  xrightmargin=0.3em
+}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\raggedright
+\vspace*{-1.2em}
+{\Huge\sffamily\bfseries\color{waterblue} WATER\par}
+\vspace{0.35em}
+{\LARGE\sffamily\bfseries Provenance-Aware Reconstruction of Windows User-Mode Thread-Pool Topologies from Volatile Memory\par}
+\vspace{0.8em}
+{\large\sffamily Windows Asynchronous Thread-Pool Evidence Reconstruction\par}
+\vspace{0.35em}
+{\normalsize Kurmanbek Kaisar Asyluly \quad $\cdot$ \quad Volatility Plugin Contest 2026 \quad $\cdot$ \quad Research Edition\par}
+\vspace{1.0em}
+\noindent\colorbox{waterlight}{\parbox{0.965\textwidth}{
+\textbf{Abstract.}
+An executable memory region is a lead; its recovered scheduling context supplies an
+additional relationship an examiner can investigate. \water{} reconstructs Windows
+user-mode Work, Timer, Wait and I/O objects from supported offline memory images,
+retaining recovery provenance and correlating callbacks with memory and module evidence.
+In a controlled comparison, ordinary Volatility commands exposed the process, threads,
+private executable memory and completion handles. \water{} additionally recovered four
+scheduling classes referencing the same callback, with their recovery paths. The extension
+combines bounded reconstruction, integrity observations, deterministic graphs and bounded
+callback-entry analysis in six public commands. Nine exact x64 identities are registered;
+a separate adaptive research workflow derives and validates candidates for further inputs.
+The public demonstration reproduces 12 objects, four Critical rows sharing one callback,
+and eight frozen outputs. Retained evaluation covers 12 RAM scopes. This paper describes
+the reconstruction method, its evidence model and the demonstrated scope. A recovered
+relationship supports further investigation; it does not establish historical execution.
+}}
+\vspace{0.65em}
+\noindent\textbf{Keywords:} volatile-memory forensics; Volatility 3; Windows thread pools;
+PoolParty; process injection; adaptive profile derivation; provenance; evidence graphs;
+fail-closed parsing.
+\vspace{1.0em}
+\end{@twocolumnfalse}
+]
+
+\section{Investigation Problem}
+
+Process injection can place attacker-controlled code inside a legitimate process while
+avoiding a conspicuous new executable. SafeBreach's PoolParty research demonstrated that
+Windows thread-pool queues, timers, waits, completion ports, and direct completion packets
+provide several such execution mechanisms~\cite{poolparty-blog,poolparty-repo}. Standard
+memory-forensic commands expose the surrounding evidence: a process, threads, executable
+private memory, modules, handles, and completion resources. In the recorded comparison, these outputs did not directly reconstruct
+the user-mode scheduling objects connecting those fragments.
+
+The missing relationship is operationally important. A private executable page is not a
+malware verdict; it may contain generated or unpacked legitimate code. A structurally
+plausible \code{TP\_WORK}, \code{TP\_TIMER}, \code{TP\_WAIT}, or \code{TP\_IO} object that
+references the page adds an execution-mechanism relationship. An investigator can then ask:
+
+\begin{enumerate}
+  \item which object can schedule the callback;
+  \item which event class would trigger it;
+  \item from which independent roots the object was recovered;
+  \item whether the callback belongs to a module or private VAD; and
+  \item which structural inconsistencies deserve manual review.
+\end{enumerate}
+
+\water{} addresses those questions for supported Windows x64 user-mode identities. It does
+not prove callback execution, intent, creation time, or actor attribution.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  box/.style={rounded corners=2pt, draw=waterblue, very thick, minimum height=1.05cm,
+              text width=2.35cm, align=center, fill=white},
+  safe/.style={box, draw=watergreen, fill=watergreen!7},
+  analytic/.style={box, draw=waterorange, fill=waterorange!8},
+  outputbox/.style={box, draw=waterred, fill=waterred!6},
+  arrow/.style={-{Latex[length=3mm]}, very thick, draw=waterblue}
+]
+\node[box,fill=waterlight] (ram) {Offline RAM image};
+\node[box,right=0.55cm of ram] (id) {Exact identity gate\\PE + RSDS};
+\node[safe,right=0.55cm of id] (roots) {Bounded multi-root recovery};
+\node[analytic,right=0.55cm of roots] (corr) {Callback and memory correlation};
+\node[outputbox,right=0.55cm of corr] (views) {Six forensic views\\+ graph exports};
+\draw[arrow] (ram) -- (id);
+\draw[arrow] (id) -- (roots);
+\draw[arrow] (roots) -- (corr);
+\draw[arrow] (corr) -- (views);
+\node[below=0.62cm of corr, xshift=-2.0cm, align=center,
+      font=\scriptsize\sffamily\color{watergray}]
+  {unknown or ambiguous identity $\Rightarrow$ stop \quad $\cdot$ \quad
+   visited-address sets \quad $\cdot$ \quad fixed ceilings \quad $\cdot$ \quad explicit provenance};
+\end{tikzpicture}
+\caption{The \water{} analysis pipeline. Object parsing is unreachable until exact identity
+selection succeeds. Every subsequent phase is read-only and bounded.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Scope and Contributions}
+
+The release contributes an offline relationship-reconstruction layer for Volatility 3. Its
+value is the scheduling context it makes available for correlation with existing process,
+thread, handle and memory evidence.
+
+\subsection{Contributions}
+
+\begin{itemize}
+  \item \textbf{Multi-root recovery.} Pool lists, timer structures, wait-completion evidence,
+  file-completion context, and I/O completion resources can reach candidates through distinct paths
+  where supported by the exact identity and captured state.
+  \item \textbf{Provenance preservation.} Normalization merges duplicate addresses without
+  discarding the roots and source fields that justify each relationship.
+  \item \textbf{Exact private-layout identity.} Kernel scope, native DLL PE identity, RSDS
+  data, and paired dispatcher identities select one hash-bound profile or fail closed.
+  \item \textbf{Adaptive profile derivation.} Exact symbol and instruction facts are checked
+  against independent RAM relationships, bound to one capture, and promoted only after
+  positive, benign, parity, and negative-selection gates.
+  \item \textbf{Relationship analysis.} Callback pointers are correlated with VADs,
+  protection, backing, loaded modules, dirty-page evidence, bounded bytes, and page hashes.
+  \item \textbf{Six public views.} \code{ProfileInfo} checks identity; \code{Summary}, \code{Objects},
+  \code{Integrity}, \code{Graph}, and \code{CallbackFlow} present complementary views of recovered objects.
+  \item \textbf{Reproducibility.} A clean archive, frozen schemas, deterministic exports,
+  positive and benign controls, and a privacy-reviewed public demonstration are hash-bound.
+\end{itemize}
+
+\subsection{Boundary of Claims}
+
+The plugin is not a live endpoint sensor and does not submit work, trigger timers, signal
+waits, queue completions, or execute recovered bytes. A Critical finding is a triage result,
+not a malware verdict. A graph is a snapshot relationship model, not a historical timeline.
+Absence of a recovered object does not prove absence of an attack.
+
+\section{Formal Evidence Model}
+
+The notation below describes the implementation's intended evidence semantics. It is not a
+machine-checked proof of parser correctness or completeness. Distinct recovery paths may
+share memory and assumptions; their observations are not statistically independent.
+
+\subsection{Typed Property Graph}
+
+\begin{definition}[Evidence graph]
+For a memory image $D$, \water{} constructs a directed, typed property graph
+\begin{equation}
+  G_D=(V_D,E_D,\tau_V,\tau_E,\alpha,\pi),
+  \label{eq:graph}
+\end{equation}
+where $\tau_V$ and $\tau_E$ assign node and edge types, $\alpha$ stores observed properties,
+and $\pi$ maps every recovered relationship to one or more provenance records.
+\end{definition}
+
+The node universe is partitioned as
+\begin{equation}
+  V_D=P\;\dot\cup\;L\;\dot\cup\;O\;\dot\cup\;C\;\dot\cup\;M\;\dot\cup\;A\;\dot\cup\;R,
+\end{equation}
+where $P$ denotes processes, $L$ pools, $O$ thread-pool objects, $C$ callbacks, $M$ loaded
+modules, $A$ address regions/VADs, and $R$ completion resources. The object set is further
+partitioned into Work, Timer, Wait, and I/O classes.
+
+An edge is retained only when the source fields used to justify it are recorded. Examples
+include $o\xrightarrow{\textsf{owned-by}}l$, $o\xrightarrow{\textsf{references}}c$,
+$c\xrightarrow{\textsf{mapped-in}}a$, and $o\xrightarrow{\textsf{completed-by}}r$.
+
+\subsection{Provenance as a First-Class Value}
+
+Let $\mathcal{Q}$ be the finite set of recovery roots:
+\begin{equation}
+\mathcal{Q}=\{q_{pool},q_{timer},q_{wait},q_{file},q_{iocp}\}.
+\end{equation}
+For candidate object $o$, its observed provenance is
+\begin{equation}
+\begin{aligned}
+  \Pi(o)=\{(q,a,s)\mid{}&q\in\mathcal{Q},\ a\text{ reaches }o,\\
+                         &s\text{ justifies the step}\}.
+\end{aligned}
+  \label{eq:provenance}
+\end{equation}
+Normalization is address-based within the owning process and object interpretation, but
+provenance is set-valued:
+\begin{equation}
+  \operatorname{merge}(o_1,o_2)\Rightarrow
+  \Pi(o)=\Pi(o_1)\cup\Pi(o_2).
+\end{equation}
+The model retains the contributing observations when candidates are merged.
+
+\begin{property}[Unavailable evidence]
+An unavailable field cannot establish absence. Read failures may also prevent a candidate
+from being emitted; an empty output is not a complete inventory of everything that existed.
+\end{property}
+
+\subsection{Snapshot Semantics}
+
+For acquisition time $t_D$, an edge $e\in E_D$ means that the bytes and structures observed
+in $D$ support the stated relationship in the acquired image. Acquisition smear can affect temporal consistency. The relationship
+does not entail creation,
+execution, or causality:
+\begin{equation}
+  e\in E_D \not\Rightarrow
+  \operatorname{executed}(e)\lor \operatorname{createdBy}(e,x)\lor \operatorname{time}(e)<t_D.
+\end{equation}
+This distinction is carried into field names, output descriptions, and limitations.
+
+\section{Exact Identity and Fail-Closed Parsing}
+
+Private user-mode layouts vary across Windows releases. Selecting a profile by marketing
+name or nearby build number risks a plausible-looking but false reconstruction. \water{}
+therefore separates identity observation from object parsing.
+
+Let the observed identity vector be
+\begin{equation}
+  I(D)=\langle K,\,S,\,N_{PE},\,N_{RSDS},\,D_{32},\,D_{base}\rangle,
+  \label{eq:identity}
+\end{equation}
+where $K$ is kernel build, $S$ product scope, $N_{PE}$ and $N_{RSDS}$ are native
+\code{ntdll.dll} identities, and the final components are paired dispatcher-library
+identities when required.
+
+For registered profiles $\mathcal{P}$, admissibility is
+\begin{equation}
+\operatorname{Select}(D)=
+\begin{cases}
+p,&\left|\{p\in\mathcal{P}:\operatorname{match}(I(D),I_p)\}\right|=1,\\
+\bot,&\text{otherwise}.
+\end{cases}
+\label{eq:select}
+\end{equation}
+
+\begin{property}[Identity-gated parsing]
+Unknown, mixed, duplicate, or mismatched identities terminate before any private object
+layout is applied. Consequently,
+\begin{equation}
+  \operatorname{ParseObjects}(D)\Rightarrow \operatorname{Select}(D)\neq\bot.
+  \label{eq:gate}
+\end{equation}
+\end{property}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  node distance=4mm and 5mm,
+  b/.style={rounded corners,draw=waterblue,thick,align=center,minimum height=7mm,text width=2.1cm},
+  d/.style={diamond,aspect=1.8,draw=waterorange,thick,align=center,inner sep=1pt,text width=1.5cm},
+  a/.style={-{Latex[length=2mm]},thick,draw=waterblue}
+]
+\node[b,fill=waterlight] (obs) {Observe identity vector $I(D)$};
+\node[b,below=of obs] (match) {Compare with hash-bound profiles};
+\node[d,below=of match] (one) {Exactly one?};
+\node[b,below left=5mm and 1mm of one,draw=watergreen,fill=watergreen!7] (parse) {Permit bounded parsing};
+\node[b,below right=5mm and 1mm of one,draw=waterred,fill=waterred!7] (stop) {Unsupported identity};
+\draw[a] (obs)--(match);
+\draw[a] (match)--(one);
+\draw[a] (one)--node[left]{yes}(parse);
+\draw[a,draw=waterred] (one)--node[right]{no}(stop);
+\end{tikzpicture}
+\caption{Exact identity gate. ``Adaptive'' describes profile derivation and validation, not
+a permissive runtime fallback.}
+\label{fig:identity}
+\end{figure}
+
+\subsection{Two-Plane Adaptive Design}
+
+Adaptive support is a first-class workflow, but it is deliberately separated from ordinary
+case analysis. The \emph{ordinary plane} consumes only registered exact identities. The
+\emph{research plane} derives and audits a profile for a previously unseen identity without
+allowing guessed offsets to enter ordinary output. This separation makes adaptability and
+fail-closed parsing complementary rather than contradictory.
+
+\water{} distinguishes three authority levels:
+\begin{description}
+  \item[Candidate.] Symbol, type, and bounded instruction facts form an explicit research
+  hypothesis. It has no object-parsing authority.
+  \item[Dump-scoped.] Independent RAM relationships agree with the candidate, and the result
+  is bound to the exact capture SHA-256, size, and module identities. It authorizes a bounded
+  research result for that capture only.
+  \item[Registered.] Independent positive and benign captures, stable/develop parity,
+  negative identity tests, and a final hash-bound gate admit one exact identity to the
+  ordinary selector according to the recorded registration authority.
+\end{description}
+The claim boundary is therefore
+\begin{equation}
+\begin{aligned}
+  A_0 &\not\Rightarrow \operatorname{Parse},\\
+  A_1(D) &\not\Rightarrow \operatorname{SupportFamily},\\
+  A_2(I) &\Rightarrow \operatorname{ParseOnly}(I),
+\end{aligned}
+  \label{eq:adaptive-authority}
+\end{equation}
+where $A_0$, $A_1$, and $A_2$ denote candidate, dump-scoped, and registered authority.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  b/.style={rounded corners,draw=waterblue,thick,align=center,minimum height=8mm,text width=2.05cm},
+  ok/.style={b,draw=watergreen,fill=watergreen!7},
+  research/.style={b,draw=waterorange,fill=waterorange!8},
+  stop/.style={b,draw=waterred,fill=waterred!7},
+  a/.style={-{Latex[length=2mm]},thick,draw=waterblue},
+  r/.style={-{Latex[length=2mm]},thick,draw=waterorange}
+]
+\node[font=\sffamily\bfseries\color{waterblue},anchor=east] at (-0.35,0) {ordinary};
+\node[b,fill=waterlight] (dump) at (1.1,0) {offline RAM image};
+\node[b,right=3.5mm of dump] (profile) {ProfileInfo observes exact identity};
+\node[b,right=3.5mm of profile] (selector) {registered exact match?};
+\node[ok,right=3.5mm of selector] (views) {yes: six public forensic views};
+\node[stop,below=7mm of views] (unsupported) {no: Unsupported; no object parsing};
+\draw[a] (dump)--(profile);
+\draw[a] (profile)--(selector);
+\draw[a] (selector)--node[above]{yes}(views);
+\draw[a,draw=waterred] (selector.east) to[out=-25,in=180] node[below left]{no}(unsupported.west);
+
+\node[font=\sffamily\bfseries\color{waterorange},anchor=east] at (-0.35,-2.15) {research};
+\node[research] (preserve) at (1.1,-2.15) {preserve hash, metadata, identities};
+\node[research,right=3.5mm of preserve] (candidate) {derive research-only candidate};
+\node[research,right=3.5mm of candidate] (consensus) {independent RAM consensus};
+\node[research,right=3.5mm of consensus] (scoped) {capture-bound result};
+\node[research,right=3.5mm of scoped] (validate) {positive + benign + parity + negatives};
+\node[ok,right=3.5mm of validate] (register) {register one exact identity};
+\draw[r] (preserve)--(candidate);
+\draw[r] (candidate)--(consensus);
+\draw[r] (consensus)--(scoped);
+\draw[r] (scoped)--(validate);
+\draw[r] (validate)--(register);
+\end{tikzpicture}
+\caption{Adaptive use has two planes. An unsupported case stops safely. A separate research
+workflow derives, binds, validates, and registers only the observed exact identity; no path
+bypasses the registration gate.}
+\label{fig:adaptive}
+\end{figure*}
+
+\subsection{How an Analyst Uses the Boundary}
+
+Every case begins with \code{ProfileInfo}, not with an adaptive parser:
+\begin{lstlisting}[style=watercode]
+python3 vol.py -r json -p volatility3_plugins \
+  -f memory.raw threadpool.ProfileInfo \
+  > profile-info.json
+\end{lstlisting}
+If exactly one registered identity is selected, the analyst runs \code{Summary},
+\code{Objects}, \code{Integrity}, \code{Graph}, and \code{CallbackFlow}. If the result is
+\code{Unsupported}, the analyst preserves \code{profile-info.json}, \code{windows.info}, the
+RAM SHA-256, acquisition metadata, and tool versions. The analyst must not force a nearby
+profile or copy offsets from a similar build. The unsupported result means only that WATER
+refused an unverified structural claim; it does not mean that the image is benign.
+
+\subsection{How a New Identity Is Derived and Promoted}
+
+The maintainer-facing adaptive workflow is reproducible and bounded:
+\begin{enumerate}
+  \item freeze the capture and export the exact native \code{ntdll.dll},
+  \code{ntoskrnl.exe}, \code{KernelBase.dll}, and \code{KERNEL32.dll} identities;
+  \item obtain matching ISFs or PDB-derived facts and derive a complete candidate containing
+  structure offsets, object type identities, and dispatcher facts;
+  \item keep that candidate explicitly research-only and non-loadable;
+  \item run the adaptive probe and require agreement from reciprocal links, pool ownership,
+  VFuncs relative to the captured \code{ntdll.dll}, callback plausibility, and independent
+  Timer, Wait, file-completion, or IOCP roots;
+  \item bind a successful result to the exact RAW SHA-256, size, candidate hash, module
+  identities, and active Volatility layer stack;
+  \item reproduce identical rows and rejections on the supported stable and development
+  Volatility environments; and
+  \item require two independent positive captures, one exercised benign capture, semantic
+  transitions, mixed/duplicate/mismatch rejection, and the final registration gate.
+\end{enumerate}
+
+For reproducible candidate preparation the release includes the
+\code{prepare\_adaptive\_candidate} tool. The
+capture-bound analysis views require three explicit inputs---\code{candidate-profile},
+\code{ram-consensus}, and \code{capture-path}---and independently rehash the active RAW
+before emitting rows. A dump-scoped pass is useful forensic research, but only the final
+registration step changes ordinary compatibility. Six released profile identifiers carry the
+\code{adaptive} prefix; it records their derivation history and never weakens runtime
+selection. The per-identity records define the actual tested cases and views. A registered
+name alone does not establish that every root or promotion control was exercised for it.
+Candidate preparation also depends on sufficient exact symbol and instruction evidence; it
+may stop when those prerequisites are unavailable.
+
+\section{Bounded Multi-Root Reconstruction}
+
+\subsection{Recovery Roots}
+
+The analyzer uses five evidence families rather than trusting one list. Pool object lists
+reach all four object classes; timer heaps and queues provide an independent timer path;
+wait-completion packets connect waits to kernel resources; file-completion context connects
+I/O objects to file metadata; and I/O completion evidence provides ports, packets, keys, and
+process handles.
+
+Each walk has a maximum node count $B_q$, a visited-address set $H_q$, and a local stop
+condition. For root $q$, the traversal invariant is
+\begin{equation}
+  |H_q|\le B_q\quad\land\quad a\in H_q\Rightarrow a\text{ is not expanded again}.
+  \label{eq:bound}
+\end{equation}
+Unreadable memory, invalid alignment, cycles, and exhausted bounds stop only the affected
+walk. They do not authorize pointer repair.
+
+\subsection{Reconstruction Algorithm}
+
+\begin{figure*}[t]
+\centering
+\fcolorbox{waterblue!45}{waterlight}{\begin{minipage}{0.94\textwidth}
+\small\sffamily
+\textbf{Algorithm 1: Provenance-preserving reconstruction}\par\smallskip
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,itemsep=2pt]
+  \item Observe $I(D)$ and compute $p\leftarrow\operatorname{Select}(D)$. If $p=\bot$, emit
+  \field{Unsupported identity} and stop before private-layout parsing.
+  \item Enumerate eligible processes using Volatility translation layers. For each process,
+  initialize an empty normalized map $N$ and graph $G_D$.
+  \item For every root $q\in\mathcal{Q}$, walk at most $B_q$ addresses. Reject invalid or
+  unreadable candidates locally; never repair pointers or follow an already visited address.
+  \item For each structurally plausible candidate $o$, normalize its address and object type,
+  merge it into $N$, and append the root, source address, and source fields to $\Pi(o)$.
+  \item Correlate the callback with its VAD, protection, backing, module interval, dirty-page
+  evidence, bounded byte prefix, and page hash when available. Preserve unavailable values.
+  \item Emit object, integrity, graph, and bounded flow views from the same normalized stream.
+  Validate every exported edge against existing node identifiers.
+\end{enumerate}
+\end{minipage}}
+\caption{The reconstruction algorithm. The implementation refines each step with profile-
+specific offsets, type evidence, completion relationships, and renderer schemas.}
+\label{alg:reconstruction}
+\end{figure*}
+
+\section{Structural Integrity and Callback Correlation}
+
+Structural findings and callback risk are deliberately separated. Integrity analysis reports
+whether an object is absent from the pool list, reached by multiple independent roots, owned
+by a different pool, or connected through an incomplete wait, file, or completion path.
+These observations remain useful even when a callback maps to ordinary image-backed memory.
+
+For normalized callback $c$, \water{} records the partial observation vector
+\begin{equation}
+X(c)=\langle A,\rho,\operatorname{private},\operatorname{backing},M,
+\operatorname{dirty},h,b\rangle,
+\end{equation}
+where $A$ is the containing VAD, $\rho$ its protection, $M$ module ownership, $h$ an optional
+page hash, and $b$ a bounded byte prefix. Every component may be unknown. Dirty state comes
+from the Volatility process layer; it is not a byte comparison against an original disk file.
+VAD protection and leaf-PTE observations describe different levels of memory protection.
+
+\subsection{Deterministic Triage}
+
+Let $f_i(o)\in\{0,1\}$ denote documented observations such as private executable mapping,
+write-execute protection, no loaded-module ownership, unbacked executable memory, observed
+dirty executable state, alternate-root recovery, or incomplete completion provenance. The
+release computes a deterministic bounded score
+\begin{equation}
+  S(o)=\min\!\left(100,\sum_{i=1}^{m}w_i f_i(o)\right),\qquad w_i\ge0,
+  \label{eq:score}
+\end{equation}
+This is an abstraction of the additive scoring path and subsequent bounded adjustments;
+the implementation also retains Unscored candidates and reasons with zero score increments.
+For scored rows it maps $S$ to Info, Low, Medium, High, and Critical intervals. The score ranks review
+priority; it is not a probability and is not trained on a population sample.
+
+\begin{table}[H]
+\centering
+\caption{Released risk intervals.}
+\label{tab:risk}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+Minimum & Maximum & Level\\
+\midrule
+0 & 0 & Info\\
+1 & 29 & Low\\
+30 & 59 & Medium\\
+60 & 84 & High\\
+85 & 100 & Critical\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Bounded Callback-Flow Analysis}
+
+\code{CallbackFlow} provides a small amount of local context without turning the plugin into
+an emulator. It reads at most $B_{byte}=96$ bytes, retries with 16 bytes when a larger read
+crosses unavailable memory, decodes at most $B_{insn}=16$ instructions, and records no more
+than $B_{hop}=2$ unambiguous entry transfers:
+\begin{equation}
+  |b|\le96,\qquad |\operatorname{decode}(b)|\le16,\qquad |\operatorname{hops}(c)|\le2.
+\end{equation}
+
+Only an unambiguous entry transfer can produce a target. Calls and ambiguous pointer slots do
+not become proven edges. Capstone is used when present; the fallback decoder recognizes a
+small set of x64 entry forms. Neither path executes, emulates, imports, or invokes recovered
+code.
+
+\begin{property}[Non-execution]
+For captured byte string $b$, the analysis returns metadata $F(b)$ while the transition
+relation of the captured program is never evaluated:
+\begin{equation}
+  \water(D,b)\rightarrow F(b),\qquad \water(D,b)\not\rightarrow\operatorname{run}(b).
+\end{equation}
+\end{property}
+
+\section{Public Interface and Outputs}
+
+The detailed views share an object extraction path; ProfileInfo performs identity selection
+without object parsing. The commands return TreeGrid-compatible data through
+the Volatility 3 plugin model~\cite{volatility-source,volatility-docs}.
+
+\begin{table*}[t]
+\centering
+\caption{Public commands and the forensic question answered by each view.}
+\label{tab:commands}
+\begin{tabularx}{0.96\textwidth}{@{}>{\ttfamily}l X X@{}}
+\toprule
+\normalfont Command & Primary question & Safety or interpretation boundary\\
+\midrule
+ProfileInfo & Is this exact system identity registered? & Does not parse thread-pool objects.\\
+Summary & What should be reviewed first? & One row; directs the analyst to detailed views.\\
+Objects & Which normalized objects and callbacks were recovered? & Preserves unknowns and provenance.\\
+Integrity & Which structural anomalies exist independently of risk score? & Does not declare malware.\\
+Graph & Which evidence relationships can be pivoted or exported? & Relational snapshot, not historical timeline.\\
+CallbackFlow & What bounded entry flow is visible at the callback? & At most 96 bytes, 16 instructions, two hops.\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Summary emits one row but its current wrapper first materializes the recovered rows. No
+constant-memory or fully streaming command guarantee is made.
+
+The release freezes 118 analysis fields, 16 identity fields, and 22 summary fields. JSON uses
+integer addresses; the default renderer displays hexadecimal values. Graph exports are
+deterministic JSON, GraphML, and Mermaid documents with referential-integrity checks.
+
+\begin{lstlisting}[style=watercode,caption={Minimal analyst workflow.}]
+vol -p volatility3_plugins -f memory.raw threadpool.ProfileInfo
+vol -p volatility3_plugins -f memory.raw threadpool.Summary
+vol -p volatility3_plugins -f memory.raw threadpool.Objects
+vol -p volatility3_plugins -f memory.raw threadpool.Integrity
+vol -p volatility3_plugins -f memory.raw threadpool.Graph
+vol -p volatility3_plugins -f memory.raw threadpool.CallbackFlow
+\end{lstlisting}
+
+\section{Controlled Case Study}
+
+The public case uses a purpose-built, network-isolated Windows 10 Pro 22H2 build 19045.6456
+virtual machine. Hibernation was disabled, the page file was cleared at shutdown, and the
+native \code{ntdll.dll} mapping was held resident to preserve exact identity. The
+6,576,668,672-byte RAM image is SHA-256 bound and passed a documented privacy review.
+
+The fixture creates ordinary Work, Timer, Wait, and I/O objects that converge on a private
+writable-and-executable page containing a one-byte \code{RET}. The callback is never invoked
+during acquisition. This establishes controlled ground truth without executing a payload.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  obj/.style={rounded corners,draw=waterblue,very thick,minimum width=2.2cm,minimum height=0.8cm,align=center},
+  cb/.style={rounded corners,draw=waterred,very thick,fill=waterred!7,minimum width=3.1cm,minimum height=1.35cm,align=center},
+  arr/.style={-{Latex[length=2.8mm]},very thick}
+]
+\node[obj,fill=waterlight] (proc) {Fixture process\\PID 4692};
+\node[obj,right=0.7cm of proc] (pool) {Recovered\\\code{TP\_POOL}};
+\node[obj,right=1.0cm of pool,yshift=1.55cm] (work) {Work\\Critical 100};
+\node[obj,right=1.0cm of pool,yshift=0.5cm,draw=watergreen] (timer) {Timer\\Critical 100};
+\node[obj,right=1.0cm of pool,yshift=-0.55cm,draw=waterorange] (wait) {Wait\\Critical 100};
+\node[obj,right=1.0cm of pool,yshift=-1.6cm,draw=waterred] (io) {I/O\\Critical 100};
+\node[cb,right=1.2cm of timer,yshift=-0.52cm] (cb) {One private RWX callback\\one-byte \code{RET}\\not executed};
+\draw[arr,draw=waterblue] (proc)--(pool);
+\foreach \n/\c in {work/waterblue,timer/watergreen,wait/waterorange,io/waterred}{
+  \draw[arr,draw=\c] (pool.east)--(\n.west);
+  \draw[arr,draw=\c] (\n.east)--(cb.west);
+}
+\end{tikzpicture}
+\caption{Controlled evidence graph. Four scheduling classes converge on one private
+executable callback while preserving distinct object types and recovery provenance.}
+\label{fig:case}
+\end{figure*}
+
+\water{} selects the registered profile
+\begin{center}
+\ttfamily\footnotesize
+adaptive-exact-19045-\\
+180bf1b9-115dd453a072
+\end{center}
+It recovers 12 objects and reports four controlled Critical objects, one of each primary type.
+The four Critical rows share one callback and are not four independent attacks.
+Eight public outputs and 173 release checksums match frozen SHA-256 values in a clean
+environment.
+
+\begin{table}[H]
+\centering
+\caption{Public controlled-case result.}
+\label{tab:case}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Measure & Result\\
+\midrule
+Recovered objects & 12\\
+Critical findings & 4\\
+Critical object classes & 4\\
+Maximum score & 100\\
+Expected outputs verified & 8/8\\
+Release checksums verified & 173/173\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evaluation}
+
+\subsection{Positive and Benign Matrix}
+
+The retained evaluation contains 12 RAM scopes across nine exact identities. One engine
+produced 4,619 object rows: nine controlled positive scopes contributed 98 rows and 24
+Critical findings; three benign scopes contributed 4,521 rows with no High or Critical
+finding. Stable and development engines produced byte-identical output for all scopes.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=\columnwidth,
+  height=5.0cm,
+  bar width=14pt,
+  ylabel={Object rows},
+  symbolic x coords={Positive,Benign},
+  xtick=data,
+  ymin=0,
+  ymode=log,
+  log basis y=10,
+  axis line style={watergray},
+  tick label style={font=\scriptsize},
+  label style={font=\scriptsize},
+  grid=major,
+  grid style={watergray!15}
+]
+\addplot[fill=waterblue!75,draw=waterblue] coordinates {(Positive,98) (Benign,4521)};
+\end{axis}
+\end{tikzpicture}
+\caption{Object-row volume in the retained evaluation (logarithmic axis). The benign volume
+is much larger than the positive volume; it is not a population prevalence estimate.}
+\label{fig:rows}
+\end{figure}
+
+The 24 controlled Critical findings comprise five Work, five Timer, six Wait, and eight I/O
+observations. The largest benign scope still contains 200 Medium, 4,001 Low, and 293 Unscored
+rows. The evidence therefore supports no High/Critical result in the retained benign scopes,
+not a claim of zero false positives across Windows.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=\columnwidth,
+  height=4.8cm,
+  bar width=13pt,
+  ylabel={Controlled Critical findings},
+  symbolic x coords={Work,Timer,Wait,I/O},
+  xtick=data,
+  ymin=0,ymax=9,
+  nodes near coords,
+  axis line style={watergray},
+  tick label style={font=\scriptsize},
+  label style={font=\scriptsize},
+  grid=major,
+  grid style={watergray!15}
+]
+\addplot[fill=waterorange!75,draw=waterorange] coordinates
+  {(Work,5) (Timer,5) (Wait,6) (I/O,8)};
+\end{axis}
+\end{tikzpicture}
+\caption{Distribution of controlled Critical findings by scheduling class.}
+\label{fig:critical}
+\end{figure}
+
+\subsection{Output and Graph Validation}
+
+The public schema validator checked 54 executions and 10,098 rows across Objects, Integrity,
+Graph, and CallbackFlow. All executions passed. Graph validation covered 24 source scopes and
+72 exports containing 17,504 nodes and 22,598 edges. Referential integrity, GraphML parsing,
+deterministic Mermaid aliases, and stable/development parity passed.
+
+ProfileInfo ran 18 times across nine identities and two framework versions. Every execution
+selected the expected identity without object parsing, and stable/development output was
+byte-identical for all identities.
+
+\subsection{Performance Observation}
+
+One retained controlled positive was measured once per command under Volatility 3 2.28.2
+and a tested 2.28.3 development environment. Each measurement includes framework startup,
+layer construction, identity selection, object parsing, view construction, and JSON output.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.91\textwidth,
+  height=6.1cm,
+  bar width=9pt,
+  ylabel={Elapsed seconds},
+  symbolic x coords={Objects,Integrity,Graph,CallbackFlow,Summary},
+  xtick=data,
+  ymin=0,ymax=58,
+  legend style={at={(0.5,1.02)},anchor=south,legend columns=2,draw=none,font=\small},
+  tick label style={font=\small},
+  label style={font=\small},
+  grid=major,
+  grid style={watergray!15}
+]
+\addplot[fill=waterblue!75,draw=waterblue] coordinates
+  {(Objects,39.58) (Integrity,39.98) (Graph,40.12) (CallbackFlow,39.24) (Summary,43.35)};
+\addplot[fill=watercyan!70,draw=watercyan] coordinates
+  {(Objects,49.98) (Integrity,48.82) (Graph,48.63) (CallbackFlow,47.85) (Summary,48.60)};
+\legend{Volatility 3 2.28.2,Tested 2.28.3 development}
+\end{axis}
+\end{tikzpicture}
+\caption{Single-host resource observations for one retained image. These values are not
+statistical benchmarks; the two sequences ran concurrently and may contend for CPU and cache.}
+\label{fig:performance}
+\end{figure*}
+
+The December 18 packaging revision passed 90 release and symbol-validation checks,
+40 core-helper checks and four packaged smoke checks: 134 total. A fresh install and
+full RAM replay on macOS ARM64, Python 3.12.15 and validated Volatility 2.28.2 reproduced
+12 objects, four Critical findings and all eight expected outputs.
+
+The final ZIP contains 174 regular members and 173 checksum records. Two clean
+builds produced the same SHA-256:
+\begin{center}
+\ttfamily\footnotesize
+d384f2b4f8a7523472c7a61cc564bb02e\\
+291c9e4f6bb47c40acd8618a95e0390
+\end{center}
+The revision adds VSL 1.0 and notices, corrects installation isolation, and obtains
+Microsoft kernel symbols separately. Full canonical ISF content is checked; only
+converter producer metadata is excluded. All 123 runtime files, nine extension
+files and eight expected outputs are byte-identical to the reviewed predecessor.
+
+The predecessor's recorded blind reviewer reproduced the expected findings in
+137 seconds. Its separately conducted correctness and security reviews are retained as
+historical evidence for the unchanged runtime, not as a new review of December
+packaging code or evidence of external third-party validation.
+
+The recorded release-safety review verified archive closure, malformed-input rejection,
+callback non-execution, privacy boundaries, and file-consistency controls. Files are read from
+filesystem-root-anchored, descriptor-relative handles; completed ZIP contents are revalidated;
+and hosts without secure descriptor-relative opens fail closed. One thousand rejected opens
+left the descriptor count unchanged.
+
+\section{Supported Identity Set}
+
+The release accepts exactly nine x64 identity records. A row denotes one registered identity,
+not every update in the named product family.
+
+\begin{table*}[t]
+\centering
+\caption{Registered exact identities in the WATER 1.0 release.}
+\label{tab:identities}
+\scriptsize
+\begin{tabularx}{0.97\textwidth}{@{}l l X@{}}
+\toprule
+Product scope & Build/release & Registered profile\\
+\midrule
+Windows 10 Pro 22H2 & 19045.2965 & \code{adaptive-exact-19045-76c7bbfd-c37fa3467ec4}\\
+Windows 10 Pro 22H2 & 19045.6456 & \code{adaptive-exact-19045-180bf1b9-115dd453a072}\\
+Windows Server 2022 & retained 20348 identity & \code{server2022-20348-x64-a2f0e94c}\\
+Windows 11 client & 26100.9711 & \code{adaptive-global-26100-c031d45b-d804386bb6c8}\\
+Windows 11 Enterprise LTSC 2024 & retained 26100 identity & \code{win11-ltsc-26100-x64-219d0663}\\
+Windows Server 2025 & retained 26100 release & \code{server2025-26100-x64-9c2df547}\\
+Windows Server 2025 & 26100.33822, no public PDB & \code{adaptive-global-no-pdb-26100-bb58288f-9887d80a9d5b}\\
+Windows 11 Pro & 26200.9974 & \code{adaptive-exact-26200-44294cbd-168c19201f10}\\
+Windows 11 Pro & 26300.9974 & \code{adaptive-exact-26300-44294cbd-3ce880a6a46e}\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The current boundary excludes x86, ARM64, kernel-mode worker pools, Linux worker
+infrastructure, and unregistered Windows identities. ``Adaptive'' is a derivation workflow:
+symbol and retained-memory facts can help construct a new profile, but the identity must be
+validated with positive and benign controls, registered, and hash-bound before runtime use.
+
+\section{Comparison with Standard Evidence}
+
+A separate controlled positive (PID 5012, distinct from public-demo PID 4692) was also inspected with \code{pslist}, \code{psscan}, \code{threads},
+\code{malfind}, \code{vadinfo}, \code{dlllist}, and \code{handles}. Those commands established
+the target process, threads, a private RWX VAD, modules, and relevant handles. \water{} added
+the relationship layer shown in \cref{tab:comparison}.
+
+\begin{table*}[t]
+\centering
+\caption{Complementarity with standard Volatility evidence.}
+\label{tab:comparison}
+\begin{tabularx}{0.97\textwidth}{@{}l X X@{}}
+\toprule
+Question & Standard evidence & WATER relationship contribution\\
+\midrule
+Does the process exist? & \code{pslist}, \code{psscan} & Preserves PID and process context for every object.\\
+Is executable private memory present? & \code{malfind}, \code{vadinfo} & Identifies scheduling objects that reference the exact page.\\
+Which modules are loaded? & \code{dlllist} & States whether each callback belongs to a loaded module.\\
+Which completion resources exist? & \code{handles} & Relates available resources to objects and callback evidence.\\
+What may schedule the callback? & Not directly expressed in compared outputs & Classifies Work, Timer, Wait, and I/O while retaining provenance.\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+This comparison does not claim that field absence in one command proves that no other tool
+could reconstruct a relationship. \water{} complements, rather than replaces, core process,
+thread, memory, module, and handle analysis.
+
+\section{Novelty and Prior Work}
+
+Thread-pool abuse is not new. PoolParty established the offensive relevance of these Windows
+internals~\cite{poolparty-blog,poolparty-repo}. Memory-forensic callback and injection plugins
+are also established; recent contest work includes TLS-callback and APC-focused analysis
+\cite{contest2024,contest2025}. Volatility core already recovers surrounding artifacts.
+
+The bounded novelty review examined a fixed Volatility 3 source snapshot, the community3
+repository, the PoolParty repository, and official 2024/2025 contest submissions. Within
+that set, no equivalent offline workflow was found that jointly reconstructs user-mode Work,
+Timer, Wait, and I/O objects; preserves multi-root provenance; correlates callback memory;
+emits integrity and graph views; performs bounded callback-flow analysis; and fails closed on
+exact private-layout identity. WATER additionally preserves a two-plane adaptive path in which
+an unknown identity can be researched, capture-bound, tested on independent positive and
+benign controls, and registered without introducing a best-effort runtime fallback. Private
+products, unpublished work, and unindexed research may
+overlap. The project does not claim to be the first or only tool, to have discovered PoolParty,
+or to detect every thread-pool attack.
+
+\section{Threats to Validity and Safety}
+
+\textbf{Finite identity coverage.} Nine exact identities cannot establish support for every
+update in a Windows family. Nearby build numbers do not authorize parsing.
+
+\textbf{Controlled evaluation.} The positive scopes are fixtures rather than independent
+malware samples. The benign scopes are not a representative enterprise population. Reported
+counts therefore demonstrate deterministic behavior inside the retained scope, not global
+sensitivity, specificity, or prevalence.
+
+\textbf{Snapshot incompleteness.} Paging, acquisition smear, corruption, overwritten memory,
+and unavailable pages may remove objects or relationship components. Negative findings must
+be interpreted with other evidence.
+
+\textbf{Parser exposure.} Bounds and conservative decoding reduce risk but do not eliminate
+parser defects. The public runtime contains no shell execution, dynamic evaluation, Windows
+FFI, socket client, remote request, or callback-triggering path. Profiles and layouts are
+package-relative, non-symlinked, and hash-verified.
+
+\textbf{Release-file consistency.} The builder and verifier reject traversal, symlinked path
+components, missing or unexpected members, malformed manifests, and mutation observed during
+a read. Internal member checksums are not treated as an external signature; the final technical
+gate authenticates the complete ZIP by its external SHA-256.
+
+\textbf{Relational interpretation.} A recovered edge does not identify its creator or prove
+that the callback ran. Conclusions require correlation with process, VAD, module, thread,
+handle, timeline, and disk evidence.
+
+\section{Reproducibility}
+
+The clean release archive is deterministic and carries 173 internal checksums. Evidence files
+bind the positive/benign matrix, profile-selection matrix, public-output validation, graph
+exports, performance observation, baseline comparison, and clean demo run. The complete development evidence corpus is not bundled. The repository evidence companion
+provides selected derived summaries, explicitly distinguished from the reproducible public
+sample. This documentation revision reports retained results rather than a new evaluation.
+The public demo starts from a freshly extracted archive and a fresh Python environment. Its eight principal
+outputs are compared with frozen SHA-256 values.
+
+\begin{property}[Claim reproducibility]
+Quantitative claims are admissible only when source evidence, input identity, command
+parameters, and expected hashes are retained. Otherwise they must be labeled as limitations
+or single-host observations.
+\end{property}
+
+\section{Conclusion}
+
+\water{} makes the scheduling context of callback memory available as inspectable forensic
+relationships. In the recorded comparison, surrounding process and memory artifacts became
+specific Work, Timer, Wait and I/O relationships with recovery provenance. An examiner can
+inspect those objects, correlate their callback memory with other evidence and communicate
+a qualified finding.
+
+The contribution combines bounded recovery, exact identity selection, provenance-preserving
+normalization and complementary views in one Volatility 3 workflow. The public demo makes
+the central result reproducible. Additional retained cases document a finite identity set;
+the adaptive research workflow provides an explicit route for investigating further layouts.
+The value lies in the evidence an examiner can recover, explain and independently scrutinize.
+
+\balance
+\begin{sloppypar}
+\begin{thebibliography}{11}
+\bibitem{ms-threadpool-api}
+Microsoft, ``Thread Pool API,'' Windows documentation. [Online]. Available:
+\url{https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pool-api}
+
+\bibitem{ms-threadpools}
+Microsoft, ``Thread Pools,'' Windows documentation. [Online]. Available:
+\url{https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools}
+
+\bibitem{poolparty-blog}
+A. Leviev, SafeBreach Labs, ``Process Injection Using Windows Thread Pools,'' 2023. [Online].
+Available: \href{https://www.safebreach.com/blog/process-injection-using-windows-thread-pools}{SafeBreach PoolParty research article}
+
+\bibitem{poolparty-repo}
+SafeBreach Labs, ``PoolParty,'' reviewed commit
+\code{77e968b35f4bad74add33ea8a2b0b5ed9543276c}. [Online]. Available:
+\url{https://github.com/SafeBreach-Labs/PoolParty}
+
+\bibitem{mitre-t1055}
+MITRE ATT\&CK, ``Process Injection, T1055.'' [Online]. Available:
+\url{https://attack.mitre.org/techniques/T1055/}
+
+\bibitem{volatility-source}
+Volatility Foundation, ``Volatility 3,'' reviewed commit
+\code{77ff0b1932d77527f850c8ced01d85805ea7bf97}. [Online]. Available:
+\url{https://github.com/volatilityfoundation/volatility3}
+
+\bibitem{volatility-docs}
+Volatility 3 Documentation, ``Writing Plugins,'' release 2.28.2. [Online]. Available:
+\url{https://volatility3.readthedocs.io/en/stable/development.html}
+
+\bibitem{contest2024}
+Volatility Foundation, ``The 2024 Volatility Plugin Contest Results Are In.'' [Online].
+Available: \href{https://volatilityfoundation.org/the-2024-volatility-plugin-contest-results-are-in/}{Volatility Foundation 2024 contest results}
+
+\bibitem{contest2025}
+Volatility Foundation, ``The 2025 Volatility Plugin Contest Results Are In.'' [Online].
+Available: \href{https://volatilityfoundation.org/the-2025-volatility-plugin-contest-results-are-in/}{Volatility Foundation 2025 contest results}
+
+\bibitem{contest2026}
+Volatility Foundation, ``Volatility Plugin Contest.'' [Online]. Available:
+\url{https://volatilityfoundation.org/volatility-plugin-contest/}
+
+\bibitem{pe-format}
+Microsoft, ``PE Format and Debug Directory.'' [Online]. Available:
+\url{https://learn.microsoft.com/en-us/windows/win32/debug/pe-format}
+\end{thebibliography}
+\end{sloppypar}
+
+\clearpage
+\onecolumn
+\appendix
+\section{Evidence Access}
+
+The source ZIP and the repository's \code{release/} tree remain unchanged. Revised papers
+and guides are separate documentation artifacts. Use the following repository locations:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{0.97\textwidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\normalfont Location & Purpose and availability\\
+\midrule
+verification/README.md & Identified ZIP and recorded December validation.\\
+release/demo/expected/ & Frozen public demonstration outputs.\\
+evidence-companion/README.md & Index of public reproduction and historical summaries.\\
+evidence-companion/reports/ & Comparison, registration, performance and review summaries.\\
+docs/analyst/OUTPUT\_REFERENCE.md & Revised field semantics and interpretation.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The complete historical corpus and all evaluation RAM images are not distributed here.
+Eight direct predecessor authority records have been located by digest; this is not a
+completed transitive audit. The public sample permits direct reproduction of the demo.
+Historical aggregate counts and review records retain the scope stated in their reports.
+
+\section{Notation Summary}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.72\textwidth}{@{}l X@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$D$ & Offline memory image.\\
+$G_D$ & Typed evidence graph reconstructed from $D$.\\
+$V_D,E_D$ & Graph nodes and directed edges.\\
+$\Pi(o)$ & Set-valued recovery provenance for object $o$.\\
+$I(D)$ & Observed system and user-mode identity vector.\\
+$\mathcal{P}$ & Finite registered profile set.\\
+$\bot$ & Unsupported or ambiguous selection.\\
+$S(o)$ & Deterministic triage score, bounded by 100.\\
+$B_q$ & Maximum traversal count for root $q$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

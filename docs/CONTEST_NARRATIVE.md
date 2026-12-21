@@ -140,6 +140,6 @@ callback memory and to explain the evidence behind that context.
 - [Recorded command comparison](../evidence-companion/reports/baseline-comparison.json).
 - [Installation and public demonstration](GETTING_STARTED.md).
 - [Release validation](../verification/README.md).
-- [Exact compatibility](../release/docs/COMPATIBILITY.md) and [adaptive workflow](../release/docs/ADAPTIVE_WORKFLOW.md).
+- [Exact compatibility](analyst/COMPATIBILITY.md) and [adaptive workflow](analyst/ADAPTIVE_WORKFLOW.md).
 - [Prior-work review](../release/docs/NOVELTY_REVIEW.md).
 - [Evidence index](../evidence-companion/README.md) and [1.0.0 clarifications](errata/1.0.0.md).

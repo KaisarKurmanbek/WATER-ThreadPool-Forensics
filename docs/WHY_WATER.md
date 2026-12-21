@@ -29,7 +29,7 @@ The examiner can then correlate object and callback addresses with VADs,
 modules, handles, threads, disk artifacts and available telemetry. WATER
 supplies a focused relationship layer within that larger investigation.
 
-## A measured difference in output
+## A demonstrated difference in output
 
 The recorded comparative case is concrete: ordinary commands found the
 process, two threads, a private RWX region, modules and completion handles.

@@ -84,7 +84,7 @@ relationships, not a measured malware-detection rate.
 | `threadpool.Graph` | How do recovered objects relate? |
 | `threadpool.CallbackFlow` | What bounded entry flow is visible at the callback? |
 
-[Full analyst guide](release/docs/USER_GUIDE.md) · [Руководство на русском](release/docs/USER_GUIDE_RU.md)
+[Full analyst guide](docs/analyst/USER_GUIDE.md) · [Руководство на русском](docs/analyst/USER_GUIDE_RU.md)
 
 ## Reproduce it
 
@@ -112,21 +112,22 @@ candidate layout, test it against the exact image, and require independent
 validation before reusable registration. It is a route to expanding support,
 not an assumption that neighboring Windows updates share the same layout.
 
-[Exact compatibility matrix](release/docs/COMPATIBILITY.md) ·
-[Adaptive workflow](release/docs/ADAPTIVE_WORKFLOW.md) ·
-[Limits of interpretation](release/docs/LIMITATIONS.md)
+[Exact compatibility matrix](docs/analyst/COMPATIBILITY.md) ·
+[Adaptive workflow](docs/analyst/ADAPTIVE_WORKFLOW.md) ·
+[Limits of interpretation](docs/analyst/LIMITATIONS.md)
 
 ## Research & documentation
 
-- **[Reviewer brief](docs/REVIEWER_BRIEF.md)** — investigative value, evidence and a short evaluation route.
+- **[Reviewer brief](papers/WATER-Reviewer-Brief.pdf)** — investigative value, evidence and a short evaluation route.
 - **[Contest narrative](docs/CONTEST_NARRATIVE.md)** — motivation, contribution and practical significance.
 - **[Research edition](papers/WATER-Research-Paper-2026.pdf)** — method, evidence model and evaluation.
 - **[White paper](papers/WATER-White-Paper-2026.pdf)** — the complete technical narrative.
 - **[Judge quickstart](papers/WATER-Judge-Start-Here-2026.pdf)** — a one-page entry point.
 - **[Documentation index](docs/README.md)** — installation, output schema, compatibility and troubleshooting.
 
-Read the [1.0.0 clarifications](docs/errata/1.0.0.md) alongside the frozen papers
-and release documentation, especially for dirty-page evidence and Summary memory use.
+The current papers and [analyst guides](docs/README.md) incorporate the
+[1.0.0 clarifications](docs/errata/1.0.0.md). Read those clarifications alongside
+the original documentation preserved inside the verified ZIP.
 
 Maintained by **Kurmanbek Kaisar Asyluly**. [Citation](CITATION.cff).
 Licensed under [VSL 1.0](LICENSE); see [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md).
