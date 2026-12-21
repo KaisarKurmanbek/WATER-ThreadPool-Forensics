@@ -3,7 +3,7 @@
 ## 1. Download
 
 Use the attached **WATER-1.0.0.zip** from the
-[1.0.0 release](https://github.com/KaisarKurmanbek/WATER-Research/releases/tag/v1.0.0).
+[1.0.0 release](https://github.com/KaisarKurmanbek/WATER-ThreadPool-Forensics/releases/tag/v1.0.0).
 The repository is private; GitHub access is required.
 
 ```text

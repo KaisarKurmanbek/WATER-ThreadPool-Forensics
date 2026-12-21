@@ -9,7 +9,7 @@
   <a href="docs/WHY_WATER.md">Why WATER</a> &nbsp; / &nbsp;
   <a href="papers/WATER-Research-Paper-2026.pdf">Research paper</a> &nbsp; / &nbsp;
   <a href="docs/README.md">Documentation</a> &nbsp; / &nbsp;
-  <a href="https://github.com/KaisarKurmanbek/WATER-Research/releases/tag/v1.0.0">Download</a>
+  <a href="https://github.com/KaisarKurmanbek/WATER-ThreadPool-Forensics/releases/tag/v1.0.0">Download</a>
 </p>
 
 # Reconstruct the scheduling context behind suspicious memory.
@@ -88,7 +88,7 @@ relationships, not a measured malware-detection rate.
 
 ## Reproduce it
 
-1. Download `WATER-1.0.0.zip` and its checksum from the [release](https://github.com/KaisarKurmanbek/WATER-Research/releases/tag/v1.0.0).
+1. Download `WATER-1.0.0.zip` and its checksum from the [release](https://github.com/KaisarKurmanbek/WATER-ThreadPool-Forensics/releases/tag/v1.0.0).
 2. Follow the [installation and demo guide](docs/GETTING_STARTED.md).
 3. Obtain the separate RAM kit, run the demo and compare all eight outputs.
 

@@ -7,7 +7,7 @@ authors:
     given-names: "Kaisar Asyluly"
 version: 1.0.0
 date-released: 2026-12-19
-repository-code: "https://github.com/KaisarKurmanbek/WATER-Research"
+repository-code: "https://github.com/KaisarKurmanbek/WATER-ThreadPool-Forensics"
 keywords:
   - memory forensics
   - Volatility 3
