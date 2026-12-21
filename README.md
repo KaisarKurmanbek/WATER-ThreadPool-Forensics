@@ -12,36 +12,44 @@
   <a href="https://github.com/KaisarKurmanbek/WATER-Research/releases/tag/v1.0.0">Download</a>
 </p>
 
-# Investigate the connections behind a callback.
+# Reconstruct the scheduling context behind suspicious memory.
 
-**WATER makes Windows thread-pool relationships inspectable in an offline RAM image.**
-It recovers Work, Timer, Wait and I/O objects, connects them to callback memory,
-and preserves the evidence supporting each relationship.
+**WATER connects recovered Windows thread-pool objects to the callback memory they reference.**
+For an analyst examining an offline RAM image, it answers a concrete question:
+**which Work, Timer, Wait or I/O objects point to this callback, and what evidence supports each connection?**
 
-For analysts, this opens a deeper question than where suspicious bytes reside:
-**which recovered scheduling objects reference those bytes, and what supports that conclusion?**
+WATER — **Windows Asynchronous Thread-Pool Evidence Reconstruction** — is a
+read-only extension for **Volatility 3**, targeting registered **Windows x64**
+identities. Six coordinated views expose objects, recovery provenance,
+structural observations, callback memory and relationships.
 
-Built for **Volatility 3** · Supported **Windows x64** identities · **Read-only** analysis
+[Read the two-minute reviewer brief →](docs/REVIEWER_BRIEF.md)
 
-## Why this matters
+## The investigative gap WATER addresses
 
-A private executable page is a lead. Connecting it to concrete scheduling objects
-adds context that can change the direction of an investigation. WATER exposes
-that context as reproducible evidence: object types, recovery paths, callback
-properties, structural observations and relationships.
+A private executable page tells an examiner where to look. Its scheduling
+context helps explain the role that page may have inside a process.
+WATER reconstructs that context from surviving thread-pool structures and
+retains the evidence needed to inspect each result.
 
-| Investigation need | What WATER contributes |
-| :--- | :--- |
-| Explain a suspicious callback | Identify the recovered Work, Timer, Wait or I/O objects that reference it. |
-| Assess the strength of a finding | Inspect recovery provenance and separate structural consistency from callback risk. |
-| Investigate beyond a single object list | Correlate supported alternate recovery roots where their structures survive. |
-| Share an auditable conclusion | Export structured findings and relationship graphs with explicit boundaries. |
+In the recorded controlled comparison, `malfind` identified a private RWX
+region; thread and handle commands exposed surrounding process resources.
+WATER added **four concrete scheduling objects referencing the same callback**,
+including their object types and recovery paths. That is the contribution:
+a relationship the examiner can inspect, correlate and reproduce.
+[Inspect the comparison](evidence-companion/reports/baseline-comparison.json).
 
-The research contribution is **a unified offline reconstruction workflow**.
-Within the project's recorded review of Volatility core, community plugins and
-2024/2025 contest entries, no equivalent combination was identified. That is a
-bounded novelty finding, not a claim of worldwide priority.
-[Read the contribution and prior-work analysis →](docs/WHY_WATER.md)
+| Analyst question | Evidence WATER contributes | Practical next step |
+| :--- | :--- | :--- |
+| What references this callback? | Recovered Work, Timer, Wait and I/O object addresses. | Focus review on the objects associated with the memory region. |
+| How was this object found? | Recovery roots and supporting fields. | Evaluate the basis of the finding and compare surviving paths. |
+| Is the object inconsistent, or is its callback memory unusual? | Separate integrity observations and callback risk reasons. | Investigate structural and memory evidence on their own terms. |
+| Can another examiner check my conclusion? | Structured output, relationship graphs and frozen demo results. | Reproduce the result and inspect the evidence behind it. |
+
+The recorded prior-work review found no equivalent combination in its specified
+Volatility core, community and contest sources. The contribution is a unified
+offline reconstruction workflow with inspectable provenance.
+[Contribution, prior work and scope →](docs/WHY_WATER.md)
 
 ## See the difference in one case
 
@@ -55,12 +63,13 @@ as the four controls shown above.
 | Controlled demo | December release validation |
 | :--- | :--- |
 | **12** recovered objects | **134 / 134** scoped checks passed |
-| **4** Critical controls | **6 / 6** command help checks passed |
+| **4** Critical object rows | **6 / 6** command help checks passed |
 | **8 / 8** frozen outputs matched | Fresh installation and full demo from the final ZIP |
 
-These are reproducibility results for retained controls, not estimates of detection
-rate. Critical means **review priority**. A snapshot does not establish execution,
-creator identity or attacker intent.
+The four Critical rows reference **one shared callback**. Critical means
+**review priority**; the snapshot does not establish execution, creator identity
+or attacker intent. These results demonstrate reproducibility of controlled
+relationships, not a measured malware-detection rate.
 
 [Inspect the frozen outputs](release/demo/expected/) · [Validation scope](verification/README.md)
 
@@ -109,10 +118,15 @@ not an assumption that neighboring Windows updates share the same layout.
 
 ## Research & documentation
 
+- **[Reviewer brief](docs/REVIEWER_BRIEF.md)** — investigative value, evidence and a short evaluation route.
+- **[Contest narrative](docs/CONTEST_NARRATIVE.md)** — motivation, contribution and practical significance.
 - **[Research edition](papers/WATER-Research-Paper-2026.pdf)** — method, evidence model and evaluation.
 - **[White paper](papers/WATER-White-Paper-2026.pdf)** — the complete technical narrative.
 - **[Judge quickstart](papers/WATER-Judge-Start-Here-2026.pdf)** — a one-page entry point.
 - **[Documentation index](docs/README.md)** — installation, output schema, compatibility and troubleshooting.
+
+Read the [1.0.0 clarifications](docs/errata/1.0.0.md) alongside the frozen papers
+and release documentation, especially for dirty-page evidence and Summary memory use.
 
 Maintained by **Kurmanbek Kaisar Asyluly**. [Citation](CITATION.cff).
 Licensed under [VSL 1.0](LICENSE); see [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md).

@@ -1,109 +1,93 @@
 # Why WATER matters
 
-## A new analytical layer for an existing problem
+## From a memory region to an inspectable relationship
 
-Windows thread-pool abuse is already known. The forensic challenge is making
-its surviving scheduling relationships visible after memory acquisition.
-WATER contributes a repeatable way to examine those relationships in supported
-Windows x64 images using Volatility 3.
+WATER addresses a specific gap in memory investigations: identifying the
+Windows user-mode scheduling objects that reference a callback. It reconstructs
+Work, Timer, Wait and I/O objects from supported RAM images and connects them
+to their callback memory, with the provenance needed to evaluate the result.
 
-**The useful advance is the transition from an isolated address to an inspectable
-object relationship, with the evidence needed to evaluate it.**
+This matters because memory placement and scheduling context answer different
+questions. A private executable page may warrant review. An object whose
+callback field points into that page provides an additional, concrete fact
+about its association with process infrastructure.
 
-This can make previously manual, specialist reconstruction accessible through
-six coordinated views. The project does not claim a measured time saving:
-that would require a separate analyst study.
+## What changes for the examiner
 
-## What changes for an analyst
+Consider an analyst investigating an unfamiliar executable region in a process.
+The following examples describe how WATER's observations guide review; they
+are investigative scenarios, not additional validated incident case studies.
 
-### 1. A suspicious page becomes a focused investigation
+| Situation | What WATER can expose | What the examiner gains |
+| :--- | :--- | :--- |
+| Several scheduling objects reference one unusual region. | Object types, callback addresses and their shared relationships. | A connected set of objects to inspect instead of unrelated addresses. |
+| A supported alternate recovery path reaches an object. | The root and supporting recovery observations. | A way to assess the finding beyond membership in one pool list, where those structures survive. |
+| A structurally coherent object points to private executable memory. | Integrity and callback properties in separate views. | Evidence that the structure and the referenced memory need separate explanations. |
+| An object or part of its memory is unreadable. | Available observations and unknown values, subject to the documented output limits. | A basis for qualified interpretation; missing evidence cannot be treated as proof of absence. |
 
-Suppose ordinary memory analysis identifies a private executable region. The
-analyst still needs to understand its role. WATER can report recovered Work,
-Timer, Wait or I/O objects whose callback fields point into that region and show
-the applicable recovery evidence.
+The examiner can then correlate object and callback addresses with VADs,
+modules, handles, threads, disk artifacts and available telemetry. WATER
+supplies a focused relationship layer within that larger investigation.
 
-That gives the analyst concrete objects and addresses to correlate with module,
-VAD, handle and thread evidence. It does not prove that the callback ran.
+## A measured difference in output
 
-### 2. Relationships can be reviewed independently
+The recorded comparative case is concrete: ordinary commands found the
+process, two threads, a private RWX region, modules and completion handles.
+WATER recovered four scheduling classes referencing the same callback and
+reported their recovery provenance.
 
-An analyst should be able to explain why an edge exists. WATER retains recovery
-provenance rather than presenting a graph as an unexplained conclusion. Multiple
-supported roots can provide additional observations of the same object.
+For that case, Wait had observations from `PoolObjectList` and
+`WaitCompletionPacket`; I/O had observations from `PoolObjectList` and
+`FileCompletionContext`. These are distinct recovery paths, not a claim of
+statistically independent evidence or universal availability across Windows.
 
-This supports review: another investigator can inspect the captured fields,
-repeat the commands and compare structured outputs.
+[Inspect the comparative record](../evidence-companion/reports/baseline-comparison.json).
+The value shown here is additional interpretable output. Analyst time savings
+and population-wide detection performance have not been measured.
 
-### 3. Structural integrity and suspicious memory become separate questions
+## Why the combination is distinctive
 
-An object can be structurally coherent while its callback points into unusual
-memory. Conversely, an inconsistent object may reflect capture damage rather
-than tampering. Separate integrity and callback-property views keep those
-possibilities visible instead of collapsing them into a single accusation.
+The project's [recorded prior-work review](../release/docs/NOVELTY_REVIEW.md)
+examined named snapshots of Volatility core, community plugins and related
+research, alongside the listed 2024/2025 contest entries. It found no equivalent
+offline workflow combining all of the following:
 
-### 4. An unsupported update becomes an explicit research decision
+- Recovery of Work, Timer, Wait and I/O user-mode thread-pool objects.
+- Multiple supported recovery roots with retained provenance.
+- Correlation with callback memory placement, protection and module ownership.
+- Separate object, integrity, graph and bounded callback-flow views.
+- Exact identity checks before private-layout parsing.
+- Controlled samples and reproducible expected outputs.
 
-Private layouts change. WATER rejects an unregistered identity before ordinary
-parsing. Its separate adaptive workflow offers a controlled route to candidate
-layout derivation, bound to exact identities, RAM evidence and the image hash.
-Reusable support requires further validation and registration.
+Thread-pool abuse and callback analysis are established research areas. WATER's
+contribution is the implemented forensic reconstruction workflow. The review
+supports a scoped distinction from the examined tools; it cannot establish
+worldwide priority or rule out unpublished work.
 
-That distinction matters when a plausible-looking result could otherwise be
-mistaken for evidence.
+## Reliability is part of the analytical value
 
-## The controlled demonstration
+An attractive graph is useful only if the examiner can explain its edges.
+WATER retains recovery context and separates observed relationships from risk
+priorities. A graph edge can be inspected without accepting a malware verdict.
 
-The shipped public sample uses process **4692** on Windows 10 x64 `19045.6456`.
-The frozen results contain **12 objects**, including four Critical controls:
-Work, Timer, Wait and I/O all reference the same private writable executable
-callback. That callback contains a one-byte return instruction and is not invoked.
+Private Windows layouts also require careful version selection. The public
+runtime registers nine exact x64 identities and rejects an unregistered
+identity before object parsing. A separate adaptive research workflow derives
+and validates candidates for additional inputs. This makes expansion an
+explicit evidence task instead of an assumption about neighboring updates.
 
-The result demonstrates object-to-callback reconstruction. It is not a malware
-campaign, an execution trace, or proof of coverage for every attack variant.
+## A demonstration reviewers can reproduce
 
-The [older comparative case study](../release/docs/CASE_STUDY.md) uses a different
-retained capture and PID **5012**. It compares WATER with standard process,
-thread, module, handle and memory views. Keep the two captures distinct.
+The public demo uses process **4692** on Windows 10 x64 **19045.6456**.
+It produces **12 objects** and **four Critical object rows** referencing one
+shared private writable executable callback. The callback contains a return
+instruction and is not invoked during acquisition. Eight frozen outputs provide
+a direct comparison target.
 
-## What is distinctive
+This demonstrates recovery and correlation in a controlled snapshot. It does
+not prove four attacks, callback execution or detection of every thread-pool
+abuse technique. The comparative case above uses a different retained capture,
+with PID **5012**.
 
-The project's recorded review found no equivalent workflow combining:
-
-1. Offline recovery of all four user-mode scheduling classes.
-2. Multiple supported recovery roots with preserved provenance.
-3. Callback correlation with memory placement, protection and backing.
-4. Separate inventory, integrity, graph and bounded callback-flow views.
-5. Exact-identity rejection before interpreting private layouts.
-6. Reproducible controls and hash-bound expected output.
-
-The [novelty review](../release/docs/NOVELTY_REVIEW.md) records exact source
-snapshots and review boundaries. Its original review date is 19 November 2026.
-A focused public search repeated on 19 December 2026 did not identify a closer
-equivalent; search-index absence is not proof of universal novelty and does not
-replace a new full source-tree audit.
-
-## Where it sits beside existing work
-
-| Existing capability | Relationship to WATER |
-| :--- | :--- |
-| Process, thread, VAD, module and handle analysis | Supplies essential surrounding evidence. WATER adds the recovered thread-pool object relationships. |
-| Kernel callback enumeration | Covers a different artifact class from user-mode thread-pool scheduling objects. |
-| TLS callback analysis | Inspects a distinct PE mechanism; callback inspection itself is established prior work. |
-| APC-focused investigation | Examines per-thread APC state rather than the Work/Timer/Wait/I/O object model. |
-
-The official [2024 contest results](https://volatilityfoundation.org/the-2024-volatility-plugin-contest-results-are-in/)
-and [2025 contest results](https://volatilityfoundation.org/the-2025-volatility-plugin-contest-results-are-in/)
-provide context for adjacent callback and injection research. The project also
-builds on established Windows thread-pool research acknowledged in the paper.
-
-## A contribution that can be tested
-
-WATER makes a previously unexposed relationship layer inspectable in the project's
-reviewed baseline workflow. Its strongest claim is therefore concrete: analysts
-can reproduce the recovery, inspect the supporting relationships and challenge
-the interpretation on the same memory sample.
-
-It does not claim worldwide priority, discovery of thread-pool injection,
-universal Windows support, or an automatic malware verdict. Its research value
-rests on the reconstruction method and its evidence, not on those labels.
+[Run the demo](GETTING_STARTED.md) · [Review the evidence](../evidence-companion/README.md) ·
+[Read the reviewer brief](REVIEWER_BRIEF.md)

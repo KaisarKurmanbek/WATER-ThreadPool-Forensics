@@ -3,6 +3,8 @@
 | Start here | Purpose |
 | :--- | :--- |
 | [Getting started](GETTING_STARTED.md) | Download, install and reproduce the demo. |
+| [Reviewer brief](REVIEWER_BRIEF.md) | Two-minute overview: investigative value and where to verify it. |
+| [Contest narrative](CONTEST_NARRATIVE.md) | Motivation, contribution, evidence and practical significance. |
 | [Why WATER](WHY_WATER.md) | Research contribution and practical analyst benefits. |
 | [1.0.0 semantic clarifications](errata/1.0.0.md) | Correct interpretation of dirty-page evidence, Summary memory use and historical reports. |
 | [Judge quickstart](../papers/WATER-Judge-Start-Here-2026.pdf) | One-page reviewer entry point. |
