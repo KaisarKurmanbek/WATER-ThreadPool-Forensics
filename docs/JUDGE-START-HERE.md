@@ -1,5 +1,8 @@
 # WATER — Judge Start Here
 
+Documentation revision: 24 December 2026. This same guide accompanies both the
+source submission and the RAM kit.
+
 WATER is a read-only Volatility 3 extension that reconstructs Windows
 user-mode Thread Pool Work, Timer, Wait and I/O objects from RAM, preserves
 their recovery provenance, correlates callbacks with memory and modules,
@@ -115,10 +118,13 @@ candidate → dump-scoped → registered workflow; it is not an unsafe fallback.
 
 ## Read next
 
-- `README.md` — installation and public boundary.
-- `docs/QUICKSTART.md` — ten-minute analyst workflow.
-- `docs/COMPATIBILITY.md` — nine exact registered Windows x64 identities.
-- `docs/ADAPTIVE_WORKFLOW.md` — safe support derivation for a new identity.
-- `docs/CASE_STUDY.md` — controlled Work/Timer/Wait/I/O example.
-- `docs/LIMITATIONS.md` — claims WATER intentionally does not make.
-- `WATER-White-Paper-2026.pdf` — primary contest paper supplied separately.
+The separately supplied WATER-Reviewer-Materials-2026.zip contains the current
+white paper, analyst guides, compatibility matrix, adaptive workflow and
+controlled case study. Start with its START-HERE.md. It is a documentation
+companion; use WATER-1.0.0.zip for the verified demonstration above.
+
+The same documentation is available in the private reviewer repository after
+an invitation is accepted:
+https://github.com/KaisarKurmanbek/WATER-ThreadPool-Forensics
+
+No GitHub access is needed to run the demo using the supplied ZIPs.

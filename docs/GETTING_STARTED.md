@@ -30,7 +30,7 @@ The sample is hosted separately on Google Drive and is available by link.
 
 ```text
 Kit SHA-256
-6db0371bcd6af18d347f3d3ace1c70540f910b01fd2644d780292d6849ebed8f
+f194c5260c9ffba89123ddc99e861140f090b9fe3170c8341e7fdf407f7369e6
 ```
 
 Allow about 1.07 GB for the compressed kit and about 6.58 GB for the decompressed
