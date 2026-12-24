@@ -131,5 +131,5 @@ the original documentation preserved inside the verified ZIP.
 
 Maintained by **Kurmanbek Kaisar Asyluly**. [Citation](CITATION.cff).
 Licensed under [VSL 1.0](LICENSE); see [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md).
-This repository is private. Reviewer access, public source availability and ICLA
-confirmation are separate from technical validation.
+Source code, documentation and release downloads are publicly available.
+ICLA confirmation and contest acceptance are separate from technical validation.

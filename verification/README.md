@@ -21,7 +21,7 @@ The runtime and extension closure manifests and validation summary are in
 Selected results are now inspectable through the
 [evidence companion](../evidence-companion/README.md), with explicit limits on
 which claims are independently reproducible from the public sample.
-The source ZIP is attached to the private GitHub release without modification.
+The source ZIP is attached to the public GitHub release without modification.
 Repository presentation files are not part of its checksum closure.
 
 Sample kit SHA-256:

@@ -4,7 +4,7 @@
 
 Use the attached **WATER-1.0.0.zip** from the
 [1.0.0 release](https://github.com/KaisarKurmanbek/WATER-ThreadPool-Forensics/releases/tag/v1.0.0).
-The repository is private; GitHub access is required.
+The repository and release downloads are public; no GitHub invitation is required.
 
 ```text
 SHA-256
@@ -26,7 +26,7 @@ compact companion. The command namespace remains `threadpool.*`.
 ## 3. Get the controlled memory sample
 
 [Download the RAM sample kit](https://drive.google.com/file/d/1uf1LsARHlm4Nyp4oMGqi97APJcTeMsSD/view).
-Its sharing permissions are separate from the private source repository.
+The sample is hosted separately on Google Drive and is available by link.
 
 ```text
 Kit SHA-256
